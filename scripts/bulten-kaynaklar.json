@@ -1,5 +1,5 @@
 {
-  "Yapay zekâ": {
+  "Yapay zekâ ve yazılım": {
     "Simon Willison": "https://simonwillison.net/atom/everything/",
     "Hacker News 150+": "https://hnrss.org/newest?points=150",
     "Import AI": "https://importai.substack.com/feed",
@@ -24,7 +24,7 @@
     "Quanta Magazine": "https://www.quantamagazine.org/feed/",
     "Nature": "https://www.nature.com/nature.rss"
   },
-  "Türkiye": {
+  "Türkiye basınından": {
     "Webrazzi": "https://webrazzi.com/feed",
     "ShiftDelete": "https://shiftdelete.net/feed",
     "DonanımHaber": "https://www.donanimhaber.com/rss/tum/"

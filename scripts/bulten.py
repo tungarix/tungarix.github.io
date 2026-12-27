@@ -45,6 +45,7 @@ Kurallar:
 - baslik: kısa, sade Türkçe başlık. Tıklama tuzağı yok.
 - ozet: kendi cümlelerinle 1-2 cümle. Yalnız verilen başlık ve açıklamadaki bilgiyi kullan; sayı, tarih, isim ya da yorum ekleme.
 - Bilgi yetersizse az yaz, tahmin etme.
+- Bir şirketin ya da kişinin iddiasını kesin bilgi gibi yazma, kimin söylediğini belirt.
 - giris: günün en önemli 2-3 gelişmesini anlatan en fazla iki cümle.
 
 Yalnız şu biçimde JSON döndür:
