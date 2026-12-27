@@ -29,7 +29,9 @@ TR = dt.timezone(dt.timedelta(hours=3))
 AYLAR = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()
 GUNLER = "Pazartesi Salı Çarşamba Perşembe Cuma Cumartesi Pazar".split()
 
-MODEL = os.environ.get("GEMINI_MODEL") or "gemini-3.8-flash"
+MODEL, YEDEK = "gemini-3.8-flash", "gemini-3.6-flash"
+# (model, başarısız olursa kaç saniye beklenecek). Yoğunluk modele özgü olduğu için yedekle dönüşümlü.
+DENEMELER = [(MODEL, 20), (YEDEK, 60), (MODEL, 180), (YEDEK, 300), (MODEL, None)]
 # Zamanlanmış iş gecikebiliyor: 24 saatten biraz geniş pencere, tekrarı eski sayılar eler.
 PENCERE_SAAT = 26
 KATEGORI_MAX = 30
@@ -141,28 +143,31 @@ def gemini(girdi):
     anahtar = os.environ.get("GEMINI_API_KEY")
     if not anahtar:
         sys.exit("GEMINI_API_KEY tanımlı değil (repo ayarları > Secrets > Actions).")
-    istek = urllib.request.Request(
-        f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent",
-        data=json.dumps({
-            "systemInstruction": {"parts": [{"text": YONERGE}]},
-            "contents": [{"role": "user", "parts": [{"text": json.dumps(girdi, ensure_ascii=False)}]}],
-            "generationConfig": {"responseMimeType": "application/json"},
-        }).encode(),
-        headers={"Content-Type": "application/json", "x-goog-api-key": anahtar},
-    )
-    for bekle in (20, 60, None):
+    veri = json.dumps({
+        "systemInstruction": {"parts": [{"text": YONERGE}]},
+        "contents": [{"role": "user", "parts": [{"text": json.dumps(girdi, ensure_ascii=False)}]}],
+        "generationConfig": {"responseMimeType": "application/json"},
+    }).encode()
+    for model, bekle in DENEMELER:
+        istek = urllib.request.Request(
+            f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+            data=veri, headers={"Content-Type": "application/json", "x-goog-api-key": anahtar})
         try:
-            with urllib.request.urlopen(istek, timeout=180) as y:
+            with urllib.request.urlopen(istek, timeout=120) as y:
                 aday = json.load(y)["candidates"][0]
             if aday.get("finishReason") != "STOP":
                 sys.exit(f"Gemini yanıtı tamamlanmadı: {aday.get('finishReason')}")
+            print("özetleyen model:", model)
             return json.loads("".join(p.get("text", "") for p in aday["content"]["parts"] if not p.get("thought")))
         except urllib.error.HTTPError as h:
-            if h.code not in (429, 500, 503) or bekle is None:
-                sys.exit(f"Gemini HTTP {h.code}: {h.read(400).decode('utf-8', 'replace')!r}")
-        except urllib.error.URLError as h:
-            if bekle is None:
-                sys.exit(f"Gemini'ye bağlanılamadı: {h.reason}")
+            hata = f"HTTP {h.code}: {h.read(400).decode('utf-8', 'replace')!r}"
+            if h.code not in (429, 500, 503):
+                sys.exit(f"Gemini {hata}")
+        except OSError as h:  # bağlantı hatası ve zaman aşımı
+            hata = repr(h)
+        print(f"{model}: {hata}", flush=True)
+        if bekle is None:
+            sys.exit("Gemini hiçbir denemede yanıt vermedi.")
         time.sleep(bekle)
 
 
@@ -297,6 +302,18 @@ def test():
         sayi_kur("2026-12-27", ham, {"haberler": []}); raise AssertionError("boş yanıt kabul edildi")
     except SystemExit:
         pass
+    import io
+    from unittest import mock
+    dolu = lambda: urllib.error.HTTPError("u", 503, "", {}, io.BytesIO(b"dolu"))
+    tamam = io.BytesIO(json.dumps({"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": '{"giris": "g"}'}]}}]}).encode())
+    with mock.patch.dict(os.environ, GEMINI_API_KEY="x"), mock.patch("time.sleep") as uyku, mock.patch("builtins.print"):
+        with mock.patch("urllib.request.urlopen", side_effect=[dolu(), TimeoutError(), tamam]) as ac:
+            assert gemini({}) == {"giris": "g"} and [MODEL in c.args[0].full_url for c in ac.call_args_list] == [True, False, True]
+        with mock.patch("urllib.request.urlopen", side_effect=lambda *a, **k: (_ for _ in ()).throw(dolu())):
+            try:
+                gemini({}); raise AssertionError("503 yutuldu")
+            except SystemExit:
+                assert uyku.call_count == 2 + len(DENEMELER) - 1
     with tempfile.TemporaryDirectory() as d:
         d = Path(d); (d / "veri").mkdir()
         assert sayfalari_uret(d / "veri", d) == 0 and "İlk sayı" in (d / "index.html").read_text("utf-8")
