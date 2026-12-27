@@ -5,6 +5,7 @@
   python scripts/bulten.py taslak DIZIN    raporu hazırlar: DIZIN/GÜN.json + taslak.md
   python scripts/bulten.py sayfa           bulten/veri/*.json dosyalarından sayfaları üretir
   python scripts/bulten.py eposta DOSYA    bir sayının e-posta HTML'ini basar
+  python scripts/bulten.py postala DIZIN   taslağı MAIL_ALICI adresine gönderir
   python scripts/bulten.py test            kendi kendini sınar (ağ gerekmez)
 
 Taslak üç ya da dört Gemini isteğiyle çıkar: konu seçimi, tam metinden yazım, kaynak ve dil denetimi (gerekirse iki tur).
@@ -17,12 +18,15 @@ import html
 import json
 import os
 import re
+import smtplib
+import ssl
 import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from email.message import EmailMessage
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -486,8 +490,11 @@ def sayfalari_uret(veri=VERI, hedef=BULTEN):
     return len(sayilari)
 
 
-def eposta(sayi):
-    """E-posta istemcileri harici CSS ve web yazı tipi yüklemediği için tablo düzeni ve satır içi stil."""
+def eposta(sayi, onay="", uyarilar=()):
+    """E-posta istemcileri harici CSS ve web yazı tipi yüklemediği için tablo düzeni ve satır içi stil.
+
+    onay: Arda'ya giden taslakta onay sayfasının adresi (o an web sayfası henüz yok).
+    """
     yazi = "font-family:'Segoe UI',-apple-system,Roboto,Helvetica,Arial,sans-serif"
     baslik = "font-family:Bahnschrift,'Arial Narrow','Roboto Condensed',Arial,sans-serif;font-weight:700"
     p = f'style="margin:0 0 16px;{yazi};font-size:17px;line-height:1.62;color:#C3C8D4"'
@@ -508,7 +515,12 @@ def eposta(sayi):
         s.append(satir(f'<h2 class="dosya" style="margin:0 0 18px;{baslik};font-size:25px;line-height:1.2;color:#E8C35A">Kısa kısa</h2>'
             + "".join(f'<p style="margin:0 0 18px;{yazi};font-size:16px;line-height:1.6;color:#C3C8D4"><b style="color:#F3F4F6">{bicim(k["baslik"])}</b><br>{guclu(k["metin"])} <span style="font-size:14px">{bag(k["kaynak"], link)}</span></p>' for k in sayi["kisa"]), 36, 20))
         s.append(cizgi)
-    web = f"{SITE}/bulten/{sayi['tarih']}/"
+    son = f'<a href="{SITE}/bulten/{sayi["tarih"]}/"{link}>Bu sayıyı web sitesinde oku</a>'
+    taslak = ""
+    if onay:
+        son = f'<a href="{html.escape(onay)}"{link}>Onay sayfasını aç</a>'
+        liste = "".join(f"<br>Kontrol et: {html.escape(u)}" for u in uyarilar)
+        taslak = satir(f'<p style="margin:0;{yazi};font-size:15px;line-height:1.6;color:#C3C8D4"><b style="color:#E8C35A">Taslak, henüz yayımlanmadı.</b> {son}{liste}</p>', 0, 28)
     return f"""<!doctype html>
 <html lang="tr">
 <head>
@@ -528,15 +540,46 @@ def eposta(sayi):
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:680px">
 <tr><td><img src="{SITE}/img/bulten-ust.jpg" width="680" alt="Gece, ay ışığında bilgisayar başında çalışan kurt" style="display:block;width:100%;height:auto;border:0;color:#8C94AA"></td></tr>
 {satir(f'<h1 class="ad" style="margin:0;{baslik};font-size:52px;line-height:1;color:#F3F4F6">{AD}</h1><p style="margin:14px 0 0;{yazi};font-size:15px;line-height:1.5;color:#E8C35A">{uzun_tarih(sayi["tarih"])} <span style="color:#8C94AA">&nbsp;{dakika(sayi)} dakikada okunur</span></p>', 4, 26)}
+{taslak}
 {satir(f'<p style="margin:0;{yazi};font-size:19px;line-height:1.58;color:#E5E7EB">Selam,<br>{guclu(sayi["giris"])}</p>', 0, 36)}
 {cizgi}
 {chr(10).join(s)}
-{satir(f'<p {p}>Yarın sabah görüşmek üzere.</p><p style="margin:0;{yazi};font-size:13px;line-height:1.6;color:#8C94AA">{NOT}<br><a href="{web}"{link}>Bu sayıyı web sitesinde oku</a></p>', 32, 48)}
+{satir(f'<p {p}>Yarın sabah görüşmek üzere.</p><p style="margin:0;{yazi};font-size:13px;line-height:1.6;color:#8C94AA">{NOT}<br>{son}</p>', 32, 48)}
 </table>
 </td></tr></table>
 </body>
 </html>
 """
+
+
+def duz_metin(sayi, onay):
+    """HTML göstermeyen istemciler için."""
+    s = [f"{AD}, {uzun_tarih(sayi['tarih'])}", f"Taslak, henüz yayımlanmadı. Onay sayfası: {onay}", sayi["giris"]]
+    for d in sayi["dosyalar"]:
+        s += [d["baslik"].upper(), *d["paragraflar"], "Neden önemli? " + d["neden"], "\n".join(f"{k['ad']}: {k['url']}" for k in d["kaynaklar"])]
+    s += [f"{k['baslik']}. {k['metin']} {k['kaynak']['url']}" for k in sayi["kisa"]]
+    return "\n\n".join(s).replace("**", "") + "\n"
+
+
+def postala(dizin):
+    ayar = {k: os.environ.get(k, "") for k in ("MAIL_SUNUCU", "MAIL_KULLANICI", "MAIL_SIFRE", "MAIL_ALICI")}
+    if eksik := [k for k, v in ayar.items() if not v]:
+        sys.exit(f"Mail gönderilmedi, eksik ayar: {', '.join(eksik)} (repo ayarları > Secrets > Actions).")
+    sayi = json.loads(next(dizin.glob("*.json")).read_text("utf-8"))
+    uyarilar = (dizin / "uyarilar.txt").read_text("utf-8").splitlines()
+    onay = os.environ.get("ONAY_ADRESI", "")
+    m = EmailMessage()
+    m["Subject"] = f"Taslak: {sayi['dosyalar'][0]['baslik'].replace('**', '')}"
+    m["From"] = email.utils.formataddr((AD, ayar["MAIL_KULLANICI"]))
+    m["To"] = ayar["MAIL_ALICI"]
+    m["Date"] = email.utils.localtime()
+    m["Message-ID"] = email.utils.make_msgid(domain=ayar["MAIL_KULLANICI"].rsplit("@", 1)[-1])
+    m.set_content(duz_metin(sayi, onay))
+    m.add_alternative(eposta(sayi, onay, uyarilar), subtype="html")
+    with smtplib.SMTP_SSL(ayar["MAIL_SUNUCU"], 465, context=ssl.create_default_context(), timeout=60) as s:
+        s.login(ayar["MAIL_KULLANICI"], ayar["MAIL_SIFRE"])
+        s.send_message(m)
+    print("taslak postalandı")
 
 
 # --- sınama ----------------------------------------------------------------
@@ -577,6 +620,15 @@ def test():
     except SystemExit:
         pass
 
+    assert "Onay sayfasını aç" in eposta(s, "https://github.com/x", ["<b>"]) and "&lt;b&gt;" in eposta(s, "https://github.com/x", ["<b>"]) and "Taslak" not in eposta(s)
+    ayar = {"MAIL_SUNUCU": "s", "MAIL_KULLANICI": "bulten@x.com", "MAIL_SIFRE": "p", "MAIL_ALICI": "a@x.com", "ONAY_ADRESI": "https://github.com/x"}
+    with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, ayar), mock.patch("smtplib.SMTP_SSL") as smtp, mock.patch("builtins.print"):
+        (Path(d) / "2026-12-27.json").write_text(json.dumps(s), "utf-8")
+        (Path(d) / "uyarilar.txt").write_text("u1\nu2", "utf-8")
+        postala(Path(d))
+        m = smtp.return_value.__enter__.return_value.send_message.call_args.args[0]
+        assert m["To"] == "a@x.com" and "\n" not in m["Subject"] and "Kontrol et: u2" in m.get_body(("html",)).get_content() and m.as_bytes()
+
     dolu = lambda: urllib.error.HTTPError("u", 503, "", {}, io.BytesIO(b"dolu"))
     yanit = lambda t: io.BytesIO(json.dumps({"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": t}]}}]}).encode())
     with mock.patch.dict(os.environ, GEMINI_API_KEY="x"), mock.patch("time.sleep") as uyku, mock.patch("builtins.print"):
@@ -616,6 +668,8 @@ def main():
     elif komut == "eposta" and len(sys.argv) == 3:
         sys.stdout.reconfigure(encoding="utf-8")
         print(eposta(json.loads(Path(sys.argv[2]).read_text("utf-8"))))
+    elif komut == "postala" and len(sys.argv) == 3:
+        postala(Path(sys.argv[2]))
     elif komut == "taslak" and len(sys.argv) == 3:
         cikti = Path(sys.argv[2])
         cikti.mkdir(parents=True, exist_ok=True)
@@ -625,6 +679,7 @@ def main():
         sayi, uyarilar = hazirla(dt.datetime.now(TR).date().isoformat(), haberler, [d["baslik"] for s in eski for d in s["dosyalar"] + s["kisa"]])
         (cikti / f"{sayi['tarih']}.json").write_text(json.dumps(sayi, ensure_ascii=False, indent=1) + "\n", "utf-8", newline="\n")
         (cikti / "taslak.md").write_text(md(sayi, uyarilar, hatalar), "utf-8", newline="\n")
+        (cikti / "uyarilar.txt").write_text("\n".join(uyarilar), "utf-8")
         # Günlükte tek satır: dosya sunucusuna erişilemeyen ağlarda taslak buradan okunur.
         print("TASLAK " + json.dumps({"sayi": sayi, "uyarilar": uyarilar, "hatalar": hatalar}, ensure_ascii=False))
     else:

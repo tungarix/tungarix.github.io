@@ -40,6 +40,36 @@ jobs:
         with:
           name: taslak
           path: taslak/*.json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: posta
+          path: taslak
+
+  # Taslak onay beklemeden Arda'ya gider. Ayrı iş: mail hatası yayını durdurmaz ama kırmızı görünür.
+  postala:
+    needs: taslak
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v8
+        with:
+          name: posta
+          path: taslak
+      - run: python scripts/bulten.py postala taslak
+        env:
+          MAIL_SUNUCU: mail.aktenak.tech
+          MAIL_KULLANICI: ${{ secrets.MAIL_KULLANICI }}
+          MAIL_SIFRE: ${{ secrets.MAIL_SIFRE }}
+          MAIL_ALICI: ${{ secrets.MAIL_ALICI }}
+          ONAY_ADRESI: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
 
   yayinla:
     needs: taslak
