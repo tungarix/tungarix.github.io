@@ -100,7 +100,7 @@ h1 img{width:clamp(280px,44vw,800px);height:auto;margin-left:-1.2vw}
 .yaptik>h2{font-size:clamp(1.5rem,2vw,2rem)}.yaptik>p{color:var(--kurk-2)}
 .yaptik ul{position:relative;margin-top:28px}
 .yaptik li a{display:block;width:44%;padding:clamp(5px,.9svh,12px) 0}
-.yaptik b{display:block;font-family:var(--dar);font-size:clamp(3rem,min(6vw,8.6svh),6rem);line-height:.92;letter-spacing:-.01em;transition:color .18s}
+.yaptik b{display:block;font-family:var(--dar);font-size:clamp(3rem,min(6vw,7.4svh),6rem);line-height:.92;letter-spacing:-.01em;transition:color .18s}
 .yaptik span{display:block;margin-top:9px;color:var(--sonuk)}
 .yaptik img{position:absolute;right:0;top:50%;width:52%;height:auto;border-radius:6px;opacity:0;transform:translateY(-50%);transition:opacity .3s;pointer-events:none;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .yaptik ul:not(:has(a:hover,a:focus-visible)) li:first-child img,.yaptik a:hover img,.yaptik ul:not(:has(a:hover)) a:focus-visible img{opacity:1}
