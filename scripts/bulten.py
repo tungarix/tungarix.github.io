@@ -35,9 +35,9 @@ TR = dt.timezone(dt.timedelta(hours=3))
 AYLAR = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()
 GUNLER = "Pazartesi Salı Çarşamba Perşembe Cuma Cumartesi Pazar".split()
 
-MODEL, YEDEK = "gemini-3.8-flash", "gemini-3.6-flash"
-# (model, başarısız olursa kaç saniye beklenecek). Yoğunluk modele özgü olduğu için yedekle dönüşümlü.
-DENEMELER = [(MODEL, 20), (YEDEK, 60), (MODEL, 180), (YEDEK, 300), (MODEL, None)]
+# (model, başarısız olursa kaç saniye beklenecek). Yoğunluk ve günlük sınır (20 istek) modele özgü, o yüzden sırayla gezilir.
+DENEMELER = [("gemini-helium", 5), ("gemini-4-hydrogen", 5), ("gemini-3.8-flash", 5), ("gemini-3.6-flash", 120),
+             ("gemini-helium", 5), ("gemini-4-hydrogen", 240), ("gemini-3.8-flash", 5), ("gemini-3.6-flash", None)]
 # Zamanlanmış iş gecikebiliyor: 24 saatten biraz geniş pencere, tekrarı eski sayılar eler.
 PENCERE_SAAT = 26
 KATEGORI_MAX = 25
@@ -259,7 +259,7 @@ def gemini(yonerge, girdi):
             hata = f"kullanılamaz yanıt ({aday.get('finishReason')})"
         except urllib.error.HTTPError as h:
             hata = f"HTTP {h.code}: {h.read(400).decode('utf-8', 'replace')!r}"
-            if h.code not in (429, 500, 503):
+            if h.code in (401, 403):  # anahtar sorunu, başka model çözmez
                 sys.exit(f"Gemini {hata}")
         except (OSError, ValueError, KeyError) as h:  # bağlantı, zaman aşımı, bozuk JSON
             hata = repr(h)
@@ -531,7 +531,7 @@ def test():
     yanit = lambda t: io.BytesIO(json.dumps({"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": t}]}}]}).encode())
     with mock.patch.dict(os.environ, GEMINI_API_KEY="x"), mock.patch("time.sleep") as uyku, mock.patch("builtins.print"):
         with mock.patch("urllib.request.urlopen", side_effect=[dolu(), TimeoutError(), yanit("bozuk"), yanit('{"giris": "g"}')]) as ac:
-            assert gemini("", {}) == {"giris": "g"} and [MODEL in c.args[0].full_url for c in ac.call_args_list] == [True, False, True, False]
+            assert gemini("", {}) == {"giris": "g"} and [m in c.args[0].full_url for (m, _), c in zip(DENEMELER, ac.call_args_list, strict=False)] == [True] * 4
         uyku.reset_mock()
         with mock.patch("urllib.request.urlopen", side_effect=lambda *a, **k: (_ for _ in ()).throw(dolu())):
             try:
