@@ -505,7 +505,29 @@ def sayfa(baslik, aciklama, yol, ust, icerik):
 """
 
 
-def sayfalari_uret(veri=VERI, hedef=BULTEN):
+def ana_sayfa(sayilari, dosya):
+    """Ana sayfada bulten:bas ile bulten:son arasını yeniler: son sayı, abonelik, önceki üç sayı."""
+    kisa_tarih = lambda iso: " ".join(uzun_tarih(iso).split(",")[0].split()[:2])
+    s = ""
+    if sayilari:
+        n = sayilari[0]
+        yol = f"/bulten/{n['tarih']}/"
+        s = (f'<article class="son">\n<time datetime="{n["tarih"]}">{uzun_tarih(n["tarih"])}</time>\n<h2><a href="{yol}">{bicim(n["dosyalar"][0]["baslik"])}</a></h2>\n'
+             f'<p>{bicim(n["giris"])}</p>\n<a class="devam" href="{yol}">Raporu oku, {dakika(n)} dakika</a>\n<p class="not">Yapay zekâ hazırlar, kaynakları içinde.</p>\n</article>\n')
+    s += ABONE
+    if sayilari[1:]:
+        s += '\n<section class="eski">\n<h3>Önceki sayılar</h3>\n<ul>\n' + "\n".join(
+            f'<li><a href="/bulten/{x["tarih"]}/"><time datetime="{x["tarih"]}">{kisa_tarih(x["tarih"])}</time><span>{bicim(x["dosyalar"][0]["baslik"])}</span></a></li>' for x in sayilari[1:4]) + "\n</ul>\n</section>"
+    with open(dosya, encoding="utf-8", newline="") as f:
+        ham = f.read()
+    yeni, n = re.subn(r"(<!-- bulten:bas[^>]*-->).*?(<!-- bulten:son -->)", lambda m: f'{m[1]}\n<div class="izgara">\n{s}\n</div>\n{m[2]}', ham.replace("\r\n", "\n"), flags=re.S)
+    if n != 1:
+        sys.exit("Ana sayfada bulten:bas / bulten:son işaretleri bulunamadı.")
+    with open(dosya, "w", encoding="utf-8", newline="") as f:
+        f.write(yeni.replace("\n", "\r\n") if "\r\n" in ham else yeni)
+
+
+def sayfalari_uret(veri=VERI, hedef=BULTEN, ana=None):
     sayilari = [json.loads(p.read_text("utf-8")) for p in sorted(veri.glob("*.json"), reverse=True)]
     kunye = lambda s: f'<p class="tarih">{uzun_tarih(s["tarih"])} <span>{dakika(s)} dakikada okunur</span></p>'
     ust = lambda etiket: f"<{etiket}>{AD}</{etiket}>"
@@ -524,6 +546,7 @@ def sayfalari_uret(veri=VERI, hedef=BULTEN):
     (hedef / "gizlilik").mkdir(exist_ok=True)
     (hedef / "gizlilik/index.html").write_text(sayfa("Aydınlatma metni", "Günlük Teknoloji Raporu aboneliğinde e-posta adresin nasıl kullanılıyor?", "/bulten/gizlilik/", "<h1>Aydınlatma metni</h1>", GIZLILIK), "utf-8", newline="\n")
     (hedef / "index.html").write_text(sayfa(AD, "Son 24 saatin teknoloji gündemi, her sabah: ne oldu, nasıl çalışıyor, neden önemli.", "/bulten/", ust("h1"), icerik), "utf-8", newline="\n")
+    ana_sayfa(sayilari, ana or hedef.parent / "index.html")
     return len(sayilari)
 
 
@@ -743,12 +766,17 @@ def test():
     with tempfile.TemporaryDirectory() as d:
         d = Path(d)
         (d / "veri").mkdir()
-        assert sayfalari_uret(d / "veri", d) == 0 and "İlk sayı" in (d / "index.html").read_text("utf-8")
+        ana = d / "ana.html"
+        ana.write_bytes("ön\r\n<!-- bulten:bas x -->\r\neski içerik\r\n<!-- bulten:son -->\r\nson".encode())
+        assert sayfalari_uret(d / "veri", d, ana) == 0 and "İlk sayı" in (d / "index.html").read_text("utf-8")
         for g in ("2026-12-26", "2026-12-27"):
             (d / "veri" / f"{g}.json").write_text(json.dumps({**s, "tarih": g}), "utf-8")
-        assert sayfalari_uret(d / "veri", d) == 2
+        assert sayfalari_uret(d / "veri", d, ana) == 2
         i = (d / "index.html").read_text("utf-8")
         assert "27 Aralık 2026, Pazar" in i and "/bulten/2026-12-26/" in i and 'action="https://aktenak.tech/bulten/abone"' in i and (d / "gizlilik/index.html").exists()
+        a = ana.read_bytes().decode()
+        assert a.startswith("ön\r\n<!-- bulten:bas x -->\r\n") and a.endswith("<!-- bulten:son -->\r\nson") and "eski içerik" not in a and a.count('class="izgara"') == 1
+        assert a.index("/bulten/2026-12-27/") < a.index('action="https://aktenak.tech/bulten/abone"') < a.index("/bulten/2026-12-26/") and "<script>" not in a
     print("test tamam")
 
 
