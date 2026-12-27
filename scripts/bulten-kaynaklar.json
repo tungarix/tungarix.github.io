@@ -1,0 +1,32 @@
+{
+  "Yapay zekâ": {
+    "Simon Willison": "https://simonwillison.net/atom/everything/",
+    "Hacker News 150+": "https://hnrss.org/newest?points=150",
+    "Import AI": "https://importai.substack.com/feed",
+    "r/LocalLLaMA": "https://www.reddit.com/r/LocalLLaMA/top/.rss?t=day"
+  },
+  "Oyun": {
+    "Game Developer": "https://www.gamedeveloper.com/rss.xml",
+    "Game From Scratch": "https://gamefromscratch.com/feed/",
+    "Rock Paper Shotgun": "https://www.rockpapershotgun.com/feed",
+    "GameDiscoverCo": "https://newsletter.gamediscover.co/feed"
+  },
+  "Donanım": {
+    "Phoronix": "https://www.phoronix.com/rss.php",
+    "Tom's Hardware": "https://www.tomshardware.com/feeds/all"
+  },
+  "Açık kaynak": {
+    "It's FOSS": "https://itsfoss.com/feed/",
+    "LWN": "https://lwn.net/headlines/newrss",
+    "GitHub Blog": "https://github.blog/feed/"
+  },
+  "Bilim": {
+    "Quanta Magazine": "https://www.quantamagazine.org/feed/",
+    "Nature": "https://www.nature.com/nature.rss"
+  },
+  "Türkiye": {
+    "Webrazzi": "https://webrazzi.com/feed",
+    "ShiftDelete": "https://shiftdelete.net/feed",
+    "DonanımHaber": "https://www.donanimhaber.com/rss/tum/"
+  }
+}
