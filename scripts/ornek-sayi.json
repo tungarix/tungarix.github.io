@@ -1,0 +1,117 @@
+{
+ "tarih": "2026-12-27",
+ "giris": "Bugünün en ilginç haberi bir ürün değil, bir ölçüm: buluttaki en güçlü yapay zekâların bir yıl önce yaptığını artık bir dizüstü bilgisayar yapabiliyor. Bir de kötü haber var. Seni görüntülü arayan tanıdık yüz, geçen haftaki kurbanın kaydı olabilir.",
+ "dosyalar": [
+  {
+   "baslik": "Dizüstündeki yapay zekâ, zirvenin 11 ay gerisinde",
+   "paragraflar": [
+    "Epoch AI, 48 GB bellekli bir MacBook Pro'ya sığan açık modellerin en güçlü bulut modellerini ne kadar geriden izlediğini ölçtü. Ocak 2024'ten bu yana ortalama fark **11,2 ay**. Araştırmacılar en yüksek puanlı üç modeli gerçek bir kodlama göreviyle denedi ve kullanılabilir buldu. Fark her alanda aynı değil: küçük modeller kod yazmada ve sayısal akıl yürütmede zirveye daha yakın, ezber gerektiren genel bilgide ise belirgin biçimde geride.",
+    "Aynı gün gelen bir başka haber bu eğilimin ne kadar uca gidebileceğini gösteriyor. Fermion Research, Thinking Machines Lab'in 26,4 milyar parametreli Inkling 2 Mini modelini sıkıştırıp **4,8 GB'lık tek dosyaya** indirdi. Neutrino-2 adlı bu sürüm 16 GB bellekli fansız bir MacBook Air'de ya da 8 GB'lık bir Nvidia kartında çalışıyor. Temel modelin zaten sıkıştırılmış resmî dosyası yaklaşık 19,5 GB.",
+    "Bedeli de var. Şirketin kendi testlerinde doğruluk ortalamada korunuyor, ama lisansüstü bilim sorularından oluşan GPQA-Diamond'da puan 85,6'dan 78,8'e düşüyor. Kullanıcılar modelin döngüye girdiğini bildiriyor; biri aynı komutu 164 kez art arda çalıştırdığını kaydetmiş. Fermion döngüleri azaltmayı amaçlayan güncellemeler yayımladı."
+   ],
+   "neden": "Kodunu ya da belgelerini buluta göndermek istemeyenler için yerel model artık gerçek bir seçenek. Epoch, eğilim sürerse Claude Fable 5 düzeyinin 2027 ortasında bir dizüstüne sığabileceğini hesaplıyor.",
+   "kaynaklar": [
+    {
+     "ad": "epoch.ai",
+     "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+    },
+    {
+     "ad": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-startup-crams-26-4b-reasoning-model-into-4-8gb-file-for-fanless-macbook-air-and-8gb-nvidia-gpus-neutrino-2-hits-102-tokens-per-second-but-early-testers-report-endless-loops"
+    }
+   ]
+  },
+  {
+   "baslik": "Nvidia, müşterilerinin rakibi olmaya hazırlanıyor",
+   "paragraflar": [
+    "Jensen Huang, No Priors podcast'inde Nvidia'nın **öncü model geliştiren bir şirket** olacağını söyledi. Huang'a göre şirket robotik, otonom sürüş ve biyoloji modellerinde zaten önde; geride olduğu tek alan dil modelleri. Bu açığı Nemotron-4 ile kapatmayı planlıyor. Hedef OpenAI ya da Google'ı yakın zamanda geçmek değil, iş ortaklarının kendi alanlarına göre eğitebileceği kadar güçlü açık modeller sunmak.",
+    "İkinci plan gelir modelini değiştiriyor. Nvidia, son kullanımı konusunda kaygı duyulan yerlerde donanımı satmak yerine **mülkiyetini elinde tutup kiralayacak**. Huang bunun şirketi dünyanın en büyük düzenli gelir sahiplerinden biri yapabileceğini düşünüyor."
+   ],
+   "neden": "Nvidia çiplerini alan bulut ve yapay zekâ şirketleri, aynı tedarikçiyi hem model hem kiralama tarafında karşılarında bulabilir.",
+   "kaynaklar": [
+    {
+     "ad": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-plans-to-become-a-frontier-model-company-will-rent-out-ai-hardware-and-monitor-chips-for-decades-jensen-huang-eyes-massive-recurring-revenue-while-rivaling-top-customers"
+    }
+   ]
+  },
+  {
+   "baslik": "Görüntülü aramadaki tanıdık yüz, bir önceki kurban olabilir",
+   "paragraflar": [
+    "FBI'ın FaceStealer adını verdiği yöntem, tanıdığın birinin ele geçirilmiş hesabından gelen görüşme davetiyle başlıyor. Sahte Zoom ya da Teams ekranında o kişinin **daha önce gizlice kaydedilmiş görüntüsü** oynuyor. Ardından uydurma bir ses arızası çıkıyor ve senden bir düzeltme kurman isteniyor. Kurduğun şey zararlı yazılım; bu sırada senin kameran da bir sonraki hedef için kaydediliyor.",
+    "FBI, Kuzey Kore destekli grubun bu yolla son 18 ayda **400 milyon dolardan fazla** kripto para çaldığını söylüyor. Wall Street Journal'ın incelediği sunucu verilerine göre saldırganlar zararlı yazılım yazarken ve kurban seçerken Gemini, ChatGPT, Claude ve Grok'tan yararlandı. Anthropic ve OpenAI bağlantılı hesapları kapattı."
+   ],
+   "neden": "Yüzünü görmek artık kimlik doğrulaması sayılmaz. Görüşme sırasında bir şey kurman istenirse kapat ve o kişiye başka bir kanaldan ulaş.",
+   "kaynaklar": [
+    {
+     "ad": "ShiftDelete",
+     "url": "https://shiftdelete.net/kuzey-koreli-hackerlar-chatgpt-gemini-claude-facestealer"
+    }
+   ]
+  },
+  {
+   "baslik": "Bir yapay zekâ, çip tasarımının orta bölümünü üstlendi",
+   "paragraflar": [
+    "Çinli MiniMax, M4 modelinin yazılı bir tarifi **bitmiş çip yerleşimine** dönüştürdüğünü açıkladı. Model devreleri tanımlayan kodu ve testleri yazdı, yedi Çin yapımı tasarım aracını çalıştırdı ve hataları azaltmak için turlar attı. Mimariyi belirlemek ve son onayı vermek yine mühendislerde kaldı.",
+    "Çip tek bir iş yapıyor: modelin, sıradaki kelime için konuşmanın hangi bölümlerine bakacağını seçtiği dikkat hesabı. Tasarım 55 nanometre üretim için hazırlandı ve henüz silikona basılmadı. Yeniden programlanabilir FPGA kartlarında 49,2 milyon test girdisini hatasız geçti. Bir iş yükünde Nvidia RTX PRO 6000'den 7,86 kata kadar verimli olduğu ise **ekibin kendi hesabı**."
+   ],
+   "neden": "55 nanometre eski bir teknoloji, ama Çin'deki fabrikalarda üretilebiliyor. Yerli yazılımla birleşince dışarıya bağımlılığı azaltan bir yol gösteriyor.",
+   "kaynaklar": [
+    {
+     "ad": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/semiconductors/chinese-minimax-ai-model-designed-a-55nm-ai-accelerator-with-china-made-chip-software-claims-up-to-7-86-times-the-energy-efficiency-of-nvidias-rtx-pro-6000-though-it-has-only-run-on-fpgas"
+    }
+   ]
+  }
+ ],
+ "kisa": [
+  {
+   "baslik": "Proxmox kullanıyorsan güncelle",
+   "metin": "Tek bir konteynerin konsoluna erişebilen kullanıcı, ana makinede root olarak komut çalıştırabiliyor. Düzeltme Proxmox VE 9 için spiceterm 3.4.3 ile geldi.",
+   "kaynak": {
+    "ad": "stepsecurity.io",
+    "url": "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root"
+   }
+  },
+  {
+   "baslik": "Coinbase'den 86 milyon dolar çalındı",
+   "metin": "Saldırganlar para çekme sistemindeki bir açığı kullandı. Borsa, kaybın kurumsal hesaptan olduğunu ve kullanıcı varlıklarının güvende olduğunu söylüyor.",
+   "kaynak": {
+    "ad": "DonanımHaber",
+    "url": "https://www.donanimhaber.com/kripto-para-dunyasinda-yeni-saldiri--214713"
+   }
+  },
+  {
+   "baslik": "macOS 27, Raspberry Pi 5'te doğrudan açılıyor",
+   "metin": "Project Malum ve Pectin öykünme kullanmıyor, Xcode bile çalışıyor. Kurulumu hazırlamak için yine de Apple Silicon bir Mac gerekiyor.",
+   "kaynak": {
+    "ad": "Tom's Hardware",
+    "url": "https://www.tomshardware.com/raspberry-pi/macos-27-runs-natively-on-a-raspberry-pi-5-with-a-single-command-open-source-project-malum-and-pectin-tools-use-custom-metal-drivers-and-kernelcache-translation-no-emulation-required"
+   }
+  },
+  {
+   "baslik": "SHA-512'de pratik çakışma sınırı 38 adıma çıktı",
+   "metin": "Araştırmacılar zayıflatılmış sürümde 37 ve 38 adımlık ilk pratik çakışmaları buldu; önceki sınır 36'ydı. Bu, algoritmanın adımı azaltılmış hâli.",
+   "kaynak": {
+    "ad": "eprint.iacr.org",
+    "url": "https://eprint.iacr.org/2026/3595"
+   }
+  },
+  {
+   "baslik": "Windows 11, Core 2 Duo'da açıldı",
+   "metin": "WinPOPBit 1.1, eski işlemcilerde olmayan PopCnt komutunu çekirdekte yazılımla karşılıyor. Proje hâlâ deneysel.",
+   "kaynak": {
+    "ad": "Tom's Hardware",
+    "url": "https://www.tomshardware.com/software/windows/modders-break-windows-11s-unbreakable-cpu-requirement-now-boots-on-core-2-duo-athlon-64-and-64-bit-pentium-4-cpus"
+   }
+  },
+  {
+   "baslik": "Elektrik tedarikçini seçme sınırı düştü",
+   "metin": "Yıllık serbest tüketici limiti 1 Ocak 2027'de 500'den 300 kWh'ye iniyor. Devlet desteğindeki 3.000 kWh sınırı ayrı bir kural.",
+   "kaynak": {
+    "ad": "DonanımHaber",
+    "url": "https://www.donanimhaber.com/elektrikte-serbest-tuketici-limiti-300-kwh-oldu-ne-olacak--214707"
+   }
+  }
+ ]
+}

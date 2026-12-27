@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: '17 4 * * *' # 07:17 Türkiye
   workflow_dispatch:
+    inputs:
+      mail_denemesi:
+        description: Gemini'yi çağırmadan örnek sayıyı yalnız Arda'ya postala
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -33,9 +38,13 @@ jobs:
       - name: Haberleri topla ve özetlet
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        if: ${{ !inputs.mail_denemesi }}
         run: |
           python scripts/bulten.py taslak taslak
           cat taslak/taslak.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Örnek sayı (mail denemesi)
+        if: ${{ inputs.mail_denemesi }}
+        run: mkdir taslak && cp scripts/ornek-sayi.json taslak/ && echo 'Bu bir mail denemesi, onaylanacak bir şey yok.' > taslak/uyarilar.txt
       - uses: actions/upload-artifact@v7
         with:
           name: taslak
@@ -73,6 +82,7 @@ jobs:
 
   yayinla:
     needs: taslak
+    if: ${{ !inputs.mail_denemesi }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:

@@ -111,7 +111,9 @@ Yalnız şu biçimde JSON döndür:
 DENETIM = f"""Bir haber raporunun doğruluk denetçisi ve son okuma editörüsün. Sana kaynak metinler ve onlardan yazılmış taslak verilir. {VERI_UYARISI}
 
 Taslaktaki her cümleyi kaynaklarla karşılaştır:
-- Kaynakta dayanağı olmayan bilgiyi çıkar ya da kaynağın dediğine göre düzelt. Kesinlik derecesini koru: "planlıyor" olan "yaptı" olmasın, iddia gerçek gibi durmasın.
+- Kaynakta dayanağı olmayan bilgiyi çıkar ya da kaynağın dediğine göre düzelt. 
+- Kesinlik derecesini koru, en sık hata burada yapılıyor. Kaynak "planlıyor" diyorsa "yapacak" ya da "yaptı" yazma. "Olabilir" diyorsa "saptadı" yazma. "Dondurulması için çalışıyor" ise "dondurdu" yazma. Şirketin kendi iddiasını kimin söylediğiyle ver.
+- Abartma: kaynak "bazı sistemler kapatıldı" diyorsa "felç oldu" yazma. Birbirine bağlı olmayan haberleri aynı dosyada bağlıymış gibi anlatma.
 - Rakam, birim, sürüm, tarih ve isimleri tek tek kontrol et. supheli_sayilar listesindekiler kaynakta otomatik bulunamadı; onlara özellikle bak.
 - Giriş yazısını da dosyalarla karşılaştır.
 - Kalın işaretlerini ve JSON biçimini koru.
@@ -575,7 +577,9 @@ def postala(dizin):
     m["Date"] = email.utils.localtime()
     m["Message-ID"] = email.utils.make_msgid(domain=ayar["MAIL_KULLANICI"].rsplit("@", 1)[-1])
     m.set_content(duz_metin(sayi, onay))
-    m.add_alternative(eposta(sayi, onay, uyarilar), subtype="html")
+    # Kapak görseli mailin içinde gider: uzaktan resim engellense de görünür.
+    m.add_alternative(eposta(sayi, onay, uyarilar).replace(f"{SITE}/img/bulten-ust.jpg", "cid:kapak"), subtype="html")
+    m.get_payload()[1].add_related((KOK / "img/bulten-ust.jpg").read_bytes(), "image", "jpeg", cid="<kapak>", disposition="inline")
     with smtplib.SMTP_SSL(ayar["MAIL_SUNUCU"], 465, context=ssl.create_default_context(), timeout=60) as s:
         s.login(ayar["MAIL_KULLANICI"], ayar["MAIL_SIFRE"])
         s.send_message(m)
@@ -627,7 +631,7 @@ def test():
         (Path(d) / "uyarilar.txt").write_text("u1\nu2", "utf-8")
         postala(Path(d))
         m = smtp.return_value.__enter__.return_value.send_message.call_args.args[0]
-        assert m["To"] == "a@x.com" and "\n" not in m["Subject"] and "Kontrol et: u2" in m.get_body(("html",)).get_content() and m.as_bytes()
+        assert m["To"] == "a@x.com" and "\n" not in m["Subject"] and "Kontrol et: u2" in m.get_body(("html",)).get_content() and "cid:kapak" in m.get_body(("html",)).get_content() and b"Content-ID: <kapak>" in m.as_bytes()
 
     dolu = lambda: urllib.error.HTTPError("u", 503, "", {}, io.BytesIO(b"dolu"))
     yanit = lambda t: io.BytesIO(json.dumps({"candidates": [{"finishReason": "STOP", "content": {"parts": [{"text": t}]}}]}).encode())
