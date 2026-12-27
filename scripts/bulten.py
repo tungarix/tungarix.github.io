@@ -509,7 +509,7 @@ def sayfa(baslik, aciklama, yol, ust, icerik):
 def ana_sayfa(sayilari, dosya):
     """Ana sayfada bulten:bas ile bulten:son arasını yeniler: son sayı, abonelik, önceki üç sayı."""
     kisa_tarih = lambda iso: " ".join(uzun_tarih(iso).split(",")[0].split()[:2])
-    s = ""
+    s = '<article class="son">\n<h2>İlk sayı bu gece hazırlanıyor</h2>\n<p>Sen uyurken son 24 saatin teknoloji haberleri toplanır, sabah 08.00 gibi burada olur.</p>\n</article>\n'
     if sayilari:
         n = sayilari[0]
         yol = f"/bulten/{n['tarih']}/"
@@ -769,14 +769,14 @@ def test():
         (d / "veri").mkdir()
         ana = d / "ana.html"
         ana.write_bytes("ön\r\n<!-- bulten:bas x -->\r\neski içerik\r\n<!-- bulten:son -->\r\nson".encode())
-        assert sayfalari_uret(d / "veri", d, ana) == 0 and "İlk sayı" in (d / "index.html").read_text("utf-8")
+        assert sayfalari_uret(d / "veri", d, ana) == 0 and "İlk sayı" in (d / "index.html").read_text("utf-8") and "İlk sayı" in ana.read_text("utf-8")
         for g in ("2026-12-26", "2026-12-27"):
             (d / "veri" / f"{g}.json").write_text(json.dumps({**s, "tarih": g}), "utf-8")
         assert sayfalari_uret(d / "veri", d, ana) == 2
         i = (d / "index.html").read_text("utf-8")
         assert "27 Aralık 2026, Pazar" in i and "/bulten/2026-12-26/" in i and 'action="https://aktenak.tech/bulten/abone"' in i and (d / "gizlilik/index.html").exists()
         a = ana.read_bytes().decode()
-        assert a.startswith("ön\r\n<!-- bulten:bas x -->\r\n") and a.endswith("<!-- bulten:son -->\r\nson") and "eski içerik" not in a and a.count('class="izgara"') == 1
+        assert a.startswith("ön\r\n<!-- bulten:bas x -->\r\n") and a.endswith("<!-- bulten:son -->\r\nson") and "eski içerik" not in a and "İlk sayı" not in a and a.count('class="izgara"') == 1
         assert a.index("/bulten/2026-12-27/") < a.index('action="https://aktenak.tech/bulten/abone"') < a.index("/bulten/2026-12-26/") and "<script>" not in a
     print("test tamam")
 
