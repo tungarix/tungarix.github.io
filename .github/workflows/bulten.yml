@@ -1,9 +1,9 @@
 name: Günlük bülten
 
-# Her sabah taslak hazırlanır. Yayın, "bulten-yayin" ortamında Arda onaylayınca olur.
+# Her sabah taslak hazırlanıp Arda'ya postalanır. O durdurmazsa 08:00'de siteye ve abonelere gider.
 on:
   schedule:
-    - cron: '17 4 * * *' # 07:17 Türkiye
+    - cron: '17 3 * * *' # 06:17 Türkiye; Gemini yarım saat sürebiliyor, GitHub geç başlatabiliyor
   workflow_dispatch:
     inputs:
       mail_denemesi:
@@ -19,15 +19,7 @@ jobs:
     timeout-minutes: 45
     permissions:
       contents: read
-      actions: read
     steps:
-      # Ortam yoksa GitHub onu korumasız kendisi açar ve sayı onaysız yayımlanır.
-      - name: Onay koruması açık mı
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh api "repos/$GITHUB_REPOSITORY/environments/bulten-yayin" \
-            --jq '[.protection_rules[] | select(.type == "required_reviewers")] | length' | grep -qx 1
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
@@ -44,7 +36,7 @@ jobs:
           cat taslak/taslak.md >> "$GITHUB_STEP_SUMMARY"
       - name: Örnek sayı (mail denemesi)
         if: ${{ inputs.mail_denemesi }}
-        run: mkdir taslak && cp scripts/ornek-sayi.json taslak/ && echo 'Bu bir mail denemesi, onaylanacak bir şey yok.' > taslak/uyarilar.txt
+        run: mkdir taslak && cp scripts/ornek-sayi.json taslak/ && echo 'Bu bir mail denemesi, abonelere gitmeyecek.' > taslak/uyarilar.txt
       - uses: actions/upload-artifact@v7
         with:
           name: taslak
@@ -82,12 +74,9 @@ jobs:
 
   yayinla:
     needs: taslak
-    if: ${{ !inputs.mail_denemesi }}
+    if: ${{ !inputs.mail_denemesi && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    environment:
-      name: bulten-yayin
-      url: https://tungarix.github.io/bulten/
+    timeout-minutes: 130
     permissions:
       contents: write
       pages: write
@@ -101,11 +90,14 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: taslak
-          path: bulten/veri
+          path: yeni
+      - run: python scripts/bulten.py bekle
       - name: Sayfaları üret ve gönder
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          git pull -q --ff-only
+          mkdir -p bulten/veri && cp yeni/*.json bulten/veri/
           python scripts/bulten.py sayfa
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
@@ -115,3 +107,8 @@ jobs:
           git push
           # Actions'ın kendi push'u Pages'i tetiklemez, derlemeyi biz isteriz.
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Abonelere gönder
+        env:
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          RESEND_SEGMENT: ${{ vars.RESEND_SEGMENT }}
+        run: python scripts/bulten.py yolla yeni/*.json

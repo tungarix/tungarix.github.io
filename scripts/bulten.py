@@ -6,6 +6,8 @@
   python scripts/bulten.py sayfa           bulten/veri/*.json dosyalarından sayfaları üretir
   python scripts/bulten.py eposta DOSYA    bir sayının e-posta HTML'ini basar
   python scripts/bulten.py postala DIZIN   taslağı MAIL_ALICI adresine gönderir
+  python scripts/bulten.py bekle           08:00'i bekler, Arda'ya durdurmak için en az 15 dakika bırakır
+  python scripts/bulten.py yolla DOSYA     sayıyı Resend ile bütün abonelere gönderir (aynı sayıyı iki kez göndermez)
   python scripts/bulten.py test            kendi kendini sınar (ağ gerekmez)
 
 Taslak üç ya da dört Gemini isteğiyle çıkar: konu seçimi, tam metinden yazım, kaynak ve dil denetimi (gerekirse iki tur).
@@ -419,7 +421,38 @@ def bag(k, stil=""):
     return f'<a href="{html.escape(k["url"])}" target="_blank" rel="noopener"{stil}>{html.escape(k["ad"])}</a>'
 
 
-NOT = "Haberleri yapay zekâ derler ve kaynaklarıyla karşılaştırır, Arda okuyup onaylar. Yine de hata olabilir; ayrıntı için kaynağa bak."
+NOT = "Haberleri yapay zekâ derler, yazar ve kaynaklarıyla karşılaştırır; yayından önce her haberi bir insan doğrulamaz. Hata olabilir; ayrıntı için kaynağa bak."
+
+
+ABONE = """<section class="abone" id="abone">
+<h2>Her sabah 08.00'de kutunda</h2>
+<p>Ücretsiz. İstediğin gün tek tıkla çıkarsın.</p>
+<form method="post" action="https://aktenak.tech/bulten/abone">
+<label for="eposta">E-posta adresin</label>
+<input id="eposta" name="eposta" type="email" autocomplete="email" required maxlength="254">
+<label class="riza"><input type="checkbox" name="riza" value="evet" required><span>E-posta adresimin, raporu göndermek için yurt dışındaki gönderim servisi Resend'e aktarılmasına açık rıza veriyorum.</span></label>
+<div class="bos" aria-hidden="true"><label for="web">Boş bırak</label><input id="web" name="web" tabindex="-1" autocomplete="off"></div>
+<button>Abone ol</button>
+</form>
+<p class="ince">Verini nasıl kullandığımız: <a href="/bulten/gizlilik/">Aydınlatma metni</a></p>
+</section>"""
+
+GIZLILIK = """<p class="giris">Günlük Teknoloji Raporu'na abone olurken yalnız e-posta adresini alıyoruz. Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) madde 10 kapsamındaki aydınlatmadır.</p>
+<div class="metin">
+<h2>Veri sorumlusu</h2>
+<p>Arda Akgüneş (Aktenak). İletişim: <a href="mailto:iletisim@aktenak.tech">iletisim@aktenak.tech</a></p>
+<h2>Hangi veriyi, neden işliyoruz?</h2>
+<p>E-posta adresini, abonelik tarihini ve abonelik durumunu işliyoruz. Amaç, istediğin raporu sana göndermek ve çıkmak istediğinde bunu uygulamak. Kötüye kullanımı önlemek için abonelik isteği sırasında IP adresin kısa süreyle istek sınırlamada kullanılır, abone kaydına yazılmaz.</p>
+<h2>Hangi yolla ve hangi hukuki sebeple?</h2>
+<p>Adresini abonelik formundan, elektronik ortamda alıyoruz. Hukuki sebep, onay kutusu ve onay mailiyle verdiğin açık rızadır (KVKK madde 5/1). İstek sınırlamada ise meşru menfaate dayanıyoruz (madde 5/2-f).</p>
+<h2>Kime aktarılıyor?</h2>
+<p>Rapor, ABD merkezli e-posta servisi <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">Resend</a> ile gönderiliyor ve abone listesi orada duruyor. Abonelik formu Cloudflare altyapısında çalışıyor. Yurt dışına aktarım açık rızana dayanır. Adresini reklam için kullanmıyoruz ve satmıyoruz.</p>
+<h2>Ne kadar saklanıyor?</h2>
+<p>Aboneliğin sürdükçe. Çıktığında sana mail gitmez; yanlışlıkla yeniden eklenmemen için adresin "çıktı" olarak durur. Tamamen silinmesini istersen yazman yeterli, en geç 30 günde sileriz.</p>
+<h2>Hakların</h2>
+<p>KVKK madde 11 uyarınca verinin işlenip işlenmediğini öğrenebilir, bilgi isteyebilir, düzeltilmesini ya da silinmesini isteyebilir, aktarıldığı kişileri öğrenebilir, itiraz edebilir ve zararın varsa giderilmesini talep edebilirsin. Açık rızanı istediğin an geri alabilirsin: her mailin altındaki çıkış bağlantısını kullan ya da <a href="mailto:iletisim@aktenak.tech">iletisim@aktenak.tech</a> adresine yaz.</p>
+<p>Son güncelleme: 27 Aralık 2026</p>
+</div>"""
 
 
 def govde(sayi):
@@ -480,22 +513,25 @@ def sayfalari_uret(veri=VERI, hedef=BULTEN):
         yol = hedef / s["tarih"] / "index.html"
         yol.parent.mkdir(parents=True, exist_ok=True)
         yol.write_text(sayfa(f"{AD}, {uzun_tarih(s['tarih'])}", metin(s["giris"].replace("**", ""), 155), f"/bulten/{s['tarih']}/",
-                             ust("h1"), kunye(s) + "\n" + govde(s) + '\n<p class="arsiv-link"><a href="/bulten/">Bütün sayılar</a></p>'), "utf-8", newline="\n")
+                             ust("h1"), kunye(s) + "\n" + govde(s) + "\n" + ABONE + '\n<p class="arsiv-link"><a href="/bulten/">Bütün sayılar</a></p>'), "utf-8", newline="\n")
     if sayilari:
-        icerik = kunye(sayilari[0]) + "\n" + govde(sayilari[0])
+        icerik = kunye(sayilari[0]) + "\n" + govde(sayilari[0]) + "\n" + ABONE
         if sayilari[1:]:
             satir = lambda s: f'<li><a href="/bulten/{s["tarih"]}/"><time datetime="{s["tarih"]}">{uzun_tarih(s["tarih"])}</time><span>{bicim(s["dosyalar"][0]["baslik"])}</span></a></li>'
             icerik += '\n<section class="arsiv">\n<h2>Önceki sayılar</h2>\n<ul>\n' + "\n".join(map(satir, sayilari[1:])) + "\n</ul>\n</section>"
     else:
-        icerik = '<p class="giris">İlk sayı hazırlanıyor. Yayımlandığında burada olacak.</p>'
+        icerik = '<p class="giris">İlk sayı hazırlanıyor. Yayımlandığında burada olacak.</p>\n' + ABONE
+    (hedef / "gizlilik").mkdir(exist_ok=True)
+    (hedef / "gizlilik/index.html").write_text(sayfa("Aydınlatma metni", "Günlük Teknoloji Raporu aboneliğinde e-posta adresin nasıl kullanılıyor?", "/bulten/gizlilik/", "<h1>Aydınlatma metni</h1>", GIZLILIK), "utf-8", newline="\n")
     (hedef / "index.html").write_text(sayfa(AD, "Son 24 saatin teknoloji gündemi, her sabah: ne oldu, nasıl çalışıyor, neden önemli.", "/bulten/", ust("h1"), icerik), "utf-8", newline="\n")
     return len(sayilari)
 
 
-def eposta(sayi, onay="", uyarilar=()):
+def eposta(sayi, onay="", uyarilar=(), cikis=""):
     """E-posta istemcileri harici CSS ve web yazı tipi yüklemediği için tablo düzeni ve satır içi stil.
 
-    onay: Arda'ya giden taslakta onay sayfasının adresi (o an web sayfası henüz yok).
+    onay: Arda'ya giden taslakta çalışma sayfasının adresi (o an web sayfası henüz yok).
+    cikis: abonelere gidende abonelikten çıkma adresi.
     """
     yazi = "font-family:'Segoe UI',-apple-system,Roboto,Helvetica,Arial,sans-serif"
     baslik = "font-family:Bahnschrift,'Arial Narrow','Roboto Condensed',Arial,sans-serif;font-weight:700"
@@ -518,11 +554,13 @@ def eposta(sayi, onay="", uyarilar=()):
             + "".join(f'<p style="margin:0 0 18px;{yazi};font-size:16px;line-height:1.6;color:#C3C8D4"><b style="color:#F3F4F6">{bicim(k["baslik"])}</b><br>{guclu(k["metin"])} <span style="font-size:14px">{bag(k["kaynak"], link)}</span></p>' for k in sayi["kisa"]), 36, 20))
         s.append(cizgi)
     son = f'<a href="{SITE}/bulten/{sayi["tarih"]}/"{link}>Bu sayıyı web sitesinde oku</a>'
+    if cikis:
+        son += f' · <a href="{cikis}"{link}>Abonelikten çık</a>'
     taslak = ""
     if onay:
-        son = f'<a href="{html.escape(onay)}"{link}>Onay sayfasını aç</a>'
+        son = f'<a href="{html.escape(onay)}"{link}>Göndermeyi durdur</a>'
         liste = "".join(f"<br>Kontrol et: {html.escape(u)}" for u in uyarilar)
-        taslak = satir(f'<p style="margin:0;{yazi};font-size:15px;line-height:1.6;color:#C3C8D4"><b style="color:#E8C35A">Taslak, henüz yayımlanmadı.</b> {son}{liste}</p>', 0, 28)
+        taslak = satir(f'<p style="margin:0;{yazi};font-size:15px;line-height:1.6;color:#C3C8D4"><b style="color:#E8C35A">Taslak. Durdurmazsan 08.00&#x27;de abonelere gider.</b> {son} (açılan sayfada Cancel workflow){liste}</p>', 0, 28)
     return f"""<!doctype html>
 <html lang="tr">
 <head>
@@ -554,13 +592,13 @@ def eposta(sayi, onay="", uyarilar=()):
 """
 
 
-def duz_metin(sayi, onay):
+def duz_metin(sayi, onay="", cikis=""):
     """HTML göstermeyen istemciler için."""
-    s = [f"{AD}, {uzun_tarih(sayi['tarih'])}", f"Taslak, henüz yayımlanmadı. Onay sayfası: {onay}", sayi["giris"]]
+    s = [f"{AD}, {uzun_tarih(sayi['tarih'])}", *([f"Taslak. Durdurmazsan 08.00'de abonelere gider. Durdurmak için (Cancel workflow): {onay}"] if onay else []), sayi["giris"]]
     for d in sayi["dosyalar"]:
         s += [d["baslik"].upper(), *d["paragraflar"], "Neden önemli? " + d["neden"], "\n".join(f"{k['ad']}: {k['url']}" for k in d["kaynaklar"])]
     s += [f"{k['baslik']}. {k['metin']} {k['kaynak']['url']}" for k in sayi["kisa"]]
-    return "\n\n".join(s).replace("**", "") + "\n"
+    return "\n\n".join(s + ([f"Abonelikten çık: {cikis}"] if cikis else [])).replace("**", "") + "\n"
 
 
 def postala(dizin):
@@ -584,6 +622,45 @@ def postala(dizin):
         s.login(ayar["MAIL_KULLANICI"], ayar["MAIL_SIFRE"])
         s.send_message(m)
     print("taslak postalandı")
+
+
+CIKIS = "{{{RESEND_UNSUBSCRIBE_URL}}}"
+
+
+def abone_metni(metin_):
+    """Resend üçlü süslü parantezi şablon sayar; haber metnindekini böler, yalnız çıkış bağlantısı kalır."""
+    return "CIKIS".join(x.replace("{{{", "{ { {") for x in metin_.split(CIKIS)).replace("CIKIS", CIKIS)
+
+
+def resend(yontem, yol, govde_=None):
+    istek = urllib.request.Request("https://api.resend.com" + yol, method=yontem, data=govde_ and json.dumps(govde_).encode(), headers={
+        "Authorization": f"Bearer {os.environ['RESEND_API_KEY']}", "Content-Type": "application/json", "User-Agent": "tungarix-bulten/1.0"})
+    try:
+        with urllib.request.urlopen(istek, timeout=60) as y:
+            return json.load(y)
+    except urllib.error.HTTPError as e:
+        sys.exit(f"Resend HTTP {e.code}: {e.read()[:500]!r}")
+
+
+def yolla(dosya):
+    if not (os.environ.get("RESEND_API_KEY") and os.environ.get("RESEND_SEGMENT")):
+        print("::warning::Abonelere gönderilmedi: RESEND_API_KEY ya da RESEND_SEGMENT tanımlı değil.")
+        return
+    sayi = json.loads(dosya.read_text("utf-8"))
+    ad = f"bulten-{sayi['tarih']}"
+    # Çalışma yeniden başlatılırsa herkese ikinci kez gitmesin.
+    if any(b.get("name") == ad for b in resend("GET", "/broadcasts?limit=100")["data"]):
+        print(ad, "zaten gönderilmiş")
+        return
+    y = resend("POST", "/broadcasts", {
+        "name": ad, "segment_id": os.environ["RESEND_SEGMENT"], "from": f"{AD} <rapor@bulten.aktenak.tech>",
+        "subject": sayi["dosyalar"][0]["baslik"].replace("**", "").replace("{{{", "{ { {"),
+        "html": abone_metni(eposta(sayi, cikis=CIKIS)), "text": abone_metni(duz_metin(sayi, cikis=CIKIS)), "send": True})
+    print(ad, "abonelere gönderildi", y["id"])
+
+
+def bekleme(simdi):
+    return max((simdi.replace(hour=8, minute=0, second=0, microsecond=0) - simdi).total_seconds(), 15 * 60)
 
 
 # --- sınama ----------------------------------------------------------------
@@ -624,7 +701,24 @@ def test():
     except SystemExit:
         pass
 
-    assert "Onay sayfasını aç" in eposta(s, "https://github.com/x", ["<b>"]) and "&lt;b&gt;" in eposta(s, "https://github.com/x", ["<b>"]) and "Taslak" not in eposta(s)
+    assert "Göndermeyi durdur" in eposta(s, "https://github.com/x", ["<b>"]) and "&lt;b&gt;" in eposta(s, "https://github.com/x", ["<b>"]) and "Taslak" not in eposta(s)
+    saat = lambda *a: dt.datetime(2026, 12, 28, *a, tzinfo=TR)
+    assert bekleme(saat(6, 40)) == 80 * 60 and bekleme(saat(7, 58)) == bekleme(saat(9, 0)) == 900
+    with tempfile.TemporaryDirectory() as d, mock.patch(f"{__name__}.resend") as r, mock.patch("builtins.print"):
+        yol = Path(d) / "s.json"
+        yol.write_text(json.dumps({**s, "giris": "{{{RESEND}}} {{{x}}}"}), "utf-8")
+        with mock.patch.dict(os.environ, RESEND_API_KEY="", RESEND_SEGMENT=""):
+            yolla(yol)
+        assert not r.called
+        with mock.patch.dict(os.environ, RESEND_API_KEY="k", RESEND_SEGMENT="seg"):
+            r.side_effect = [{"data": [{"name": "bulten-2026-12-26"}]}, {"id": "1"}]
+            yolla(yol)
+            g = r.call_args.args[2]
+            assert g["send"] and g["segment_id"] == "seg" and all(g[k].count("{{{") == 1 and CIKIS in g[k] and "Taslak" not in g[k] for k in ("html", "text"))
+            r.reset_mock()
+            r.side_effect = [{"data": [{"name": "bulten-2026-12-27"}]}]
+            yolla(yol)
+            assert r.call_count == 1
     ayar = {"MAIL_SUNUCU": "s", "MAIL_KULLANICI": "bulten@x.com", "MAIL_SIFRE": "p", "MAIL_ALICI": "a@x.com", "ONAY_ADRESI": "https://github.com/x"}
     with tempfile.TemporaryDirectory() as d, mock.patch.dict(os.environ, ayar), mock.patch("smtplib.SMTP_SSL") as smtp, mock.patch("builtins.print"):
         (Path(d) / "2026-12-27.json").write_text(json.dumps(s), "utf-8")
@@ -654,7 +748,7 @@ def test():
             (d / "veri" / f"{g}.json").write_text(json.dumps({**s, "tarih": g}), "utf-8")
         assert sayfalari_uret(d / "veri", d) == 2
         i = (d / "index.html").read_text("utf-8")
-        assert "27 Aralık 2026, Pazar" in i and "/bulten/2026-12-26/" in i
+        assert "27 Aralık 2026, Pazar" in i and "/bulten/2026-12-26/" in i and 'action="https://aktenak.tech/bulten/abone"' in i and (d / "gizlilik/index.html").exists()
     print("test tamam")
 
 
@@ -672,6 +766,12 @@ def main():
     elif komut == "eposta" and len(sys.argv) == 3:
         sys.stdout.reconfigure(encoding="utf-8")
         print(eposta(json.loads(Path(sys.argv[2]).read_text("utf-8"))))
+    elif komut == "bekle":
+        sn = bekleme(dt.datetime.now(TR))
+        print(f"{sn / 60:.0f} dakika bekleniyor; durdurmak için çalışmayı iptal et", flush=True)
+        time.sleep(sn)
+    elif komut == "yolla" and len(sys.argv) == 3:
+        yolla(Path(sys.argv[2]))
     elif komut == "postala" and len(sys.argv) == 3:
         postala(Path(sys.argv[2]))
     elif komut == "taslak" and len(sys.argv) == 3:

@@ -41,6 +41,21 @@ ul{list-style:none;padding:0;margin-top:8px}
 h3{font-size:1.0625rem;font-weight:700;line-height:1.4}
 .kisa p{margin-top:2px;color:var(--fur-2)}
 
+.abone p{color:var(--fur-2)}
+.abone form{margin-top:20px}
+.abone label{display:block;font-weight:600}
+.abone input[type=email]{display:block;width:100%;margin-top:8px;padding:13px 14px;border:1px solid #66708C;border-radius:6px;background:#0E1424;color:var(--fur);font:inherit}
+.abone input:focus-visible,.abone button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.abone button{margin-top:20px;padding:13px 24px;border:0;border-radius:6px;background:var(--gold-hi);color:var(--night);font:inherit;font-weight:700;cursor:pointer}
+.abone button:hover{background:#F2D47A}
+.abone .riza{display:flex;gap:12px;margin-top:16px;font-weight:400;font-size:.9375rem;line-height:1.5;color:var(--fur-2);cursor:pointer}
+.riza input{flex:none;width:20px;height:20px;margin-top:2px;accent-color:var(--gold-hi)}
+.bos{position:absolute;left:-9999px}
+.abone .ince{margin-top:14px;font-size:.875rem;color:var(--mute)}
+.ince a,.metin a{color:var(--gold-hi)}
+.metin h2{margin-top:36px;font-size:1.5rem}
+.metin p{margin-top:10px;color:var(--fur-2);text-wrap:pretty}
+
 .arsiv a{display:block;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
 .arsiv time{display:block;font-size:.875rem;color:var(--mute);font-variant-numeric:tabular-nums}
 .arsiv a:hover span{color:var(--gold-hi);text-decoration:underline}

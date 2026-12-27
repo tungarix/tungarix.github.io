@@ -26,9 +26,21 @@
 </header>
 <main>
 <p class="giris">İlk sayı hazırlanıyor. Yayımlandığında burada olacak.</p>
+<section class="abone" id="abone">
+<h2>Her sabah 08.00'de kutunda</h2>
+<p>Ücretsiz. İstediğin gün tek tıkla çıkarsın.</p>
+<form method="post" action="https://aktenak.tech/bulten/abone">
+<label for="eposta">E-posta adresin</label>
+<input id="eposta" name="eposta" type="email" autocomplete="email" required maxlength="254">
+<label class="riza"><input type="checkbox" name="riza" value="evet" required><span>E-posta adresimin, raporu göndermek için yurt dışındaki gönderim servisi Resend'e aktarılmasına açık rıza veriyorum.</span></label>
+<div class="bos" aria-hidden="true"><label for="web">Boş bırak</label><input id="web" name="web" tabindex="-1" autocomplete="off"></div>
+<button>Abone ol</button>
+</form>
+<p class="ince">Verini nasıl kullandığımız: <a href="/bulten/gizlilik/">Aydınlatma metni</a></p>
+</section>
 </main>
 <footer>
-<p>Haberleri yapay zekâ derler ve kaynaklarıyla karşılaştırır, Arda okuyup onaylar. Yine de hata olabilir; ayrıntı için kaynağa bak.</p>
+<p>Haberleri yapay zekâ derler, yazar ve kaynaklarıyla karşılaştırır; yayından önce her haberi bir insan doğrulamaz. Hata olabilir; ayrıntı için kaynağa bak.</p>
 </footer>
 </body>
 </html>
