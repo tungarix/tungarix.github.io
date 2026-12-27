@@ -509,11 +509,11 @@ def sayfa(baslik, aciklama, yol, ust, icerik):
 def ana_sayfa(sayilari, dosya):
     """Ana sayfada bulten:bas ile bulten:son arasını yeniler: son sayı, abonelik, önceki üç sayı."""
     kisa_tarih = lambda iso: " ".join(uzun_tarih(iso).split(",")[0].split()[:2])
-    s = '<article class="son">\n<h2>İlk sayı bu gece hazırlanıyor</h2>\n<p>Sen uyurken son 24 saatin teknoloji haberleri toplanır, sabah 08.00 gibi burada olur.</p>\n</article>\n'
+    s = '<article class="son">\n<p class="ad"><a href="/bulten/">Gece Vardiyası</a></p>\n<h2>İlk sayı bu gece hazırlanıyor</h2>\n<p>Sen uyurken son 24 saatin teknoloji haberleri toplanır, sabah 08.00 gibi burada olur.</p>\n</article>\n'
     if sayilari:
         n = sayilari[0]
         yol = f"/bulten/{n['tarih']}/"
-        s = (f'<article class="son">\n<time datetime="{n["tarih"]}">{uzun_tarih(n["tarih"])}</time>\n<h2><a href="{yol}">{bicim(n["dosyalar"][0]["baslik"])}</a></h2>\n'
+        s = (f'<article class="son">\n<p class="ad"><a href="/bulten/">Gece Vardiyası</a></p>\n<time datetime="{n["tarih"]}">{uzun_tarih(n["tarih"])}</time>\n<h2><a href="{yol}">{bicim(n["dosyalar"][0]["baslik"])}</a></h2>\n'
              f'<p>{bicim(n["giris"])}</p>\n<a class="devam" href="{yol}">Raporu oku, {dakika(n)} dakika</a>\n<p class="not">Yapay zekâ hazırlar, kaynakları içinde.</p>\n</article>\n')
     s += ABONE
     if sayilari[1:]:
