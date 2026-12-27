@@ -7,7 +7,7 @@
   python scripts/bulten.py eposta DOSYA    bir sayının e-posta HTML'ini basar
   python scripts/bulten.py test            kendi kendini sınar (ağ gerekmez)
 
-Taslak üç Gemini isteğiyle çıkar: konu seçimi, haberlerin tam metninden yazım, kaynakla denetim.
+Taslak üç ya da dört Gemini isteğiyle çıkar: konu seçimi, tam metinden yazım, kaynak ve dil denetimi (gerekirse iki tur).
 """
 import concurrent.futures
 import datetime as dt
@@ -60,11 +60,27 @@ Görevin bugünün gündemini kurmak:
 Yalnız şu biçimde JSON döndür:
 {{"dosyalar": [{{"konu": "kısa iç not", "idler": [3, 17]}}], "kisa": [5, 8]}}"""
 
+# Kural saymaktan çok örnek işe yarıyor. İçerik değil, yalnız dil örneği.
+ORNEK = """{"giris": "Kötü haberle başlayalım: seni görüntülü arayan tanıdık yüz, geçen haftaki kurbanın kaydı olabilir. İyi haber, bundan korunmak kolay.",
+"dosyalar": [{"baslik": "Görüntülü aramadaki tanıdık yüz, bir önceki kurban olabilir",
+"paragraflar": ["FBI'ın FaceStealer adını verdiği yöntem, tanıdığın birinin ele geçirilmiş hesabından gelen görüşme davetiyle başlıyor. Sahte Zoom ya da Teams ekranında o kişinin **daha önce gizlice kaydedilmiş görüntüsü** oynuyor. Ardından uydurma bir ses arızası çıkıyor ve senden bir düzeltme kurman isteniyor. Kurduğun şey zararlı yazılım. Bu sırada senin kameran da bir sonraki hedef için kaydediliyor.",
+"FBI, Kuzey Kore destekli grubun bu yolla son 18 ayda **400 milyon dolardan fazla** kripto para çaldığını söylüyor. Wall Street Journal'ın incelediği sunucu verilerine göre saldırganlar kurban seçerken sohbet botlarından da yararlandı. Anthropic ve OpenAI bağlantılı hesapları kapattı."],
+"neden": "Yüzünü görmek artık kimlik doğrulaması sayılmaz. Görüşme sırasında bir şey kurman istenirse kapat ve o kişiye başka bir kanaldan ulaş."}],
+"kisa": [{"baslik": "Elektrik tedarikçini seçme sınırı düştü", "metin": "Yıllık limit 1 Ocak'ta 500'den 300 kWh'ye iniyor. Devlet desteğindeki sınır ayrı bir kural, o değişmiyor."}]}"""
+
+USLUP = """Üslup, en az doğruluk kadar önemli:
+- Cümle en fazla 20 kelime, bir cümlede tek bilgi. Uzayan cümleyi ikiye böl.
+- Başlık çekimli fiille biter ve ne olduğunu söyler. Kötü: "X'in yeni bellek üretim stratejisi". İyi: "X, bellek üretimini yarıya indiriyor".
+- Etken çatı ve günlük Türkçe kullan. "Gerçekleştirildi", "sağlanmaktadır", "imkân tanıyor", "niteliği taşıyor" gibi rapor dilinden kaçın.
+- Klişe yok: "güne damga vuran", "dikkat çeken", "öne çıkan", "ışık tutan", "kapı aralayan", "devrim", "çığır açan", "birlikte inceleyelim".
+- Okur bilmiyorsa ürün ve şirket adını birkaç kelimeyle tanıt. Ad listesi sayma, en anlamlı bir ikisini seç.
+- Uzun tire yok, soru sorup kendin cevaplama yok."""
+
 YAZIM = f"""Türkçe günlük teknoloji raporunun yazarısın. Okurun yazılım ve donanımı bilen, meraklı biri. Özet değil, anlayış ver: ne oldu, teknik olarak nasıl çalışıyor, kimi nasıl etkiliyor.
 Sana konular ve her konunun haber metinleri verilir. {VERI_UYARISI}
 
 Her dosya için:
-- baslik: olayı söyleyen somut bir cümle ya da tamlama, en fazla 75 karakter. İki nokta üst üste kalıbı, tıklama tuzağı, emoji yok.
+- baslik: olayı söyleyen kısa bir cümle, en fazla 70 karakter. İki nokta üst üste kalıbı, tıklama tuzağı, emoji yok.
 - paragraflar: ilk dosyada 3, diğerlerinde 2 paragraf; her biri 45-85 kelime. İlk cümle olayın kendisi olsun. Metindeki en değerli somut ayrıntıları (rakam, sürüm, yöntem, tarih) kullan. Zor terimi geçtiği yerde birkaç kelimeyle açıkla. Birden çok haber varsa aralarındaki bağı kur.
 - neden: "Neden önemli" sorusuna 1-2 cümle. Metinde dayanağı olan bir sonuç yaz, genel laf etme.
 - idler: gerçekten kullandığın haberlerin id'leri.
@@ -80,19 +96,27 @@ Doğruluk kuralları:
 - Cümleleri kaynaktan kopyalama ya da birebir çevirme, kendi cümlelerini kur.
 - Yatırım tavsiyesi verme.
 
-Üslup: kısa ve düzgün Türkçe cümleler. Şunları kullanma: "devrim niteliğinde", "çığır açan", "oyunun kurallarını değiştiren", "dikkat çekiyor", "öne çıkıyor", "gözler ... çevrildi", uzun tire, art arda üç sıfat, soru sorup kendin cevaplama.
+{USLUP}
+
+Dil örneği aşağıda. Yalnız sesini ve ritmini örnek al, içindeki haberi ve cümleleri kullanma:
+{ORNEK}
 
 Yalnız şu biçimde JSON döndür:
 {{"giris": "...", "dosyalar": [{{"baslik": "...", "paragraflar": ["...", "..."], "neden": "...", "idler": [3, 17]}}], "kisa": [{{"id": 5, "baslik": "...", "metin": "..."}}]}}"""
 
-DENETIM = f"""Bir haber raporunun doğruluk denetçisisin. Sana kaynak metinler ve onlardan yazılmış taslak verilir. {VERI_UYARISI}
+DENETIM = f"""Bir haber raporunun doğruluk denetçisi ve son okuma editörüsün. Sana kaynak metinler ve onlardan yazılmış taslak verilir. {VERI_UYARISI}
 
 Taslaktaki her cümleyi kaynaklarla karşılaştır:
 - Kaynakta dayanağı olmayan bilgiyi çıkar ya da kaynağın dediğine göre düzelt. Kesinlik derecesini koru: "planlıyor" olan "yaptı" olmasın, iddia gerçek gibi durmasın.
 - Rakam, birim, sürüm, tarih ve isimleri tek tek kontrol et. supheli_sayilar listesindekiler kaynakta otomatik bulunamadı; onlara özellikle bak.
 - Giriş yazısını da dosyalarla karşılaştır.
-- Türkçe yazım ve anlatım hatalarını düzelt, bozuk ya da çeviri kokan cümleleri doğal hâle getir.
-- Doğru olan yere dokunma. Uzunluğu, kalın işaretlerini ve JSON biçimini koru.
+- Kalın işaretlerini ve JSON biçimini koru.
+
+Sonra dilini düzelt. dil_sorunlari listesindeki her cümleyi yeniden yaz, metnin kalanını da aynı ölçüyle oku:
+{USLUP}
+
+Dil örneği (içeriğini kullanma):
+{ORNEK}
 
 Taslağın aynı biçiminde, düzeltilmiş tam JSON'u döndür."""
 
@@ -274,6 +298,27 @@ def sayilar(s):
     return {n for n in (re.sub(r"[.,]", "", m) for m in re.findall(r"\d[\d.,]*", s)) if len(n) > 1}
 
 
+def eksik_sayilar(yazi, kaynak):
+    """Yazıda olup kaynakta olmayan sayılar. "604 bin" için 604.095 yeter; "90'lı yıllar" sayı değildir."""
+    ham, eksik = sayilar(kaynak), []
+    for m in re.finditer(r"(\d[\d.,]*)(['’]l[ıiuü])?(\s*(?:bin|milyon|milyar|trilyon)\b)?", yazi):
+        n = re.sub(r"[.,]", "", m[1])
+        if len(n) > 1 and not m[2] and n not in ham and not (m[3] and any(h.startswith(n) for h in ham)):
+            eksik.append(m[0].strip(" .,"))
+    return list(dict.fromkeys(eksik))
+
+
+KLISE = re.compile(r"damga vur|dikkat(?:i|leri)? çek|öne çık|ışık tut|kapı(?:sı|yı|sını)? (?:arala|aç)|devrim niteli|çığır aç|gözler\w* .{0,20}çevril|birlikte inceley"
+                   r"|gerçekleştiril|maktadır|mektedir|niteliği taşı|imkân tanı|kuralları\w* değiş|—", re.I)
+
+
+def dil_sorunlari(rapor):
+    """(klişe geçen cümleler, 24 kelimeyi aşan cümleler)."""
+    metinler = [rapor["giris"]] + [x for d in rapor["dosyalar"] for x in (d["baslik"], *d["paragraflar"], d["neden"])] + [x for k in rapor["kisa"] for x in (k["baslik"], k["metin"])]
+    cumleler = [c for m in metinler for c in re.split(r"(?<=[.!?;])\s+", m)]
+    return [c for c in cumleler if KLISE.search(c)], [c for c in cumleler if len(c.split()) > 24]
+
+
 def dogrula(yanit, haberler):
     """Modelin yanıtından yalnız biçimi doğru ve kaynağı bilinen parçaları alır."""
     dolu = lambda x: isinstance(x, str) and bool(x.strip())
@@ -295,13 +340,11 @@ def dogrula(yanit, haberler):
 
 def supheliler(rapor, haberler, gun):
     """Kendi kaynağında geçmeyen sayılar: [(yer, sayı)]."""
-    ham = lambda idler: sayilar(" ".join(f"{haberler[i]['baslik']} {haberler[i]['aciklama']} {haberler[i]['metin']}" for i in idler)) | {gun[:4]}
-    sonuc = [("Giriş", n) for n in sorted(sayilar(rapor["giris"]) - ham(haberler))]
-    for d in rapor["dosyalar"]:
-        sonuc += [(d["baslik"], n) for n in sorted(sayilar(" ".join([d["baslik"], *d["paragraflar"], d["neden"]])) - ham(d["idler"]))]
-    for k in rapor["kisa"]:
-        sonuc += [(k["baslik"], n) for n in sorted(sayilar(k["baslik"] + " " + k["metin"]) - ham([k["id"]]))]
-    return sonuc
+    ham = lambda idler: " ".join(f"{haberler[i]['baslik']} {haberler[i]['aciklama']} {haberler[i]['metin']}" for i in idler) + " " + gun[:4]
+    yerler = [("Giriş", rapor["giris"], haberler)]
+    yerler += [(d["baslik"], " ".join([d["baslik"], *d["paragraflar"], d["neden"]]), d["idler"]) for d in rapor["dosyalar"]]
+    yerler += [(k["baslik"], k["baslik"] + " " + k["metin"], [k["id"]]) for k in rapor["kisa"]]
+    return [(yer, n) for yer, yazi, idler in yerler for n in eksik_sayilar(yazi, ham(idler))]
 
 
 def hazirla(gun, liste, onceki, oku=makale, sor=gemini):
@@ -317,9 +360,14 @@ def hazirla(gun, liste, onceki, oku=makale, sor=gemini):
     kaynak = lambda i: {"id": i, "kaynak": secili[i]["kaynak"], "baslik": secili[i]["baslik"], "metin": secili[i]["metin"][:MAKALE_MAX] or secili[i]["aciklama"]}
     girdi = {"tarih": uzun_tarih(gun), "dosyalar": [{"konu": k["konu"], "haberler": [kaynak(i) for i in k["idler"]]} for k in konular], "kisa": [kaynak(i) for i in kisa]}
     rapor = dogrula(sor(YAZIM, girdi), secili)
-    supheli = [f"{yer}: {n}" for yer, n in supheliler(rapor, secili, gun)]
-    rapor = dogrula(sor(DENETIM, {"kaynaklar": girdi, "supheli_sayilar": supheli, "taslak": rapor}), secili)
+    for tur in range(2):  # ikinci tur yalnız sorun kaldıysa
+        klise, uzun = dil_sorunlari(rapor)
+        supheli = [f"{yer}: {n}" for yer, n in supheliler(rapor, secili, gun)]
+        if tur and not klise and len(uzun) < 4:
+            break
+        rapor = dogrula(sor(DENETIM, {"kaynaklar": girdi, "supheli_sayilar": supheli, "dil_sorunlari": klise + uzun, "taslak": rapor}), secili)
     uyarilar = [f"“{yer}”: {n} sayısı kaynakta bulunamadı" for yer, n in supheliler(rapor, secili, gun)]
+    uyarilar += [f"Klişe kaldı: {c}" for c in dil_sorunlari(rapor)[0]]
     uyarilar += [f"{h['kaynak']} haberinin tam metni alınamadı, yalnız kısa açıklaması kullanıldı: {h['baslik']}" for h in secili.values() if not h["metin"]]
     bag = lambda i: {"ad": secili[i]["kaynak"], "url": secili[i]["url"]}
     return {
@@ -509,16 +557,18 @@ def test():
     assert m.parcalar == [(True, ("gövde " * 20).strip())]
 
     assert sayilar("14,8 ve 3.000, 5 tane") == sayilar("14.8 3,000") == {"148", "3000"}
+    assert eksik_sayilar("604 bin dolar, 90'lı yıllar, 14,8 ve 77 kişi", "$604,095 and 14.8") == ["77"]
     assert bicim("a **b** <i> **c") == "a <strong>b</strong> &lt;i&gt; c"
 
     liste = [{"id": i, "kategori": "K", "kaynak": f"S{i}", "baslik": f"b{i}", "aciklama": "", "url": f"https://x.com/{i}?a=1&b=2"} for i in range(6)]
     dosya = lambda i, p: {"baslik": "<script>x</script>1 < 2", "paragraflar": [p], "neden": "n", "idler": [i, 99], "url": "https://kotu.example"}
     yaz = {"giris": "g", "dosyalar": [dosya(0, "yüzde 25 **arttı**"), dosya(1, '"><script>'), dosya(2, "yüzde 77 düştü")], "kisa": [{"id": 3, "baslik": "k", "metin": "m"}, {"id": 98, "baslik": "k", "metin": "m"}]}
-    sor = mock.Mock(side_effect=[{"dosyalar": [{"konu": "", "idler": [0, 1, 2, 99]}], "kisa": [3]}, yaz, yaz])
+    kliseli = {**yaz, "giris": "Bu haber güne damga vuruyor."}
+    sor = mock.Mock(side_effect=[{"dosyalar": [{"konu": "", "idler": [0, 1, 2, 99]}], "kisa": [3]}, kliseli, kliseli, yaz])
     s, uyari = hazirla("2026-12-27", liste, [], oku=lambda u: "yüzde 25" if "/0" in u else "", sor=sor)
     duz = json.dumps(s, ensure_ascii=False)
     assert len(s["dosyalar"]) == 3 and len(s["kisa"]) == 1 and "kotu.example" not in duz and s["dosyalar"][0]["kaynaklar"] == [{"ad": "S0", "url": liste[0]["url"]}]
-    assert any("77" in u for u in uyari) and not any(" 25 " in u for u in uyari) and sor.call_args.args[1]["supheli_sayilar"]
+    assert any("77" in u for u in uyari) and not any(" 25 " in u for u in uyari) and sor.call_args.args[1]["supheli_sayilar"] and sor.call_count == 4 and sor.call_args.args[1]["dil_sorunlari"] == [kliseli["giris"]]
     for cikti in (govde(s), eposta(s)):
         assert "<script>" not in cikti and "a=1&amp;b=2" in cikti and ">arttı</strong>" in cikti
     try:
