@@ -85,6 +85,16 @@ h1 img{width:clamp(280px,44vw,800px);height:auto;margin-left:-1.2vw}
 .dizi p{margin-top:16px;max-width:34em;color:var(--kurk-2);text-wrap:pretty}.dizi .kunye{margin-top:12px;color:var(--sonuk);font-size:.95rem}
 .dizi .dugme{margin-top:26px}
 
+/* Yıldırım: çatının göğü bulut arkasından bir kez aydınlanır */
+.yildirim{position:relative;min-height:min(56.25vw,1300px);display:flex;align-items:center;padding:clamp(80px,9vw,150px) var(--kenar);overflow:clip}
+.gok{position:absolute;inset:0}.gok img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:70% 50%}
+.gok .simsek{opacity:.8}
+.gok::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(2,4,13,.66),rgba(2,4,13,.34) 28%,transparent 46%),linear-gradient(var(--gece),transparent 24%,transparent 76%,var(--gece))}
+.yazi{position:relative;width:min(40vw,620px)}
+.yazi h2{font-size:clamp(4.6rem,12vw,12rem);line-height:.86;letter-spacing:-.015em;margin-left:-.03em;white-space:nowrap}
+.yazi p{margin-top:16px;color:var(--kurk-2);text-wrap:pretty}.yazi .ne{margin-top:22px;color:var(--kurk);font-size:clamp(1.2rem,1.6vw,1.5rem);line-height:1.35}
+.yazi .kunye{margin-top:22px;font-size:.95rem}
+
 /* 4. dev liste: ad üstüne gelince ekranı sağda açılır */
 .yaptik{position:relative;padding:clamp(72px,8vw,120px) var(--kenar);scroll-margin-top:-40px}
 .yaptik>h2{font-size:clamp(1.5rem,2vw,2rem)}.yaptik>p{color:var(--kurk-2)}
@@ -107,6 +117,9 @@ footer ul{display:flex;flex-wrap:wrap;gap:4px 26px;font-weight:600}footer li a{d
   .abone{grid-template-columns:minmax(0,1fr)}.abone form{grid-column:auto;grid-row:auto;margin-top:22px}
   .eski ul{grid-template-columns:minmax(0,1fr);gap:16px}
   .dizi li{grid-template-columns:minmax(0,1fr)}
+  .yildirim{display:block;min-height:0;padding:0 var(--kenar) 72px}
+  .gok{position:relative;inset:auto;margin:0 calc(-1*var(--kenar));aspect-ratio:16/10}.gok::after{background:linear-gradient(var(--gece),transparent 22%,transparent 60%,var(--gece))}
+  .yazi{width:auto;max-width:40rem;margin-top:-11vw}.yazi h2{font-size:clamp(4.6rem,24vw,10rem)}
 }
 @media (max-width:760px){
   .cati{justify-content:flex-start;align-items:center;text-align:center;padding-top:66px;height:auto;min-height:max(100svh,660px);max-height:none}
@@ -131,9 +144,11 @@ footer ul{display:flex;flex-wrap:wrap;gap:4px 26px;font-weight:600}footer li a{d
   html{scroll-behavior:smooth}
   h1 img{animation:firca 1.1s cubic-bezier(.16,1,.3,1) both}
   .isik{animation:son 13s ease-in-out infinite}.isik:nth-of-type(2){animation-duration:19s;animation-delay:-7s}.isik:nth-of-type(3){animation-duration:29s;animation-delay:-4s}
+  @supports (animation-timeline:view()){.simsek{animation:cak linear both;animation-timeline:view();animation-range:entry 55% cover 52%}}
   @supports (animation-timeline:scroll()){.kare{animation:yaklas linear both;animation-timeline:scroll();animation-range:0 100svh}}
 }
 @keyframes firca{from{clip-path:inset(-5% 100% -5% 0)}to{clip-path:inset(-5% -2% -5% 0)}}
 @keyframes son{0%,38%,100%{opacity:0}44%,88%{opacity:1}}
+@keyframes cak{0%{opacity:0}45%{opacity:1}100%{opacity:.8}}
 @keyframes yaklas{to{transform:scale(1.09)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
