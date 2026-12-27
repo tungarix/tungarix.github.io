@@ -17,8 +17,6 @@ header{position:relative;display:flex;align-items:flex-end;min-height:clamp(300p
 .sahne{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% 28%}
 header::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,11,20,.35),rgba(8,11,20,.1) 30%,rgba(8,11,20,.75) 74%,var(--night)),linear-gradient(90deg,rgba(8,11,20,.55),transparent 65%)}
 .ust{position:relative;z-index:1;padding-bottom:20px}
-.geri{position:absolute;bottom:100%;display:inline-block;padding:10px 0;color:var(--gold-hi);font-weight:700;text-decoration:none}
-.geri:hover{text-decoration:underline}
 h1{font-family:'Barlow Condensed','Arial Narrow',Archivo,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(2.4rem,8vw,4rem);line-height:1;text-wrap:balance}
 .ust p{margin-top:8px;color:var(--fur-2)}
 

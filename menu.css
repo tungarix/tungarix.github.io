@@ -1,0 +1,10 @@
+/* Bütün sayfalarda ortak üst menü */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+.menu{position:absolute;z-index:3;inset:0 0 auto;padding:16px clamp(20px,5vw,80px);display:flex;align-items:center;gap:clamp(24px,3.4vw,52px);color:#ECEDF1;line-height:1.5;font-size:1rem}
+.menu a{text-decoration:none}
+.menu .ev img{display:block;width:132px;height:auto}
+.menu nav{display:flex;gap:clamp(18px,2.6vw,38px);font-weight:600;font-size:.95rem}
+.menu nav a{padding:10px 0;white-space:nowrap}.menu nav a:hover,.menu nav a[aria-current]{color:#E8C35A}
+.menu .hesap{margin-left:auto}
+.hesap{display:flex;gap:4px}.hesap a{display:grid;place-items:center;width:44px;height:44px}.hesap svg{width:21px;height:21px;fill:currentColor}.hesap a:hover{color:#E8C35A}
+@media (max-width:760px){.menu{flex-direction:column;gap:0;padding:12px 16px}.menu .hesap{display:none}.menu nav a{padding:12px 0}.menu nav{gap:24px}}
