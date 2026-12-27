@@ -20,19 +20,27 @@ h1{font-family:Bahnschrift,'Arial Narrow',Archivo,sans-serif;font-stretch:75%;fo
 .ust p{margin-top:8px;color:var(--fur-2)}
 
 main{padding-top:20px}
-.tarih{color:var(--gold-hi);font-weight:700;margin-bottom:8px}
-.giris{font-size:1.25rem;line-height:1.5;text-wrap:pretty}
-section{margin-top:56px}
-h2{font-size:1.5rem;font-weight:800;line-height:1.2;color:var(--gold-hi)}
-article{padding:20px 0;border-bottom:1px solid var(--line)}
-article:last-child{border-bottom:0}
-h3{font-size:1.125rem;font-weight:700;line-height:1.35;text-wrap:balance}
-h3 a{text-decoration-color:var(--mute)}
-h3 a:hover{color:var(--gold-hi);text-decoration-color:currentColor}
-article p{margin-top:6px;color:var(--fur-2)}
-article .kaynak{font-size:.875rem;color:var(--mute)}
+.tarih{color:var(--gold-hi);margin-bottom:20px}
+.tarih span{margin-left:10px;color:var(--mute)}
+.giris{font-size:1.25rem;line-height:1.55;text-wrap:pretty}
+h2{font-family:Bahnschrift,'Arial Narrow',Archivo,sans-serif;font-stretch:75%;font-weight:700;font-size:1.75rem;line-height:1.15;text-wrap:balance}
+article{padding:44px 0;border-bottom:1px solid var(--line)}
+article:first-of-type{margin-top:44px;border-top:1px solid var(--line)}
+article:first-of-type h2{font-size:clamp(2rem,6vw,2.6rem);line-height:1.08}
+article p{margin-top:16px;color:var(--fur-2);text-wrap:pretty}
+strong{color:var(--fur);font-weight:600}
+article .neden{color:var(--fur)}
+.neden b{color:var(--gold-hi)}
+article .kaynak,.kisa .kaynak{font-size:.875rem;color:var(--mute)}
+.kaynak a{color:var(--gold-hi)}
+.kaynak a:hover{text-decoration-thickness:2px}
+section{margin-top:44px}
+section h2{color:var(--gold-hi)}
+ul{list-style:none;padding:0;margin-top:8px}
+.kisa li{padding:14px 0}
+h3{font-size:1.0625rem;font-weight:700;line-height:1.4}
+.kisa p{margin-top:2px;color:var(--fur-2)}
 
-.arsiv ul{list-style:none;padding:0;margin-top:8px}
 .arsiv a{display:block;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
 .arsiv time{display:block;font-size:.875rem;color:var(--mute);font-variant-numeric:tabular-nums}
 .arsiv a:hover span{color:var(--gold-hi);text-decoration:underline}
