@@ -1,4 +1,4 @@
-name: Günlük bülten
+name: Gece Vardiyası
 
 # Her sabah taslak hazırlanıp Arda'ya postalanır. O durdurmazsa 08:00'de siteye ve abonelere gider.
 on:

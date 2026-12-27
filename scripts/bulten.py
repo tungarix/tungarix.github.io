@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Günlük Teknoloji Raporu. Yalnız standart kütüphane.
+"""Gece Vardiyası, günlük teknoloji raporu. Yalnız standart kütüphane.
 
   python scripts/bulten.py topla           kaynakları dener, sayıları basar (anahtar gerekmez)
   python scripts/bulten.py taslak DIZIN    raporu hazırlar: DIZIN/GÜN.json + taslak.md
@@ -36,7 +36,8 @@ KOK = Path(__file__).resolve().parent.parent
 BULTEN = KOK / "bulten"
 VERI = BULTEN / "veri"
 SITE = "https://tungarix.github.io"
-AD = "Günlük Teknoloji Raporu"
+AD = "Gece Vardiyası"
+ALT = "Tungarix'in günlük teknoloji raporu"
 TR = dt.timezone(dt.timedelta(hours=3))
 AYLAR = "Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık".split()
 GUNLER = "Pazartesi Salı Çarşamba Perşembe Cuma Cumartesi Pazar".split()
@@ -388,7 +389,7 @@ def hazirla(gun, liste, onceki, oku=makale, sor=gemini):
 def md(sayi, uyarilar, hatalar):
     kac = lambda s: re.sub(r"([\\`_\[\]<>#|])", r"\\\1", s)
     bag = lambda k: f"[{kac(k['ad'])}](<{k['url']}>)"
-    s = [f"# {AD} taslağı: {uzun_tarih(sayi['tarih'])}", "", "Yayınlamak için bu çalışmayı onayla, istemiyorsan reddet.", ""]
+    s = [f"# {AD} taslağı: {uzun_tarih(sayi['tarih'])}", "", "Durdurmazsan 08.00'de yayımlanır. Durdurmak için: Cancel workflow.", ""]
     if uyarilar:
         s += ["## Onaylamadan önce bak", ""] + [f"- {kac(u)}" for u in uyarilar] + [""]
     s += [kac(sayi["giris"])]
@@ -437,7 +438,7 @@ ABONE = """<section class="abone" id="abone">
 <p class="ince">Verini nasıl kullandığımız: <a href="/bulten/gizlilik/">Aydınlatma metni</a></p>
 </section>"""
 
-GIZLILIK = """<p class="giris">Günlük Teknoloji Raporu'na abone olurken yalnız e-posta adresini alıyoruz. Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) madde 10 kapsamındaki aydınlatmadır.</p>
+GIZLILIK = """<p class="giris">Gece Vardiyası bültenine abone olurken yalnız e-posta adresini alıyoruz. Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) madde 10 kapsamındaki aydınlatmadır.</p>
 <div class="metin">
 <h2>Veri sorumlusu</h2>
 <p>Arda Akgüneş (Aktenak). İletişim: <a href="mailto:iletisim@aktenak.tech">iletisim@aktenak.tech</a></p>
@@ -530,7 +531,7 @@ def ana_sayfa(sayilari, dosya):
 def sayfalari_uret(veri=VERI, hedef=BULTEN, ana=None):
     sayilari = [json.loads(p.read_text("utf-8")) for p in sorted(veri.glob("*.json"), reverse=True)]
     kunye = lambda s: f'<p class="tarih">{uzun_tarih(s["tarih"])} <span>{dakika(s)} dakikada okunur</span></p>'
-    ust = lambda etiket: f"<{etiket}>{AD}</{etiket}>"
+    ust = lambda etiket: f"<{etiket}>{AD}</{etiket}>\n<p>{ALT}</p>"
     for s in sayilari:
         yol = hedef / s["tarih"] / "index.html"
         yol.parent.mkdir(parents=True, exist_ok=True)
@@ -544,8 +545,8 @@ def sayfalari_uret(veri=VERI, hedef=BULTEN, ana=None):
     else:
         icerik = '<p class="giris">İlk sayı hazırlanıyor. Yayımlandığında burada olacak.</p>\n' + ABONE
     (hedef / "gizlilik").mkdir(exist_ok=True)
-    (hedef / "gizlilik/index.html").write_text(sayfa("Aydınlatma metni", "Günlük Teknoloji Raporu aboneliğinde e-posta adresin nasıl kullanılıyor?", "/bulten/gizlilik/", "<h1>Aydınlatma metni</h1>", GIZLILIK), "utf-8", newline="\n")
-    (hedef / "index.html").write_text(sayfa(AD, "Son 24 saatin teknoloji gündemi, her sabah: ne oldu, nasıl çalışıyor, neden önemli.", "/bulten/", ust("h1"), icerik), "utf-8", newline="\n")
+    (hedef / "gizlilik/index.html").write_text(sayfa("Aydınlatma metni", "Gece Vardiyası aboneliğinde e-posta adresin nasıl kullanılıyor?", "/bulten/gizlilik/", "<h1>Aydınlatma metni</h1>", GIZLILIK), "utf-8", newline="\n")
+    (hedef / "index.html").write_text(sayfa(f"{AD}: günlük teknoloji raporu", "Son 24 saatin teknoloji gündemi, her sabah: ne oldu, nasıl çalışıyor, neden önemli.", "/bulten/", ust("h1"), icerik), "utf-8", newline="\n")
     ana_sayfa(sayilari, ana or hedef.parent / "index.html")
     return len(sayilari)
 
@@ -602,7 +603,7 @@ def eposta(sayi, onay="", uyarilar=(), cikis=""):
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#080B14" style="background:#080B14"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:680px">
 <tr><td><img src="{SITE}/img/bulten-ust.jpg" width="680" alt="Gece, ay ışığında bilgisayar başında çalışan kurt" style="display:block;width:100%;height:auto;border:0;color:#8C94AA"></td></tr>
-{satir(f'<h1 class="ad" style="margin:0;{baslik};font-size:52px;line-height:1;color:#F3F4F6">{AD}</h1><p style="margin:14px 0 0;{yazi};font-size:15px;line-height:1.5;color:#E8C35A">{uzun_tarih(sayi["tarih"])} <span style="color:#8C94AA">&nbsp;{dakika(sayi)} dakikada okunur</span></p>', 4, 26)}
+{satir(f'<h1 class="ad" style="margin:0;{baslik};font-size:52px;line-height:1;color:#F3F4F6">{AD}</h1><p style="margin:10px 0 0;{yazi};font-size:17px;line-height:1.5;color:#C3C8D4">{html.escape(ALT)}</p><p style="margin:12px 0 0;{yazi};font-size:15px;line-height:1.5;color:#E8C35A">{uzun_tarih(sayi["tarih"])} <span style="color:#8C94AA">&nbsp;{dakika(sayi)} dakikada okunur</span></p>', 4, 26)}
 {taslak}
 {satir(f'<p style="margin:0;{yazi};font-size:19px;line-height:1.58;color:#E5E7EB">Selam,<br>{guclu(sayi["giris"])}</p>', 0, 36)}
 {cizgi}
@@ -617,7 +618,7 @@ def eposta(sayi, onay="", uyarilar=(), cikis=""):
 
 def duz_metin(sayi, onay="", cikis=""):
     """HTML göstermeyen istemciler için."""
-    s = [f"{AD}, {uzun_tarih(sayi['tarih'])}", *([f"Taslak. Durdurmazsan 08.00'de abonelere gider. Durdurmak için (Cancel workflow): {onay}"] if onay else []), sayi["giris"]]
+    s = [f"{AD}, {uzun_tarih(sayi['tarih'])}", ALT, *([f"Taslak. Durdurmazsan 08.00'de abonelere gider. Durdurmak için (Cancel workflow): {onay}"] if onay else []), sayi["giris"]]
     for d in sayi["dosyalar"]:
         s += [d["baslik"].upper(), *d["paragraflar"], "Neden önemli? " + d["neden"], "\n".join(f"{k['ad']}: {k['url']}" for k in d["kaynaklar"])]
     s += [f"{k['baslik']}. {k['metin']} {k['kaynak']['url']}" for k in sayi["kisa"]]
