@@ -1,15 +1,15 @@
 {
  "tarih": "2026-12-28",
- "giris": "Bugün güvenlik tarafında önemli adımlar var. OpenSSH yeni sürümüyle kuantum sonrası şifrelemeye geçişi hızlandırıyor. Google da Gemini için şifre kırma kısıtlamaları başlatıyor. Bu arada yayıncılık devi Springer Nature günlerdir kapalı. ABD'nin yeni çip yasası ise Trump imzalamasa da yürürlüğe girmeye hazırlanıyor.",
+ "giris": "Dünyanın en köklü bilim dergileri siber saldırı sonrası günlerdir kapalı. ABD'nin çip kısıtlama yasası da başkan imzalamasa bile yürürlüğe girmeye hazırlanıyor. Yeni haftanın gündemi epey hareketli başladı.",
  "dosyalar": [
   {
-   "baslik": "OpenSSH 10.7, kuantum sonrası şifrelemeye geçişi hızlandırıyor",
+   "baslik": "OpenSSH 10.7 kuantum sonrası şifrelemeye geçişi hızlandırıyor",
    "paragraflar": [
-    "Güvenli uzak sunucu bağlantılarının temel aracı OpenSSH, 10.7 sürümünü 28 Aralık 2026'da yayınladı. LWN'nin aktardığı sürüm notlarına göre güncelleme **benzeri görülmemiş sayıda hata düzeltmesi** içeriyor. Listede çok sayıda güvenlik sıkılaştırması ve bazı yeni şifreleme algoritmaları yer alıyor. Phoronix başlığına göre, yapay zeka kaynaklı güvenlik raporları nedeniyle daha sık güncelleme bekleniyor.",
-    "Bu sürüm, klasik şifreleme yöntemlerine yönelik artan belirsizliğe ekibin ilk yanıtı oldu. Ekip, sonlu alan şifrelemesi ve 256 bit asal alanlı eliptik eğri şifrelemesindeki belirsizliğe odaklanıyor. Bunlar bugünkü bağlantı güvenliğini koruyan klasik yöntemler. OpenSSH artık mümkün olan en kısa sürede **kuantum sonrası şifrelemeye** geçmeyi hedefliyor. Bu yeni yöntemler, gelecekteki kuantum bilgisayarların tehditlerine karşı geliştiriliyor.",
-    "Bu geçişin hemen yapılamadığı yerlerde ekip ara bir çözüm seçiyor. Daha yüksek güvenlik paylı **ara klasik algoritmalar** kullanılıyor. Ekip, en düşük güvenlik payına sahip klasik algoritmaları da daha hızlı kullanımdan kaldırıyor. Yeni algoritmalar ve güvenlik sıkılaştırmaları yüzünden değişiklik listesi oldukça uzun. Sistem yöneticilerinin güncellemeleri ve şifreleme ayarlarını yakından izlemesi gerekiyor."
+    "Uzaktan sunucu bağlantılarında kullanılan OpenSSH, 28 Aralık tarihli 10.7 sürümünü yayımladı. LWN'nin aktardığı sürüm notlarına göre paket **eşi görülmemiş sayıda hata düzeltmesi** içeriyor. Değişiklik listesinde güvenlik sıkılaştırmaları ve yeni şifreleme algoritmaları da yer alıyor. Phoronix başlığına göre proje daha sık sürüm yayımlamayı bekliyor. Aynı başlık, bu beklentinin arkasında **yapay zeka kaynaklı güvenlik raporları** olduğunu yazıyor.",
+    "Sürüm, klasik şifreleme yöntemlerine dair artan belirsizliğe karşı OpenSSH'in ilk yanıtı oldu. Proje özellikle sonlu alan şifrelemesiyle 256 bit asal alanlardaki eliptik eğri şifrelemesini işaret ediyor. Ekip bu yüzden **kuantum sonrası şifrelemeye** olabildiğince hızlı geçmeye odaklanıyor. Yani amaç, geleneksel algoritmaları yeni nesil yöntemlerle hızla değiştirmek.",
+    "Kuantum sonrası geçişin hemen uygulanamadığı durumlar için de ara bir plan devrede. OpenSSH, bu durumlarda **güvenlik payı daha yüksek** geçici klasik algoritmaları tercih ediyor. Ekip, eski klasik algoritmaları kullanımdan kaldırma sürecini de hızlandırıyor. İlk sırada **güvenlik payı en düşük** eski yöntemler bulunuyor. Kaynaklarda geçiş için bir takvim paylaşılmıyor."
    ],
-   "neden": "OpenSSH, sunuculara ve geliştirme altyapılarına güvenli erişimin temel taşlarından biri. Eski algoritmalar daha hızlı kullanımdan kaldırılacağı için eski istemci ve ayarlarda uyum sorunları çıkabilir.",
+   "neden": "Eski algoritmaların kaldırılması ve sıklaşan sürümler, sunucu yöneticilerine daha fazla güncelleme işi çıkarabilir. Uzun vadede kuantum sonrası şifrelemeye geçmek gerekecek.",
    "kaynaklar": [
     {
      "ad": "openssh.org",
@@ -26,12 +26,12 @@
    ]
   },
   {
-   "baslik": "Siber saldırı, Springer Nature sitelerini günlerdir kapalı tutuyor",
+   "baslik": "Bilim yayıncısı Springer Nature siber saldırı sonrası sistemlerini kapattı",
    "paragraflar": [
-    "Akademik yayıncılık devi Springer Nature, 24 Aralık'ta siber saldırı tespit etti ve bazı sistemlerini kapattı. The Verge kesintiyi üç gün, Ars Technica ise beş gün olarak aktarıyor. Fastly içerik dağıtım ağı (CDN), ziyaretçilere **503 Service Unavailable** hatası gösteriyor. Fastly, yayıncının ana sunucularına ulaşamadığını bildiriyor. Kesinti Nature ve BioMed Central dergilerinin yanı sıra makale yükleme ve hakem sistemi SNAPP'i de durdurdu.",
-    "Springer Nature, sistemlerini önlem olarak durdurduğunu ve dışarıdan uzmanlarla inceleme yürüttüğünü açıkladı. Şirket cuma günkü LinkedIn paylaşımında müşteri verilerinin etkilendiğine dair kanıt olmadığını yazdı. 27 Aralık'taki duyurusunda ise **araştırma kayıtları** için aynı bilgiyi verdi. Ancak saldırganların içeri sızıp sızmadığı ya da veri çalıp çalmadığı henüz açıklanmadı. Hiçbir fidye yazılımı grubu da saldırıyı üstlenmedi. Yayıncı, erişimi gelecek haftadan itibaren kademeli açmayı öngörüyor ama kesin tarih vermiyor."
+    "Bilimsel yayıncılık devi Springer Nature, 24 Aralık'ta tespit edilen siber saldırı sonrası platformlarını kapattı. Şirket, yaklaşık 500 dergilik Nature ve BioMed Central ile Springer yayınlarını barındırıyor. Kesinti süresi konusunda kaynaklar farklı sayılar veriyor. Ars Technica sitelerin **beş gündür kapalı olduğunu** yazıyor. The Verge ise üç gündür erişilemediğini aktarıyor. Kullanıcılar sayfalarda Fastly içerik dağıtım ağının **503 Hizmet Kullanılamıyor** uyarısını görüyor. Ars Technica'ya göre bu mesaj, ana sunucuların çevrimdışı olabileceğine işaret ediyor.",
+    "Kesinti makale erişimini durdurdu. SNAPP dahil başvuru ve hakem değerlendirme sistemleri de çalışmıyor. Springer Nature, dış güvenlik uzmanlarıyla olayın kapsamını araştırıyor. Şirket, 27 Aralık duyurusunda **araştırma kayıtlarının etkilendiğine dair kanıt bulunmadığını** bildirdi. Müşteri verisi konusunda BleepingComputer, saldırganların erişmediğini kesin dille aktarıyor. The Verge ise yalnızca kanıt bulunmadığını yazıyor. Hiçbir fidye yazılımı grubu saldırıyı üstlenmedi. Şirket **kademeli açılışı** önümüzdeki hafta başlatmayı planlıyor ama kesin tarih vermiyor."
    ],
-   "neden": "Yüzlerce hakemli dergiyle birlikte makale kabul ve basın ön erişim sistemleri de kapalı kaldı. Kesintinin uzaması, küresel araştırma ve bilimsel yayın takviminde ciddi aksama yaratabilir.",
+   "neden": "Dünyanın en çok atıf alan dergilerinden Nature dahil binlerce makaleye erişim aksadı. Saldırıyı kimin yaptığı ve veri çalınıp çalınmadığı henüz bilinmiyor.",
    "kaynaklar": [
     {
      "ad": "Ars Technica",
@@ -48,12 +48,12 @@
    ]
   },
   {
-   "baslik": "Trump çip yasasını imzalamıyor, Singapur Megaspeed'i suçluyor",
+   "baslik": "Trump çip kısıtlama tasarısının imzasız yasalaşmasına izin veriyor",
    "paragraflar": [
-    "ABD Başkanı Donald Trump, **Export Controls Modernization Act of 2026** tasarısını imzalamayacağını açıkladı. Tasarı, gelişmiş yapay zeka çiplerinin Çin'e satışını kısıtlıyor. Trump düzenlemeyi gereksiz buluyor ve Çin'le ilişkileri zedeleyeceğini savunuyor. Başkan veto da etmeyeceği için tasarı, Kongre oturumdayken pazarlar hariç on günde yasalaşabiliyor. 21 Aralık'ta Temsilciler Meclisi'nden 331'e sıfır oyla geçen tasarı, Senato'da da oy birliğiyle kabul edilmişti. Yasa, Nvidia'nın en gelişmiş Blackwell çiplerini Çin'e yasaklıyor ve ihracat öncesi **konum doğrulama mekanizması** şartı getiriyor. Ayrıca Hollanda ve Japonya gibi müttefikleri benzer kısıtlamalara teşvik ediyor. Webrazzi'ye göre bu adım, Hollandalı ekipman üreticisi ASML gibi şirketleri de etkileyebilir.",
-    "Aynı günlerde Singapur, eski Nvidia müşterisi Megaspeed'i dolandırıcılık bağlantılı **576 yapay zeka sunucusunu** taşımaya komplo kurmakla suçladı. Savcılara göre sevkiyat, Aperia International ve Aperia Cloud Services kaynaklı 161,84 milyon dolarlık sunucuları kapsıyor. Sunucuların 512'si Dell H8000, 64'ü ise Asus H800 modeli. Şirket suçlu bulunursa suçlama başına 1 milyon dolar veya suç gelirinin iki katından hangisi yüksekse o cezayı alabilir. Megaspeed'de, Nvidia CEO'su Jensen Huang ile ilişkisi olan ve Çin ajanı olduğu iddia edilen **Alice Huang** çalışıyordu. The Verge'e göre artan çip kaçakçılığı endişeleri ve bu ilişki, Kongre'deki yasayı hızlandırdı."
+    "ABD Başkanı Donald Trump, gelişmiş yapay zeka çiplerinin Çin'e satışını kısıtlayan tasarıyı imzalamayacağını açıkladı. Buna rağmen Trump tasarıyı veto etmeyecek. **2026 İhracat Kontrollerinin Modernizasyonu Yasası**, Kongre'den oy birliğiyle geçmişti. Webrazzi'ye göre Temsilciler Meclisi tasarıyı 21 Aralık'ta 331'e karşı 0 oyla kabul etti. ABD Anayasası'na göre Kongre açıkken 10 gün içinde imzalanmayan ya da veto edilmeyen tasarılar otomatik yasalaşıyor. Webrazzi bu sürede pazar günlerinin sayılmadığını belirtiyor. Trump geçen hafta tasarıyı imzalayacağını söylemişti. Pazar günü Truth Social paylaşımıyla **kararından döndüğünü** duyurdu.",
+    "Tasarı, çip kaçakçılığı endişeleri nedeniyle Nvidia'nın **en gelişmiş Blackwell çiplerinin** Çin'e satışını yasaklıyor. Şirketler ihracat öncesi çiplerin konumunu doğrulayan bir güvenlik mekanizması kurmak zorunda kalacak. Webrazzi, düzenlemenin Hollanda ve Japonya gibi müttefikleri sıkı kontrollere yönlendirmeyi hedeflediğini yazıyor. Bu durum Hollandalı çip ekipmanı üreticisi ASML'yi etkileyebilir. Trump, tasarının Çin'i kendi çip üretimini hızlandırmaya iteceğini savunuyor. Ayrıca Çin'in ABD'den tarım alımlarını ikiye katlama planının bozulduğunu öne sürüyor. Çin Ticaret Bakanlığı karşı önlem uyarısı yaptı. Webrazzi'ye göre Pekin, **nadir toprak elementleri** kısıtlamalarını genişletmeyi de değerlendiriyor."
    ],
-   "neden": "Yeni yasa, ihracat öncesi konum takibini zorunlu kılarken ihlal cezalarını da ağırlaştırıyor. Çin'in nadir toprak elementlerinde ek kısıtlama değerlendirdiği aktarılıyor. Böyle bir adım küresel donanım tedarikini zorlaştırabilir.",
+   "neden": "Düzenleme yürürlüğe girerse çip üreticileri ihracat öncesi konum doğrulama sistemi kuracak. Pekin'in nadir toprak elementleriyle olası misillemesi küresel tedarik zincirinde gerilim yaratabilir.",
    "kaynaklar": [
     {
      "ad": "The Verge",
@@ -62,20 +62,16 @@
     {
      "ad": "Webrazzi",
      "url": "https://webrazzi.com/2026/12/28/trump-cip-ihracatini-kisitlayan-yasa-tasarisini-imzalamayacagini-acikladi/"
-    },
-    {
-     "ad": "Tom's Hardware",
-     "url": "https://www.tomshardware.com/tech-industry/big-tech/singapore-charges-former-nvidia-customer-megaspeed-over-usd162-million-ai-server-smuggling-conspiracy-embattled-firm-faces-fines-up-to-twice-the-alleged-fraud-proceeds"
     }
    ]
   },
   {
-   "baslik": "Linux 7.5 erken testlerde yüzde 35'e varan artış gösteriyor",
+   "baslik": "Linux 7.5 erken testlerde yüzde 35'e varan artış gösterdi",
    "paragraflar": [
-    "Geliştirme aşamasındaki Linux 7.5 çekirdeği, bazı sentetik sistem testlerinde **yüzde 30 ila 35** artış gösterdi. Phoronix, 24 Aralık sürümünü AMD Ryzen AI Max+ PRO 395 işlemcili bir dizüstünde Linux 7.4 ile kıyasladı. En büyük sıçrama BYTE ve Stress-NG'deki şifreleme, semafor ve mesajlaşma testlerinde çıktı. Ağ testleri yaklaşık yüzde 3, Xonotic ve Unvanquished oyunları ise yüzde 2,5 ila 3 hızlandı. Ağır grafik testleri değişmedi. Tom's Hardware, bu tablonun işlemci zamanlayıcısındaki iyileşmelerden kaynaklanabileceğini yazıyor.",
-    "Tom's Hardware, sentetik testlerdeki artışın günlük kullanımda çok daha küçük kalacağını vurguluyor. Phoronix başlıklarına göre yeni çekirdek başka yenilikler de getiriyor. Grafik sürücülerine RDNA5 ve Crescent Island eklemeleri yapılıyor. Flash depolama odaklı **F2FS dosya sistemi** sayfa altı blok boyutu desteği kazanıyor. LoongArch işlemci mimarisi de yeni BPF JIT (anlık kod derleme) özellikleri alıyor. Kararlı Linux 7.5 sürümünün şubat sonunda yayınlanması bekleniyor."
+    "Henüz geliştirme aşamasındaki Linux 7.5 çekirdeği, ilk testlerde AMD Strix Halo işlemcisinde **yüzde 35'e varan** artış gösterdi. Phoronix bu testleri HP ZBook Ultra G1a dizüstünde, Ryzen AI Max+ PRO 395 çipiyle çalıştırdı. Karşılaştırmada kararlı Linux 7.4 ile 24 Aralık tarihli Linux 7.5 kodu yer aldı. BYTE ve Stress-NG testlerindeki **yüzde 30 ile 35 arası sıçrama** şifreleme, semafor ve mesajlaşmada görüldü. Tom's Hardware bu ölçümlerin sentetik olduğunu ve günlük kazanımın çok daha küçük kalabileceğini belirtiyor.",
+    "Ağ testleri yaklaşık yüzde 3 hızlandı. Hafif 3D oyunlar da **yüzde 2,5 ile 3 arası** kare hızı artışı verdi. Ağır grafik testleri değişmedi. Bu durum, kazancın grafik sürücüsünden çok işlemci zamanlayıcısından geldiğini düşündürüyor. Phoronix başlıklarına göre Linux 7.5, grafikte **RDNA5'ten Crescent Island'a** yeni sürücü eklemeleri getiriyor. Aynı başlıklar, LoongArch mimarisine BPF JIT özellikleri eklendiğini de bildiriyor. F2FS dosya sistemi ise alt sayfa blok boyutu desteği kazanıyor. Kararlı sürümün şubat sonunda çıkması bekleniyor."
    ],
-   "neden": "Yeni donanım mimarilerine erken çekirdek desteği, Linux kullanıcılarının güncel sistemlerde performans almasını kolaylaştırıyor. Kararlı sürüm öncesinde yapılacak ek testler, kazançların gerçek dünyadaki payını gösterecek.",
+   "neden": "Şubat sonunda gelecek sürümde çekirdek içi iyileştirmeler şimdiden sentetik testlere yansımış görünüyor. Yeni grafik sürücüsü ve dosya sistemi eklemeleri de donanım desteğini genişletecek.",
    "kaynaklar": [
     {
      "ad": "Phoronix",
@@ -87,76 +83,76 @@
     },
     {
      "ad": "Phoronix",
-     "url": "https://www.phoronix.com/news/Linux-7.5-F2FS"
+     "url": "https://www.phoronix.com/news/Linux-7.5-LoongArch"
     },
     {
      "ad": "Phoronix",
-     "url": "https://www.phoronix.com/news/Linux-7.5-LoongArch"
+     "url": "https://www.phoronix.com/news/Linux-7.5-F2FS"
     }
    ]
   },
   {
-   "baslik": "Tesla FSD 15.2, otonom sürüşü Grok sesli komutlarına açıyor",
+   "baslik": "Yerli stüdyo Cypher Games 75 milyon dolar yatırım aldı",
    "paragraflar": [
-    "Tesla, 2026.44.25.15 numaralı güncellemeyle **FSD 15.2 sürümünü** dağıtmaya başladı. Sürüm şimdilik yalnızca erken erişim programındaki AI4 donanımlı araçlara ulaşıyor. Güncelleme, yapay zeka asistanı Grok'u doğrudan sürüş sistemine bağlıyor. Önceden yalnızca bazı komutlarda kullanılan Grok, artık otonom sürüşü başlatıyor ve hız profilini değiştiriyor. Sürücüler doğal dilde konuşarak otoyol çıkışı seçebiliyor veya yeni durak ekleyebiliyor. Örneğin 'Hey Grok, beni en yakın bakkala götür' komutu doğrudan sürüşü başlatıyor.",
-    "Güncelleme ayrıca **Tap to Go** adlı dokunarak hedef ve park seçme özelliğini getiriyor. Sürücüler, üç boyutlu çevre ekranı Reality View üzerinde bir noktaya dokunup park yeri, yol kenarı veya garaj çıkışı seçebiliyor. Ekrandaki araç simgesine dokunarak ileri ya da geri park yönü ayarlanabiliyor. Özellik azami 25 km/sa hızda ve hız sınırı en fazla 40 km/sa olan yollarda çalışıyor. Reality View'daki medyan görüntüleme gecikmesi de FSD 15.0.1'e göre **501 milisaniyeden 409 milisaniyeye** indi. Bu düşüş yaklaşık yüzde 18'lik bir iyileşme anlamına geliyor."
+    "İstanbul merkezli mobil oyun stüdyosu Cypher Games, Seri B turunda **75 milyon dolar** yatırım aldı. Turun liderliğini The Raine Group ve MIT Investment Company üstlendi. Play Ventures ve e2vc de tura katıldı. Şirket Ekim 2025'te de 30 milyon dolar toplamıştı. Webrazzi'nin aktardığına göre toplam yatırım tutarı **119 milyon dolara** ulaştı. Bu tur, Türkiye'de 2026'nın en büyük girişim yatırımı olarak belirtiliyor. Mayıs ayında bir diğer yerli stüdyo Grand Games 70 milyon dolar almıştı.",
+    "2022'de kurulan stüdyo, gündelik mobil ve bulmaca oyunları geliştiriyor. **Royal Smash** ve Rovio lisanslı **Angry Birds Smash**, fizik kurallarıyla yapıları yıkmaya dayanıyor. Google Play verilerine göre Royal Smash, Android'de 10 milyon indirmeyi geçti. Angry Birds Smash ise hem App Store'da hem Google Play'de yer alıyor. Şirket yeni kaynağı ekibini büyütmek, mevcut oyunlarını geliştirmek ve yeni yapımlar çıkarmak için kullanacak. Çalışan sayısı son bir yılda 55'ten 95'e yükseldi."
    ],
-   "neden": "Sesli kontrol ve ekrandan hedef seçimi, sürüş sırasında dokunmatik ekranla uğraşma ihtiyacını azaltıyor. Güncellemenin şimdilik yalnızca AI4 donanımlı erken erişim araçlarına açılması, eski donanım sahiplerinin bekleyeceğini gösteriyor.",
+   "neden": "Cypher Games ve Grand Games'in aldığı büyük yatırımlar, Türk mobil oyun sektörüne küresel ilginin sürdüğünü gösteriyor. Yeni kaynak, Cypher Games'in lisanslı ve özgün oyunlarla büyümesini hızlandıracak.",
    "kaynaklar": [
     {
-     "ad": "DonanımHaber",
-     "url": "https://www.donanimhaber.com/tesla-fsd-15-2-yayinlandi-araclar-artik-sesle-kontrol-ediliyor--214753"
+     "ad": "Webrazzi",
+     "url": "https://webrazzi.com/2026/12/28/yerli-mobil-oyun-studyosu-cypher-games-75-milyon-dolar-yatirim-aldi/"
     }
    ]
   }
  ],
  "kisa": [
   {
-   "baslik": "MiniMax, yapay zekayla 55 nm çip tasarladı",
-   "metin": "Çinli yapay zeka şirketi MiniMax, kendi M4 modeliyle 55 nm bir hızlandırıcı tasarladı. Henüz üretilmeyen çip, FPGA testlerindeki 49,2 milyon girdide sıfır hata verdi. Şirket, belirli bir yükte Nvidia GPU'ya kıyasla 7,86 kata kadar enerji verimliliği iddia ediyor. Üretim tarihi henüz açıklanmadı.",
-   "kaynak": {
-    "ad": "DonanımHaber",
-    "url": "https://www.donanimhaber.com/cinli-minimax-yapay-zeka-kullanarak-55-nm-cip-tasarladi--214757"
-   }
-  },
-  {
-   "baslik": "Rust ve Vulkan ile AV2 çözücü geliştiriliyor",
-   "metin": "Phoronix başlığına göre geliştiriciler, Vulkan hesaplama gölgelendiricileri (compute shader) kullanan bir AV2 video çözücüyü Rust dilinde yazıyor.",
-   "kaynak": {
-    "ad": "Phoronix",
-    "url": "https://www.phoronix.com/news/AV2-Vulkan"
-   }
-  },
-  {
-   "baslik": "Özel yamalar, M4 Max'te Linux pil ömrünü artırıyor",
-   "metin": "Bir geliştiricinin paylaştığı yamalar, Apple M4 Max çipli bilgisayarda Linux pil ömrünü 2,8 kata kadar çıkarıyor. Pencere içi videoda GPU uyanmaları saniyede 242'den 0,6'ya indi. Pencere yöneticisi Hyprland'daki bulanıklık hatasını düzeltmek de kaydırmada 1 W tasarruf sağladı.",
+   "baslik": "Linux yamaları M4 Max pil ömrünü 2,8 kata kadar uzattı",
+   "metin": "Ekran donanımı sabit görüntü ve videoyu tek başına işledi. Pencerede video oynatırken GPU uyanmaları saniyede 242'den 0,6'ya indi. Kullanılmayan çip bloklarının kapatılması ve bir pencere yöneticisi hatasının düzeltilmesi de tasarruf sağladı.",
    "kaynak": {
     "ad": "axxzywastaken.github.io",
     "url": "https://axxzywastaken.github.io/aurora-feed/"
    }
   },
   {
-   "baslik": "Microsoft, Exchange'de eski kimlik doğrulamayı ocakta kapatıyor",
-   "metin": "Microsoft, Ocak 2027 sonunda Exchange Online'da SMTP temel kimlik doğrulamasını varsayılan olarak kapatacak. Şirkete göre parola püskürtme saldırılarının yüzde 99'undan fazlası bu eski yöntemi kullanıyor. Mevcut kurumlar ayarı mart ortasına kadar yeniden açabilecek.",
+   "baslik": "Ansible Galaxy bir günden uzun süredir açılmıyor",
+   "metin": "Ansible Galaxy 24 saatten uzun süredir erişilemiyor. Durum sayfasında hizmetin ne zaman döneceğine dair bir tahmin yok.",
+   "kaynak": {
+    "ad": "status.ansible.community",
+    "url": "https://status.ansible.community"
+   }
+  },
+  {
+   "baslik": "Meksika'nın yapay zeka sunucu ihracatı otomobili geçti",
+   "metin": "Financial Times'a göre ülkenin ABD'ye ihracatı yüzde 30'dan fazla artarak 600 milyar doları aştı. Montajlı yapay zeka sunucuları bu yıl ilk kez araç ihracatını geçti.",
+   "kaynak": {
+    "ad": "Tom's Hardware",
+    "url": "https://www.tomshardware.com/tech-industry/manufacturing/mexicos-ai-server-exports-surpass-vehicles-for-the-first-time-as-us-shipments-surge-over-30-percent-exports-to-us-hit-record-highs-as-mexico-doubles-down-on-server-assembly"
+   }
+  },
+  {
+   "baslik": "Microsoft, Exchange Online'da temel doğrulamayı ocakta kapatıyor",
+   "metin": "Microsoft, şifreleri düz metin gönderen SMTP temel doğrulamasını Ocak 2027 sonunda varsayılan olarak kapatmaya başlayacak. Mevcut kurumlar mart ortasına kadar bunu açabilecek. Yeni kurumlarda ise yalnızca OAuth desteklenecek.",
    "kaynak": {
     "ad": "BleepingComputer",
     "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/"
    }
   },
   {
-   "baslik": "Google, Gemini'da şifre kırma kısıtlamaları başlattı",
-   "metin": "Google DeepMind, Gemini Carbon ve Neon modellerinde şifreleme sistemlerini zayıflatmaya dönük istekleri engellemeye başladı. Karar, ABD güvenlik kurumlarının 2 Aralık'taki uyarısını izledi. Şirket kendi kuantum sonrası şifreleme geçiş takvimini de 2029'a çekti.",
+   "baslik": "MiniMax kendi yapay zekasıyla 55 nm çip tasarladı",
+   "metin": "Çinli yapay zeka şirketi, M4 modeline yerli yazılımlarla RTL kodu yazdırdı. Şirkete göre tasarım 49,2 milyon FPGA testini hatasız geçti. Henüz üretilmeyen çipin, belirli bir iş yükünde bir Nvidia kartından 7,86 kata kadar verimli olduğu öne sürülüyor.",
    "kaynak": {
-    "ad": "Webrazzi",
-    "url": "https://webrazzi.com/2026/12/28/google-geminiin-sifreleme-sistemlerini-kirmasini-onlemek-icin-harekete-gecti/"
+    "ad": "DonanımHaber",
+    "url": "https://www.donanimhaber.com/cinli-minimax-yapay-zeka-kullanarak-55-nm-cip-tasarladi--214757"
    }
   },
   {
-   "baslik": "Samsung, CES 2027'de 1.100 Hz QD-OLED sergileyecek",
-   "metin": "Samsung, ocaktaki CES 2027'de 1.100 Hz'e ulaşan ilk QD-OLED panelini sergileyecek. 27 inçlik panel, 600 Hz ve 1.100 Hz arasında geçiş yapıyor. Şirket, üç modlu 31,5 inç 4K ve ofis odaklı 49 inç geniş ekran paneller de gösterecek.",
+   "baslik": "Magibu AI 34,3 milyar parametreli Türkçe odaklı modeli yayımladı",
+   "metin": "Hibrit Mamba-3 mimarili Magibu Melez, şirketin verilerine göre Türkçeyi yüzde 18 daha az tokenla işliyor. Apache 2.0 lisanslı modelin 4 bit sürümü, 32 GB bellekli Mac'te ya da tek bir Nvidia GPU'da çalışabiliyor.",
    "kaynak": {
-    "ad": "Tom's Hardware",
-    "url": "https://www.tomshardware.com/monitors/samsung-preps-first-1-100-hz-qd-oled-panel-for-ces-2027-new-lineup-also-includes-5k-and-ultrawide-displays"
+    "ad": "Webrazzi",
+    "url": "https://webrazzi.com/2026/12/28/turkce-odakli-343-milyar-parametreli-yapay-zeka-modeli-gelistiren-yerli-girisim-magibu-ai/"
    }
   }
  ]
