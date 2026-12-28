@@ -1,9 +1,11 @@
 name: Gece Vardiyası
+run-name: ${{ inputs.mail_denemesi && 'Mail denemesi' || 'Gece Vardiyası' }}
 
 # Her sabah taslak hazırlanıp Arda'ya postalanır. O durdurmazsa 08:00'de siteye ve abonelere gider.
 on:
   schedule:
-    - cron: '17 3 * * *' # 06:17 Türkiye; Gemini yarım saat sürebiliyor, GitHub geç başlatabiliyor
+    # Asıl saat 06:17, aktenak-site/wrangler.jsonc içindeki Cloudflare zamanlayıcısı. Bu yalnız yedek: GitHub saatlerce gecikebiliyor.
+    - cron: '47 3 * * *' # 06:47 Türkiye
   workflow_dispatch:
     inputs:
       mail_denemesi:
@@ -14,7 +16,30 @@ on:
 permissions: {}
 
 jobs:
+  # Yedek saat: Cloudflare bugünkü işi başlattıysa çekilir. Arda'nın iptal ettiği iş de sayılır, yoksa durdurduğu sayı yine giderdi.
+  sira:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      devam: ${{ steps.bak.outputs.devam }}
+    steps:
+      - id: bak
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          onceki=0
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            onceki=$(gh run list -R "$GITHUB_REPOSITORY" --workflow bulten.yml --event workflow_dispatch --created ">=$(date -u -d '20 hours ago' +%FT%TZ)" \
+              --json displayTitle,conclusion --jq '[.[] | select(.displayTitle != "Mail denemesi" and .conclusion != "failure")] | length')
+          fi
+          echo "Son 20 saatte başlamış iş: $onceki"
+          [ "$onceki" = 0 ] && echo devam=evet >> "$GITHUB_OUTPUT" || echo devam=hayir >> "$GITHUB_OUTPUT"
+
   taslak:
+    needs: sira
+    if: ${{ needs.sira.outputs.devam == 'evet' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
