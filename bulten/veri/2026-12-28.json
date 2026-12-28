@@ -1,150 +1,162 @@
 {
  "tarih": "2026-12-28",
- "giris": "Çip savaşlarında tansiyon hafta sonu yine yükseldi. ABD Kongresi ihracat kurallarını sıkılaştırırken Singapur kaçakçılık davası açtı. Huawei ise eski makinelerle yeni bir yol arıyor. Telekom ve yapay zeka şirketleri veri sızıntılarıyla uğraşırken kırılmış bir PS5 konsolu ise Windows 11 çalıştırıyor.",
+ "giris": "Bugün güvenlik tarafında önemli adımlar var. OpenSSH yeni sürümüyle kuantum sonrası şifrelemeye geçişi hızlandırıyor. Google da Gemini için şifre kırma kısıtlamaları başlatıyor. Bu arada yayıncılık devi Springer Nature günlerdir kapalı. ABD'nin yeni çip yasası ise Trump imzalamasa da yürürlüğe girmeye hazırlanıyor.",
  "dosyalar": [
   {
-   "baslik": "ABD çip kısıtlamalarını sıkılaştırıyor, Çin yeni yol arıyor",
+   "baslik": "OpenSSH 10.7, kuantum sonrası şifrelemeye geçişi hızlandırıyor",
    "paragraflar": [
-    "ABD Kongresi, 2026 İhracat Kontrolleri Modernizasyon Yasası'nı onayladı. Temsilciler Meclisi yasaya 331'e 0, Senato ise oy birliğiyle kabul oyu verdi. Düzenleme çiplere **konum takibi** ekliyor. Nvidia'nın Blackwell sınıfı işlemcilerindeki sınırı **en az 18 ay** koruyor. Trump perşembe imzalayacağını söylemişti ancak pazar günü kararından vazgeçti. Yasayı imzalamayacağını ama veto da etmeyeceğini duyurdu. Trump ayrıca yeni kısıtlamaların Çin'i Tayvan'a saldırmaya itebileceğini öne sürdü. Çin misilleme yapacağını açıkladı, Avrupa Birliği ise yasadan üzüntü duyduğunu belirtti. Analistler, Hollandalı çip ekipmanı üreticisi ASML'nin iş hacminin yüzde 10'unu kaybedebileceğini tahmin ediyor.",
-    "Yasanın hızlanmasında Nvidia etrafındaki tartışmalar etkili oldu. İddialara göre Çin'deki yapay zeka çiplerinin **yüzde 40'ı** kural dışı yönlendiriliyor. Singapur da bu kapsamda Megaspeed adlı teknoloji firmasına dava açtı. Savcılar, Megaspeed dahil yedi şirket ve beş kişiyi suçluyor. İddiaya göre 2024 başında Nvidia H800 çipli **576 sunucu** yasa dışı aktarıldı. Bu sunucular 142,8 milyon dolarlık Dell ve 19,04 milyon dolarlık Asustek cihazlarından oluşuyor. Eski yönetici Alice Huang hakkındaki casusluk iddiası ve Nvidia CEO'suyla ilişkisi soruşturmayı alevlendirdi. Duruşma 22 Şubat'a ertelendi.",
-    "Kısıtlamalara karşı Huawei ise eski makinelerle **1,4 nanometre** seviyesine ulaşmayı hedefleyen bir patent aldı. CN119301758A numaralı patent, **kendinden hizalamalı altılı desenleme** (SASP) tekniğini anlatıyor. Mevcut dörtlü desenleme metal hat aralığını 24 nanometreye indirebiliyor. SASP yöntemi bu aralığı 14 ile 18 nanometreye çekmeyi amaçlıyor. Yöntem önce üçlü desenlemeyle çift numaralı metal hatları kuruyor. Ardından ikili desenleme bu hatların kenarına tek numaralı hatları yerleştiriyor. Böylece devre çiziminde eski ArF litografi makineleri yeterli olabiliyor. Ancak patent tekniğin seri üretime hazır olduğunu göstermiyor. Yöntemin üretim verimliliği, maliyeti ve hata oranları henüz bilinmiyor."
+    "Güvenli uzak sunucu bağlantılarının temel aracı OpenSSH, 10.7 sürümünü 28 Aralık 2026'da yayınladı. LWN'nin aktardığı sürüm notlarına göre güncelleme **benzeri görülmemiş sayıda hata düzeltmesi** içeriyor. Listede çok sayıda güvenlik sıkılaştırması ve bazı yeni şifreleme algoritmaları yer alıyor. Phoronix başlığına göre, yapay zeka kaynaklı güvenlik raporları nedeniyle daha sık güncelleme bekleniyor.",
+    "Bu sürüm, klasik şifreleme yöntemlerine yönelik artan belirsizliğe ekibin ilk yanıtı oldu. Ekip, sonlu alan şifrelemesi ve 256 bit asal alanlı eliptik eğri şifrelemesindeki belirsizliğe odaklanıyor. Bunlar bugünkü bağlantı güvenliğini koruyan klasik yöntemler. OpenSSH artık mümkün olan en kısa sürede **kuantum sonrası şifrelemeye** geçmeyi hedefliyor. Bu yeni yöntemler, gelecekteki kuantum bilgisayarların tehditlerine karşı geliştiriliyor.",
+    "Bu geçişin hemen yapılamadığı yerlerde ekip ara bir çözüm seçiyor. Daha yüksek güvenlik paylı **ara klasik algoritmalar** kullanılıyor. Ekip, en düşük güvenlik payına sahip klasik algoritmaları da daha hızlı kullanımdan kaldırıyor. Yeni algoritmalar ve güvenlik sıkılaştırmaları yüzünden değişiklik listesi oldukça uzun. Sistem yöneticilerinin güncellemeleri ve şifreleme ayarlarını yakından izlemesi gerekiyor."
    ],
-   "neden": "ABD'nin yasası hem Çin'e çip akışını hem de müttefiklerin ticaretini sıkıştırıyor. Huawei'nin patenti ise yasakların Çin'i eski donanımla yaratıcı ama maliyetli çözümler aramaya ittiğini gösteriyor.",
+   "neden": "OpenSSH, sunuculara ve geliştirme altyapılarına güvenli erişimin temel taşlarından biri. Eski algoritmalar daha hızlı kullanımdan kaldırılacağı için eski istemci ve ayarlarda uyum sorunları çıkabilir.",
    "kaynaklar": [
     {
-     "ad": "The Guardian",
-     "url": "https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china"
+     "ad": "openssh.org",
+     "url": "https://www.openssh.org/releasenotes.html"
     },
     {
-     "ad": "The Guardian",
-     "url": "https://www.theguardian.com/us-news/2026/dec/27/trump-chip-export-sales-china-legislation"
+     "ad": "Phoronix",
+     "url": "https://www.phoronix.com/news/OpenSSH-10.7-Released"
     },
     {
-     "ad": "Tom's Hardware",
-     "url": "https://www.tomshardware.com/tech-industry/semiconductors/trump-warns-new-chip-export-restrictions-could-spur-china-to-invade-taiwan-trigger-world-war-iii-says-taiwan-is-china-demands-emergency-meeting-with-congress"
-    },
-    {
-     "ad": "DonanımHaber",
-     "url": "https://www.donanimhaber.com/huawei-den-abd-ye-karsi-1-4-nm-cip-plani-nasil-calisacak--214738"
+     "ad": "LWN",
+     "url": "https://lwn.net/Articles/1116736/"
     }
    ]
   },
   {
-   "baslik": "Vodafone ve Rogers müşteri verisi sızıntılarını doğruladı",
+   "baslik": "Siber saldırı, Springer Nature sitelerini günlerdir kapalı tutuyor",
    "paragraflar": [
-    "İngiltere'nin en büyük mobil operatörü Vodafone, 22 Aralık'ta yaşanan **siber saldırıyı** doğruladı. Şirket, 25 binden az müşterinin sınırlı bilgisine erişildiğini açıkladı. İlgili sistemler hemen kapatıldı ve iletişim hizmetlerinde kesinti yaşanmadı. BleepingComputer, banka hesaplarının ve kısmi ödeme kartı bilgilerinin risk altında olabileceğini yazdı. Reddit'te paylaşılan bildirimde e-posta adresleri ve cihaz satın alma kayıtları sıralanıyor. PIN, şifre ve çevrim içi bankacılık giriş bilgileri ise sızmadı. İngiltere'nin veri kurumu, 2026'nın ilk dokuz ayında **3.270 veri ihlali** bildirimi aldı.",
-    "Aynı dönemde Kanada'nın telekom şirketi Rogers Communications da bir sızıntı duyurdu. Şirket, 20 Aralık'ta bir iç destek sistemine **izinsiz erişim** sağlandığını fark etti. Bu sistem, üç eyaletteki internet ve televizyon abonelerine hizmet veriyor. Erişilen veriler ad, adres, e-posta, telefon ve hesap numarasını kapsıyor. Rogers; kredi kartı, doğum tarihi ve şifrelerin sızmadığını belirtti. Etkilenen abone sayısını ve verilerin çalınıp çalınmadığını ise açıklamadı. Şirket, abonelerini kendisini taklit eden **oltalama saldırılarına** karşı uyardı."
+    "Akademik yayıncılık devi Springer Nature, 24 Aralık'ta siber saldırı tespit etti ve bazı sistemlerini kapattı. The Verge kesintiyi üç gün, Ars Technica ise beş gün olarak aktarıyor. Fastly içerik dağıtım ağı (CDN), ziyaretçilere **503 Service Unavailable** hatası gösteriyor. Fastly, yayıncının ana sunucularına ulaşamadığını bildiriyor. Kesinti Nature ve BioMed Central dergilerinin yanı sıra makale yükleme ve hakem sistemi SNAPP'i de durdurdu.",
+    "Springer Nature, sistemlerini önlem olarak durdurduğunu ve dışarıdan uzmanlarla inceleme yürüttüğünü açıkladı. Şirket cuma günkü LinkedIn paylaşımında müşteri verilerinin etkilendiğine dair kanıt olmadığını yazdı. 27 Aralık'taki duyurusunda ise **araştırma kayıtları** için aynı bilgiyi verdi. Ancak saldırganların içeri sızıp sızmadığı ya da veri çalıp çalmadığı henüz açıklanmadı. Hiçbir fidye yazılımı grubu da saldırıyı üstlenmedi. Yayıncı, erişimi gelecek haftadan itibaren kademeli açmayı öngörüyor ama kesin tarih vermiyor."
    ],
-   "neden": "Şifre ve kart bilgileri çoğunlukla korunsa bile hesap numaraları dolandırıcılık için yeterli olabiliyor. Abonelerin şirket adına gelen sahte arama ve iletilere karşı tetikte olması gerekiyor.",
+   "neden": "Yüzlerce hakemli dergiyle birlikte makale kabul ve basın ön erişim sistemleri de kapalı kaldı. Kesintinin uzaması, küresel araştırma ve bilimsel yayın takviminde ciddi aksama yaratabilir.",
    "kaynaklar": [
     {
-     "ad": "The Guardian",
-     "url": "https://www.theguardian.com/business/2026/dec/27/vodafone-says-limited-information-about-some-customers-affected-by-cyber-attack"
+     "ad": "Ars Technica",
+     "url": "https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident/"
+    },
+    {
+     "ad": "The Verge",
+     "url": "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack"
     },
     {
      "ad": "BleepingComputer",
-     "url": "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/"
-    },
-    {
-     "ad": "BleepingComputer",
-     "url": "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/"
+     "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/"
     }
    ]
   },
   {
-   "baslik": "Mistral saldırıyı doğruladı, Anthropic gizli modülü durdurdu",
+   "baslik": "Trump çip yasasını imzalamıyor, Singapur Megaspeed'i suçluyor",
    "paragraflar": [
-    "Fransız yapay zeka girişimi Mistral AI, 27 Aralık'ta bir güvenlik ihlali doğruladı. Saldırı, Vibe Code ve Vibe Work ürünlerindeki **izole bulut ortamlarını** etkiledi. Bu geçici alanlarda yapay zeka ajanları kullanıcılar adına görev yürütüyor. Cyberattaque.org, olayın 3 ve 4 Kasım'da açılan ortamları kapsadığını aktarıyor. GitHub kaynak kodları, yüklenen dosyalar ve oturum geçmişleri risk altında olabilir. Mistral hangi verilerin kopyalandığını kesinleştiremedi ve erişim anahtarlarını geçersiz kıldı. Bazı müşteriler bildirimi 24 Aralık'ta aldı. Bu durum **yedi haftalık** bir gecikmeye işaret ediyor.",
-    "Anthropic'in masaüstü uygulaması Claude Desktop'ta ise **Umber Finch** adlı gizli bir modül bulundu. X'teki bir analize göre modül, 153 sistem sorgusuyla **136 farklı veri** topluyordu. Donanım, ağ ayarları, sanal makine ve antivirüs bilgileri bu rapora giriyordu. Uygulama, beş saniyelik fare hareketini ve basılan tuş sayısını da ölçüyordu. Ancak kullanıcının bastığı gerçek tuşlar kaydedilmedi. Anthropic yöneticisi Addy Osmani, testin hesap satışını engellemek amacıyla yapıldığını açıkladı. Şirket, sohbet içeriklerinin okunmadığını belirtti ve gelen tepkiler üzerine testi durdurdu."
+    "ABD Başkanı Donald Trump, **Export Controls Modernization Act of 2026** tasarısını imzalamayacağını açıkladı. Tasarı, gelişmiş yapay zeka çiplerinin Çin'e satışını kısıtlıyor. Trump düzenlemeyi gereksiz buluyor ve Çin'le ilişkileri zedeleyeceğini savunuyor. Başkan veto da etmeyeceği için tasarı, Kongre oturumdayken pazarlar hariç on günde yasalaşabiliyor. 21 Aralık'ta Temsilciler Meclisi'nden 331'e sıfır oyla geçen tasarı, Senato'da da oy birliğiyle kabul edilmişti. Yasa, Nvidia'nın en gelişmiş Blackwell çiplerini Çin'e yasaklıyor ve ihracat öncesi **konum doğrulama mekanizması** şartı getiriyor. Ayrıca Hollanda ve Japonya gibi müttefikleri benzer kısıtlamalara teşvik ediyor. Webrazzi'ye göre bu adım, Hollandalı ekipman üreticisi ASML gibi şirketleri de etkileyebilir.",
+    "Aynı günlerde Singapur, eski Nvidia müşterisi Megaspeed'i dolandırıcılık bağlantılı **576 yapay zeka sunucusunu** taşımaya komplo kurmakla suçladı. Savcılara göre sevkiyat, Aperia International ve Aperia Cloud Services kaynaklı 161,84 milyon dolarlık sunucuları kapsıyor. Sunucuların 512'si Dell H8000, 64'ü ise Asus H800 modeli. Şirket suçlu bulunursa suçlama başına 1 milyon dolar veya suç gelirinin iki katından hangisi yüksekse o cezayı alabilir. Megaspeed'de, Nvidia CEO'su Jensen Huang ile ilişkisi olan ve Çin ajanı olduğu iddia edilen **Alice Huang** çalışıyordu. The Verge'e göre artan çip kaçakçılığı endişeleri ve bu ilişki, Kongre'deki yasayı hızlandırdı."
    ],
-   "neden": "Yapay zeka araçları artık kaynak kodlarına, şirket verilerine ve geliştirici bilgisayarlarına doğrudan erişiyor. Bu olaylar hem bulut ajanlarının güvenliğini hem de masaüstü yazılımlarının şeffaflığını zorunlu kılıyor.",
+   "neden": "Yeni yasa, ihracat öncesi konum takibini zorunlu kılarken ihlal cezalarını da ağırlaştırıyor. Çin'in nadir toprak elementlerinde ek kısıtlama değerlendirdiği aktarılıyor. Böyle bir adım küresel donanım tedarikini zorlaştırabilir.",
    "kaynaklar": [
+    {
+     "ad": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act"
+    },
     {
      "ad": "Webrazzi",
-     "url": "https://webrazzi.com/2026/12/28/mistral-ai-siber-saldiriya-ugradi-kullanici-verileri-risk-altinda/"
+     "url": "https://webrazzi.com/2026/12/28/trump-cip-ihracatini-kisitlayan-yasa-tasarisini-imzalamayacagini-acikladi/"
     },
     {
-     "ad": "DonanımHaber",
-     "url": "https://www.donanimhaber.com/anthropic-in-claude-desktop-a-ekledigi-gizli-modul-ortaya-cikti--214743"
+     "ad": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/big-tech/singapore-charges-former-nvidia-customer-megaspeed-over-usd162-million-ai-server-smuggling-conspiracy-embattled-firm-faces-fines-up-to-twice-the-alleged-fraud-proceeds"
     }
    ]
   },
   {
-   "baslik": "Kırılmış PS5 konsolları Windows 11 çalıştırıyor ve harici ekrana görüntü veriyor",
+   "baslik": "Linux 7.5 erken testlerde yüzde 35'e varan artış gösteriyor",
    "paragraflar": [
-    "Geliştiriciler, kırılmış PS5 ve PS5 Pro konsollarında **Windows 11'i** doğrudan çalıştırmayı başardı. Geekbench 7 testlerinin arkasında açık kaynaklı PSWloader projesi bulunuyor. Araç, özel bir UEFI yazılımıyla Microsoft'un standart önyükleyicisini başlatıyor. Standart PS5, **101.048 Vulkan puanıyla** masaüstü RTX 4060 grafik seviyesini yakaladı. İşlemci testinde çoklu çekirdekte PS5 7.969, PS5 Pro ise 8.472 puan aldı. Yöntem; eski yazılım sürümleri, kırılmış konsol ve Windows için ayrı bir disk gerektiriyor. Çekirdek düzeyindeki hile koruma sistemleri ise projenin özel imzalı sürücülerini reddediyor.",
-    "Başka bir bağımsız geliştirici ise ön **USB-C portundan** DisplayPort çıkışı almayı başardı. Normalde bu port, DisplayPort Alt Mode desteğine sahip bulunuyor. Ancak Sony, bu sinyali yalnızca onaylı sanal gerçeklik başlıklarıyla sınırlıyor. Sistem denetleyicisi, adaptörün güç çipindeki **sekiz haneli kimliği** (VID:PID) denetliyor. Geliştirici Jeremy Hall, adaptörün gerçek kimliğini okuyan bir Python betiği hazırladı. Bu kimlik ayar dosyasına girildiğinde konsol harici monitöre görüntü aktarabiliyor. Bu geliştirme de sadece kırılmış PS5 konsollarında çalışıyor."
+    "Geliştirme aşamasındaki Linux 7.5 çekirdeği, bazı sentetik sistem testlerinde **yüzde 30 ila 35** artış gösterdi. Phoronix, 24 Aralık sürümünü AMD Ryzen AI Max+ PRO 395 işlemcili bir dizüstünde Linux 7.4 ile kıyasladı. En büyük sıçrama BYTE ve Stress-NG'deki şifreleme, semafor ve mesajlaşma testlerinde çıktı. Ağ testleri yaklaşık yüzde 3, Xonotic ve Unvanquished oyunları ise yüzde 2,5 ila 3 hızlandı. Ağır grafik testleri değişmedi. Tom's Hardware, bu tablonun işlemci zamanlayıcısındaki iyileşmelerden kaynaklanabileceğini yazıyor.",
+    "Tom's Hardware, sentetik testlerdeki artışın günlük kullanımda çok daha küçük kalacağını vurguluyor. Phoronix başlıklarına göre yeni çekirdek başka yenilikler de getiriyor. Grafik sürücülerine RDNA5 ve Crescent Island eklemeleri yapılıyor. Flash depolama odaklı **F2FS dosya sistemi** sayfa altı blok boyutu desteği kazanıyor. LoongArch işlemci mimarisi de yeni BPF JIT (anlık kod derleme) özellikleri alıyor. Kararlı Linux 7.5 sürümünün şubat sonunda yayınlanması bekleniyor."
    ],
-   "neden": "Bu projeler, PS5 donanımının Sony'nin kısıtlamaları aşıldığında tam teşekküllü bir bilgisayara dönüşebildiğini kanıtlıyor. Yine de eski sürüm zorunluluğu ve hile koruması engelleri günlük kullanımı sınırlıyor.",
+   "neden": "Yeni donanım mimarilerine erken çekirdek desteği, Linux kullanıcılarının güncel sistemlerde performans almasını kolaylaştırıyor. Kararlı sürüm öncesinde yapılacak ek testler, kazançların gerçek dünyadaki payını gösterecek.",
    "kaynaklar": [
     {
-     "ad": "Tom's Hardware",
-     "url": "https://www.tomshardware.com/video-games/playstation/ps5-homebrew-unlocks-displayport-output-on-the-front-usb-c-port-native-payload-lets-users-add-custom-adapters-beyond-vr-headsets"
+     "ad": "Phoronix",
+     "url": "https://www.phoronix.com/news/Linux-7.5-DRM-Graphics"
     },
     {
      "ad": "Tom's Hardware",
-     "url": "https://www.tomshardware.com/video-games/playstation/jailbroken-ps5-and-ps5-pro-run-windows-11-natively-in-geekbench-7-vulkan-score-of-101-048-rivals-desktop-rtx-4060"
+     "url": "https://www.tomshardware.com/software/linux/early-linux-7-5-benchmarks-deliver-up-to-35-percent-gains-on-amd-strix-halo-synthetic-system-workloads-lead-while-lighter-games-see-a-3-percent-bump"
+    },
+    {
+     "ad": "Phoronix",
+     "url": "https://www.phoronix.com/news/Linux-7.5-F2FS"
+    },
+    {
+     "ad": "Phoronix",
+     "url": "https://www.phoronix.com/news/Linux-7.5-LoongArch"
     }
    ]
   },
   {
-   "baslik": "Altınay Teknoloji, yerli insansı robot GRASS H01'i duyurdu",
+   "baslik": "Tesla FSD 15.2, otonom sürüşü Grok sesli komutlarına açıyor",
    "paragraflar": [
-    "Altınay Teknoloji Grubu, yerli insansı robot **GRASS H01'i** 2027 sonunda tanıtacağını duyurdu. Yaklaşık **1,60 ile 1,70 metre** boyundaki robotun ayrıntılı teknik özellikleri henüz açıklanmadı. Yönetim Kurulu Başkanı Hakan Altınay, insansı robotların gelecekte muharebe alanlarında görev alacağını söyledi. Şirket bu teknoloji için Sanayi ve Teknoloji Bakanlığı ile resmi temaslar yürütüyor. Hedef, bakanlığın insansı robot alanındaki ulusal çağrısında yer almak.",
-    "Robot, yatırım büyüklüğü **60 milyon dolara** yaklaşan Altınay Teknoloji Kampüsü'nde üretilecek. Kararı Eylül 2025'te alınan tesis, 32 bin metrekarelik bir alana kuruluyor. Kampüsün 17 bin metrekaresi Ar-Ge merkezi, yaklaşık 14 bin metrekaresi üretim alanı olacak. Şirket, tesis inşaatını **Mart 2027** civarında tamamlamayı hedefliyor. Hakan Altınay, mevcut küresel üreticileri henüz doğrudan rakip olarak görmediklerini belirtti. Altınay, rekabet edebilmek için önce bu şirketlerin altyapı düzeyine ulaşmaları gerektiğini vurguladı."
+    "Tesla, 2026.44.25.15 numaralı güncellemeyle **FSD 15.2 sürümünü** dağıtmaya başladı. Sürüm şimdilik yalnızca erken erişim programındaki AI4 donanımlı araçlara ulaşıyor. Güncelleme, yapay zeka asistanı Grok'u doğrudan sürüş sistemine bağlıyor. Önceden yalnızca bazı komutlarda kullanılan Grok, artık otonom sürüşü başlatıyor ve hız profilini değiştiriyor. Sürücüler doğal dilde konuşarak otoyol çıkışı seçebiliyor veya yeni durak ekleyebiliyor. Örneğin 'Hey Grok, beni en yakın bakkala götür' komutu doğrudan sürüşü başlatıyor.",
+    "Güncelleme ayrıca **Tap to Go** adlı dokunarak hedef ve park seçme özelliğini getiriyor. Sürücüler, üç boyutlu çevre ekranı Reality View üzerinde bir noktaya dokunup park yeri, yol kenarı veya garaj çıkışı seçebiliyor. Ekrandaki araç simgesine dokunarak ileri ya da geri park yönü ayarlanabiliyor. Özellik azami 25 km/sa hızda ve hız sınırı en fazla 40 km/sa olan yollarda çalışıyor. Reality View'daki medyan görüntüleme gecikmesi de FSD 15.0.1'e göre **501 milisaniyeden 409 milisaniyeye** indi. Bu düşüş yaklaşık yüzde 18'lik bir iyileşme anlamına geliyor."
    ],
-   "neden": "Yaklaşık 60 milyon dolarlık kampüs yatırımı, Türkiye'de robotik alanına ayrılan kaynağın boyutunu gösteriyor. Ancak yerli robotun gerçek gücünü açıklanacak teknik donanımı ve 2027 hedefi belirleyecek.",
+   "neden": "Sesli kontrol ve ekrandan hedef seçimi, sürüş sırasında dokunmatik ekranla uğraşma ihtiyacını azaltıyor. Güncellemenin şimdilik yalnızca AI4 donanımlı erken erişim araçlarına açılması, eski donanım sahiplerinin bekleyeceğini gösteriyor.",
    "kaynaklar": [
     {
-     "ad": "ShiftDelete",
-     "url": "https://shiftdelete.net/grass-h01-insansi-robot-2027"
-    },
-    {
      "ad": "DonanımHaber",
-     "url": "https://www.donanimhaber.com/turkiye-nin-yeni-insansi-robotu-grass-h01-geliyor--214736"
+     "url": "https://www.donanimhaber.com/tesla-fsd-15-2-yayinlandi-araclar-artik-sesle-kontrol-ediliyor--214753"
     }
    ]
   }
  ],
  "kisa": [
   {
-   "baslik": "Torrent sitesi EZTV'ye Windows zararlı yazılımı sızdı",
-   "metin": "TorrentFreak'in test ettiği 500 EZTV torrentinin 498'i, sahte dizi adıyla zararlı bir zip arşivine yönlendiriyor. Dosya çalıştırıldığında uzak sunucudan işlevi bilinmeyen ikinci bir yazılım indirip kuruyor.",
-   "kaynak": {
-    "ad": "Tom's Hardware",
-    "url": "https://www.tomshardware.com/tech-industry/cyber-security/popular-torrent-site-eztv-hijacked-with-windows-malware-498-of-500-tested-listings-affected-some-antivirus-tools-fail-to-flag-it"
-   }
-  },
-  {
-   "baslik": "Dav1d 1.6 video çözücüsü yayımlandı",
-   "metin": "Açık kaynaklı AV1 video çözücüsü Dav1d'nin 1.6 sürümü, çok çekirdekli güncel işlemcilerde daha yüksek ölçeklenebilirlikle çıktı. Haberde başka teknik ayrıntı paylaşılmadı.",
-   "kaynak": {
-    "ad": "Phoronix",
-    "url": "https://www.phoronix.com/news/dav1d-1.6-Released"
-   }
-  },
-  {
-   "baslik": "Asus yeni sunucusunda PCIe yuvalarını kabloyla değiştirdi",
-   "metin": "AMD EPYC 9006 işlemcili sunucu, 32 SSD'yi PCIe anahtarı kullanmadan doğrudan bakır kablolarla işlemciye bağlıyor. PCIe 6.0'ın yüksek hızında sinyal kalitesini korumak için anakartta MCIO ve MXIO bağlayıcıları yer alıyor.",
-   "kaynak": {
-    "ad": "Tom's Hardware",
-    "url": "https://www.tomshardware.com/pc-components/motherboards/asus-server-motherboard-ditches-onboard-pcie-slots-entirely-for-copper-cables-amd-epyc-venice-server-uses-mcio-and-mxio-to-route-192-pcie-6-0-lanes-instead"
-   }
-  },
-  {
-   "baslik": "SK hynix, HBM4E belleklerin seri üretimine başladı",
-   "metin": "Şirket, 8 katmanlı ve 32 GB kapasiteli yeni nesil yapay zeka belleğini seri üretime alan ilk üretici oldu. Pin başına 16 Gbps üstü hız sunan bellek, HBM4'e kıyasla yüzde 20'den fazla enerji tasarrufu sağlıyor.",
-   "kaynak": {
-    "ad": "Webrazzi",
-    "url": "https://webrazzi.com/2026/12/28/sk-hynix-hbm4e-belleklerinin-seri-uretimine-basladi/"
-   }
-  },
-  {
-   "baslik": "Bataryalar enerji depolama gücünde barajları geçti",
-   "metin": "IRENA verilerine göre lityum iyon bataryalar, 272,4 GW kurulu güçle küresel depolama kapasitesinin yüzde 54,9'una ulaştı. Fiyatları on yılda yüzde 77 düşen bataryalar şebekeye milisaniyeler içinde yanıt veriyor. Ancak toplam depolanan enerji miktarında barajlar liderliğini sürdürüyor.",
+   "baslik": "MiniMax, yapay zekayla 55 nm çip tasarladı",
+   "metin": "Çinli yapay zeka şirketi MiniMax, kendi M4 modeliyle 55 nm bir hızlandırıcı tasarladı. Henüz üretilmeyen çip, FPGA testlerindeki 49,2 milyon girdide sıfır hata verdi. Şirket, belirli bir yükte Nvidia GPU'ya kıyasla 7,86 kata kadar enerji verimliliği iddia ediyor. Üretim tarihi henüz açıklanmadı.",
    "kaynak": {
     "ad": "DonanımHaber",
-    "url": "https://www.donanimhaber.com/2026-bataryalarin-enerji-depolamada-zirveyi-aldigi-yil-oldu--214739"
+    "url": "https://www.donanimhaber.com/cinli-minimax-yapay-zeka-kullanarak-55-nm-cip-tasarladi--214757"
+   }
+  },
+  {
+   "baslik": "Rust ve Vulkan ile AV2 çözücü geliştiriliyor",
+   "metin": "Phoronix başlığına göre geliştiriciler, Vulkan hesaplama gölgelendiricileri (compute shader) kullanan bir AV2 video çözücüyü Rust dilinde yazıyor.",
+   "kaynak": {
+    "ad": "Phoronix",
+    "url": "https://www.phoronix.com/news/AV2-Vulkan"
+   }
+  },
+  {
+   "baslik": "Özel yamalar, M4 Max'te Linux pil ömrünü artırıyor",
+   "metin": "Bir geliştiricinin paylaştığı yamalar, Apple M4 Max çipli bilgisayarda Linux pil ömrünü 2,8 kata kadar çıkarıyor. Pencere içi videoda GPU uyanmaları saniyede 242'den 0,6'ya indi. Pencere yöneticisi Hyprland'daki bulanıklık hatasını düzeltmek de kaydırmada 1 W tasarruf sağladı.",
+   "kaynak": {
+    "ad": "axxzywastaken.github.io",
+    "url": "https://axxzywastaken.github.io/aurora-feed/"
+   }
+  },
+  {
+   "baslik": "Microsoft, Exchange'de eski kimlik doğrulamayı ocakta kapatıyor",
+   "metin": "Microsoft, Ocak 2027 sonunda Exchange Online'da SMTP temel kimlik doğrulamasını varsayılan olarak kapatacak. Şirkete göre parola püskürtme saldırılarının yüzde 99'undan fazlası bu eski yöntemi kullanıyor. Mevcut kurumlar ayarı mart ortasına kadar yeniden açabilecek.",
+   "kaynak": {
+    "ad": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-will-disable-exchange-online-basic-auth-in-january/"
+   }
+  },
+  {
+   "baslik": "Google, Gemini'da şifre kırma kısıtlamaları başlattı",
+   "metin": "Google DeepMind, Gemini Carbon ve Neon modellerinde şifreleme sistemlerini zayıflatmaya dönük istekleri engellemeye başladı. Karar, ABD güvenlik kurumlarının 2 Aralık'taki uyarısını izledi. Şirket kendi kuantum sonrası şifreleme geçiş takvimini de 2029'a çekti.",
+   "kaynak": {
+    "ad": "Webrazzi",
+    "url": "https://webrazzi.com/2026/12/28/google-geminiin-sifreleme-sistemlerini-kirmasini-onlemek-icin-harekete-gecti/"
+   }
+  },
+  {
+   "baslik": "Samsung, CES 2027'de 1.100 Hz QD-OLED sergileyecek",
+   "metin": "Samsung, ocaktaki CES 2027'de 1.100 Hz'e ulaşan ilk QD-OLED panelini sergileyecek. 27 inçlik panel, 600 Hz ve 1.100 Hz arasında geçiş yapıyor. Şirket, üç modlu 31,5 inç 4K ve ofis odaklı 49 inç geniş ekran paneller de gösterecek.",
+   "kaynak": {
+    "ad": "Tom's Hardware",
+    "url": "https://www.tomshardware.com/monitors/samsung-preps-first-1-100-hz-qd-oled-panel-for-ces-2027-new-lineup-also-includes-5k-and-ultrawide-displays"
    }
   }
  ]
