@@ -15,6 +15,11 @@ on:
 
 permissions: {}
 
+# Aynı anda tek iş çalışır, sırada en çok biri bekler: zamanlayıcı şaşarsa taslak yağmasın.
+concurrency:
+  group: gece-vardiyasi
+  cancel-in-progress: false
+
 jobs:
   # Yedek saat: Cloudflare bugünkü işi başlattıysa çekilir. Arda'nın iptal ettiği iş de sayılır, yoksa durdurduğu sayı yine giderdi.
   sira:
@@ -31,10 +36,10 @@ jobs:
         run: |
           onceki=0
           if [ "$GITHUB_EVENT_NAME" = schedule ]; then
-            onceki=$(gh run list -R "$GITHUB_REPOSITORY" --workflow bulten.yml --event workflow_dispatch --created ">=$(date -u -d '20 hours ago' +%FT%TZ)" \
+            onceki=$(gh run list -R "$GITHUB_REPOSITORY" --workflow bulten.yml --event workflow_dispatch --created ">=$(date -u +%FT00:00:00Z)" \
               --json displayTitle,conclusion --jq '[.[] | select(.displayTitle != "Mail denemesi" and .conclusion != "failure")] | length')
           fi
-          echo "Son 20 saatte başlamış iş: $onceki"
+          echo "Bugün başlamış iş: $onceki"
           [ "$onceki" = 0 ] && echo devam=evet >> "$GITHUB_OUTPUT" || echo devam=hayir >> "$GITHUB_OUTPUT"
 
   taslak:
