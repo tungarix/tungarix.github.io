@@ -1,0 +1,133 @@
+{
+ "tarih": "2026-12-29",
+ "giris": "ABD'nin çip kısıtlama yasası Trump'ın imzası olmadan yürürlüğe girmek üzere. Siber güvenlik gündeminde ise Springer Nature kesintisi ve Starlink açığı var.",
+ "dosyalar": [
+  {
+   "baslik": "Yeni çip kısıtlama yasası Trump'ın imzası olmadan yasalaşacak",
+   "paragraflar": [
+    "ABD Başkanı Donald Trump, Çin'e gelişmiş yapay zekâ çipi ihracatını kısıtlayan tasarıyı imzalamayacak. Kongre'den oy birliğiyle geçen 2026 İhracat Kontrollerinin Modernizasyonu Yasası, imzasız biçimde **1 Ocak'ta kendiliğinden yasalaşacak**. Geçen hafta tasarıyı imzalayacağını söyleyen Trump, pazar günü kararından döndü. Düzenlemenin Çin ile **ilişkilere ciddi zarar vereceğini** ve Pekin'in çip üretimini hızlandıracağını savundu. Ayrıca Çin'in ABD'den tarım ürünü alma planından vazgeçtiğini öne sürdü. Çin'in Washington Büyükelçiliği ise bu iddiayı henüz doğrulamadı.",
+    "Yasa, toplam işlem performansı 21 bin ya da üzeri veri merkezi yapay zekâ hızlandırıcılarını Çin'e yasaklıyor. Saniyede **6,5 TB bellek bant genişliği** ve üzeri ürünler de yasak kapsamında. Bu sınır, Nvidia'nın en gelişmiş Blackwell çiplerini fiilen engelliyor. Ticaret Bakanlığı, daha az güçlü çiplere lisans vermeden **en az 15 gün önce** Kongre'yi bilgilendirecek. Şirketler ayrıca ihracat öncesinde çiplerin **konumunu doğrulayan güvenlik mekanizmaları** kurmak zorunda kalacak.",
+    "Düzenleme, ABD kontrollerini yabancı üretim ekipmanlara da yaymayı hedefliyor. Bu adım, Hollandalı çip makinesi üreticisi ASML gibi şirketleri etkileyebilir. Yasa, gelişmiş Nvidia çiplerinin **kısıtlamalara rağmen Çin'e ulaştığı** yönündeki haberlerin ardından geldi. Çin Ticaret Bakanlığı ise yasa yürürlüğe girerse karşı önlem alabileceğini açıkladı. Haberlere göre Pekin, **nadir toprak elementleri** kısıtlamalarını genişletmeyi de değerlendiriyor."
+   ],
+   "neden": "Yasa, ABD'nin çip ihracat kısıtlamalarını federal yasaya dönüştürüyor. Düzenleme, müttefik ülkelerdeki çip ekipmanı üreticilerini de etkileyebilir.",
+   "kaynaklar": [
+    {
+     "ad": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act"
+    },
+    {
+     "ad": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/donald-trump-says-he-wont-sign-or-veto-new-ai-chip-restrictions-on-china-but-its-set-to-become-law-anyway-bundled-ai-legislation-will-pass-in-2027-with-veto-proof-majority"
+    },
+    {
+     "ad": "Webrazzi",
+     "url": "https://webrazzi.com/2026/12/28/trump-cip-ihracatini-kisitlayan-yasa-tasarisini-imzalamayacagini-acikladi/"
+    }
+   ]
+  },
+  {
+   "baslik": "OpenSSH 10.7, kuantum sonrası şifrelemeye geçişi hızlandırıyor",
+   "paragraflar": [
+    "Güvenli uzaktan bağlantı yazılımı OpenSSH, 10.7 sürümünü yayımladı. Sürüm, geliştiricilerin deyimiyle **eşi görülmemiş sayıda hata düzeltmesi** içeriyor. Proje bu güncellemeyle, klasik şifrelemedeki artan belirsizliğe karşı ilk yanıtını verdi. Bu belirsizlik özellikle Sonlu Cisim ve 256-bit asal alanlardaki eliptik eğri yöntemlerini kapsıyor. Hedef, **kuantum sonrası kriptografiye** olabildiğince hızlı geçmek.",
+    "Geçişin hemen uygulanamadığı yerlerde daha güvenli geçici klasik algoritmalar tercih ediliyor. Ekip, güvenlik payı en düşük klasik yöntemleri kullanımdan kaldırma sürecini hızlandırıyor. Sürümde ayrıca yeni şifreleme algoritmaları ve genel güvenlik sıkılaştırmaları bulunuyor. Phoronix'e göre **yapay zekâ kaynaklı güvenlik raporları** nedeniyle daha sık sürüm çıkması bekleniyor."
+   ],
+   "neden": "Sunuculara uzaktan erişim sağlayan OpenSSH, klasik şifrelemedeki artan belirsizliğe karşı şimdiden kuantum sonrası yöntemlere geçmeye hazırlanıyor.",
+   "kaynaklar": [
+    {
+     "ad": "openssh.org",
+     "url": "https://www.openssh.org/releasenotes.html"
+    },
+    {
+     "ad": "Phoronix",
+     "url": "https://www.phoronix.com/news/OpenSSH-10.7-Released"
+    },
+    {
+     "ad": "LWN",
+     "url": "https://lwn.net/Articles/1116736/"
+    }
+   ]
+  },
+  {
+   "baslik": "Siber saldırıya uğrayan Springer Nature sistemlerini kapattı",
+   "paragraflar": [
+    "Akademik yayıncı Springer Nature, 24 Aralık'ta tespit edilen siber saldırı nedeniyle platformlarını kapattı. Nature ve BioMed Central'ın **yaklaşık 500 dergisiyle** Springer'ın diğer yayınlarına erişim kesildi. Şirket, inceleme süresince **sistemlerini önlem olarak durdurduğunu** açıkladı. Sitelere girmek isteyen kullanıcılar günlerdir 503 hizmet dışı hatasıyla karşılaşıyor.",
+    "Kesinti, makale gönderme ve hakem değerlendirme sistemlerini de durdurdu. Şirket, müşteri verilerinin ya da araştırma kayıtlarının etkilendiğine dair **henüz bir kanıt bulunmadığını** bildirdi. Ancak saldırganların sisteme girip girmediği veya veri çalınıp çalınmadığı açıklanmadı. Şirket 27 Aralık'ta kesin tarih vermedi. Erişimin yeni haftadan itibaren **kademeli olarak açılmasını** öngördüğünü duyurdu. Saldırıyı henüz hiçbir fidye yazılımı ya da gasp grubu üstlenmedi."
+   ],
+   "neden": "Makale okuma, gönderme ve hakem değerlendirme sistemlerinin kapalı kalması akademik yayın süreçlerini aksatıyor.",
+   "kaynaklar": [
+    {
+     "ad": "The Verge",
+     "url": "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack"
+    },
+    {
+     "ad": "Ars Technica",
+     "url": "https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident/"
+    },
+    {
+     "ad": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/academic-publishing-giant-springer-nature-hit-by-cyberattack/"
+    }
+   ]
+  },
+  {
+   "baslik": "SpaceX, Starlink terminallerindeki kritik güvenlik açığını hızla yamadı",
+   "paragraflar": [
+    "Viyana Teknik Üniversitesinden iki araştırmacı, Starlink kullanıcı terminallerinde tam yetki sağlayan bir açık zinciri gösterdi. Bulgular bu hafta Almanya'daki Chaos Communication Congress etkinliğinde paylaşıldı. Fiziksel müdahale gerektirmeyen yöntem, **doğrudan ağ erişimiyle** çanağın kontrolünü ele geçirmeye yarıyordu. Sadece hedef Wi-Fi ağına girmek ise bunun için yeterli olmayabiliyordu. Uzmanlar, güç kaynağı güncelleme servisinde bir **yığın taşması açığı** keşfetti. Ardından bilinen bir çekirdek açığıyla korumalı alanı aşıp **kök yetkisi** elde ettiler.",
+    "İlk nesil çanaklarda geliştirilen açık, tüm Starlink terminal ailesini etkiliyordu. Araştırmacılar açığı gizlice bildirdikten sonra SpaceX **mart ayında hızla yama** yayımladı. Şirket, uzmanlara **yüksek miktarda ödül verdi** ve onları mühendisleriyle görüşmeye davet etti. Starlink askeri çatışma bölgelerinde de kullanıldığı için devlet destekli aktörlerin hedefi oluyor."
+   ],
+   "neden": "Stratejik ağlarda kullanılan Starlink çanaklarının fiziksel temas olmadan ele geçirilebildiği görüldü. SpaceX'in hızlı yaması bu riski kapattı.",
+   "kaynaklar": [
+    {
+     "ad": "events.ccc.de",
+     "url": "https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/"
+    },
+    {
+     "ad": "The Register",
+     "url": "https://www.theregister.com/security/2026/12/28/starlink-praised-for-quick-patch-of-rce-vuln-in-dishy-terminal/5318495"
+    }
+   ]
+  }
+ ],
+ "kisa": [
+  {
+   "baslik": "Ansible Galaxy otomasyon deposu saldırı sonrası kapatıldı",
+   "metin": "Güvenlik firması Lava, Ansible Galaxy altyapısına sıfır gün açığıyla sızıldığını bildirdi. Site inceleme boyunca kapalı; Lava, 7 Aralık'tan beri paket indirenlerin bütünlük kontrolü yapmasını öneriyor.",
+   "kaynak": {
+    "ad": "lava.security",
+    "url": "https://lava.security/blog/ansible-galaxy-compromise"
+   }
+  },
+  {
+   "baslik": "Japonya, veri ihlali şüphesi sonrası çevrim içi hizmetleri durdurdu",
+   "metin": "Japonya Dijital Ajansı, My Number Portal bağlantılı sistemlere yetkisiz erişim saptadı. Yaklaşık 300 bin kişinin bilgisinin açığa çıkmış olabileceği belirtiliyor. Pasaport ve ehliyet gibi çevrim içi hizmetler askıya alındı.",
+   "kaynak": {
+    "ad": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/"
+   }
+  },
+  {
+   "baslik": "ABD, Çinli bellek üreticisi CXMT'yi askeri listeden çıkardı",
+   "metin": "Pentagon, Çinli DRAM üreticisi CXMT'yi askeri şirketler listesinden çıkardı. Ancak kamu kurumlarının CXMT çipli ürün almasını kısıtlayan ayrı bir federal yasa Aralık 2027'ye kadar sürüyor.",
+   "kaynak": {
+    "ad": "Tom's Hardware",
+    "url": "https://www.tomshardware.com/pc-components/dram/us-removes-ban-from-chinas-premiere-memory-chip-maker-to-allow-more-dram-to-flow-to-federal-contractors-cxmt-removed-from-list-of-barred-chinese-military-companies"
+   }
+  },
+  {
+   "baslik": "Yerli stüdyo Cypher Games 75 milyon dolar yatırım aldı",
+   "metin": "İstanbul merkezli mobil oyun stüdyosu Cypher Games, Seri B turunu tamamladı. Şirket yeni kaynakla ekibini büyütüp mevcut ve yeni oyunlarını geliştirmeyi planlıyor.",
+   "kaynak": {
+    "ad": "Webrazzi",
+    "url": "https://webrazzi.com/2026/12/28/yerli-mobil-oyun-studyosu-cypher-games-75-milyon-dolar-yatirim-aldi/"
+   }
+  },
+  {
+   "baslik": "FastAPI, yapay zekâ araçları için MCP desteği ekledi",
+   "metin": "Python çatısı FastAPI, FastMCP tabanlı Model Context Protocol desteğini getirdi. Geliştiriciler artık belirledikleri fonksiyonları yapay zekâ asistanlarına araç olarak açabiliyor.",
+   "kaynak": {
+    "ad": "fastapi.tiangolo.com",
+    "url": "https://fastapi.tiangolo.com/tutorial/mcp/"
+   }
+  }
+ ]
+}
