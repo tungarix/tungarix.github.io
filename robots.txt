@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tungarix.github.io/sitemap.xml

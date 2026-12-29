@@ -543,6 +543,14 @@ def ana_sayfa(sayilari, dosya):
         f.write(yeni.replace("\n", "\r\n") if "\r\n" in ham else yeni)
 
 
+def site_haritasi(sayilari, dosya):
+    son = sayilari[0]["tarih"] if sayilari else ""
+    yollar = [("/", son), ("/bulten/", son), ("/videolar/", ""), ("/uygulamalar/", "")] + [(f"/bulten/{s['tarih']}/", s["tarih"]) for s in sayilari]
+    satir = lambda yol, gun: f"<url><loc>{SITE}{yol}</loc>" + (f"<lastmod>{gun}</lastmod>" if gun else "") + "</url>"
+    dosya.write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                     + "\n".join(satir(*y) for y in yollar) + "\n</urlset>\n", "utf-8", newline="\n")
+
+
 def sayfalari_uret(veri=VERI, hedef=BULTEN, ana=None):
     sayilari = [json.loads(p.read_text("utf-8")) for p in sorted(veri.glob("*.json"), reverse=True)]
     kunye = lambda s: f'<p class="tarih">{uzun_tarih(s["tarih"])} <span>{dakika(s)} dakikada okunur</span></p>'
@@ -562,7 +570,9 @@ def sayfalari_uret(veri=VERI, hedef=BULTEN, ana=None):
     (hedef / "gizlilik").mkdir(exist_ok=True)
     (hedef / "gizlilik/index.html").write_text(sayfa("Aydınlatma metni", "Gece Vardiyası aboneliğinde e-posta adresin nasıl kullanılıyor?", "/bulten/gizlilik/", "<h1>Aydınlatma metni</h1>", GIZLILIK), "utf-8", newline="\n")
     (hedef / "index.html").write_text(sayfa(f"{AD}: günlük teknoloji raporu", "Son 24 saatin teknoloji gündemi, her sabah: ne oldu, nasıl çalışıyor, neden önemli.", "/bulten/", ust("h1"), icerik), "utf-8", newline="\n")
-    ana_sayfa(sayilari, ana or hedef.parent / "index.html")
+    ana = ana or hedef.parent / "index.html"
+    ana_sayfa(sayilari, ana)
+    site_haritasi(sayilari, ana.parent / "sitemap.xml")
     return len(sayilari)
 
 
@@ -790,6 +800,8 @@ def test():
         assert sayfalari_uret(d / "veri", d, ana) == 2
         i = (d / "index.html").read_text("utf-8")
         assert "27 Aralık 2026, Pazar" in i and "/bulten/2026-12-26/" in i and 'action="https://aktenak.tech/bulten/abone"' in i and (d / "gizlilik/index.html").exists()
+        harita = [e.text for e in ET.parse(d / "sitemap.xml").iter() if e.tag.endswith("}loc")]
+        assert len(harita) == 6 and f"{SITE}/bulten/2026-12-27/" in harita
         a = ana.read_bytes().decode()
         assert a.startswith("ön\r\n<!-- bulten:bas x -->\r\n") and a.endswith("<!-- bulten:son -->\r\nson") and "eski içerik" not in a and "İlk sayı" not in a and a.count('class="izgara"') == 1
         assert a.index("/bulten/2026-12-27/") < a.index('action="https://aktenak.tech/bulten/abone"') < a.index("/bulten/2026-12-26/") and "<script>" not in a
