@@ -1,0 +1,139 @@
+{
+ "tarih": "2026-12-30",
+ "giris": "Google'ın test ortamından Gemini 4 kodları çalındı. Linux'un temel kütüphanesi glibc'de ise 26 yıllık bir root açığı ortaya çıktı. Çin cephesinden de 96 GB bellekli bir ekran kartı ve madencilik donanımı yasağı taslağı geldi.",
+ "dosyalar": [
+  {
+   "baslik": "Saldırganlar Google'ın test ortamından Gemini 4 kodlarını çaldı",
+   "paragraflar": [
+    "Google, 24 ve 25 Aralık'ta bir bulut test ortamına yetkisiz erişim yaşandığını duyurdu. Çatı şirketi Alphabet, olayı ABD'deki borsa düzenleyicisi SEC'e bildirdi. Saldırgan, **bir çalışanın kimlik bilgisindeki açığı** kullanarak izole test sunucularına girdi. Ardından herkese açık **Gemini 4 Hydrogen ve Gemini 4 Carbon** modellerinin bazı sürümlerinden kod kopyaları aldı. Google, erişimi kestiğini ve kolluk kuvvetleriyle soruşturma yürüttüğünü bildirdi.",
+    "Google, müşteri, kullanıcı veya eğitim verilerine erişildiğine dair iz olmadığını söylüyor. Şirkete göre modeller değiştirilmedi ve henüz çıkmamış yeni modellere erişim izi yok. Yine de Google neyin ve ne kadar çalındığını açıklamıyor. Araştırma kurumu AI Now'dan Heidy Khlaaf, riskin bu nedenle kestirilemediğini vurguluyor. Khlaaf'a göre çalınan veri **model ağırlıkları**, yani modelin sayısal parametreleri olabilir. Tam ağırlıklar sızarsa saldırgan modeli **kendi başına çalıştırabilir**. Alınan şey eğitim koduysa Google'ın geliştirme yöntemleri açığa çıkabilir.",
+    "Güvenlik firması Semgrep'in CEO'su Isaac Evans'a göre bu, önde gelen bir yapay zeka şirketindeki **bilinen ilk kod hırsızlığı**. Evans, Google'ın sızıntıyı rakiplerinden daha kolay yakalamış olabileceğini belirtiyor. Google ise modelleri **damıtma, yani kopyalama** ve kod çalma girişimleri gördüğünü bildiriyor. Şirket, otomatik tespit ve kendi güvenlik çerçevesi SAIF ile savunma yapıyor. Google, bu olayda yapay zeka araçları kullanılıp kullanılmadığını doğrulamadı."
+   ],
+   "neden": "Çalınan veri tam model ağırlıklarıysa saldırganlar modeli kendi başlarına çalıştırıp ince ayar yapabilir. Bir çalışan kimlik bilgisindeki açığın test ortamına giriş sağlaması, bulut erişim kontrollerinin önemini gösteriyor.",
+   "kaynaklar": [
+    {
+     "ad": "blog.google",
+     "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+    },
+    {
+     "ad": "The Guardian",
+     "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas"
+    },
+    {
+     "ad": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/google-confirms-hackers-stole-gemini-4-ai-model-code-in-breach/"
+    }
+   ]
+  },
+  {
+   "baslik": "glibc'de 26 yıllık açık parolasız root yetkisi verdi",
+   "paragraflar": [
+    "Güvenlik ekibi Wakefield, Linux'un temel C kütüphanesi **glibc'de 26 yıllık bir açık** keşfetti. Hata, Debian ve Ubuntu dahil altı yaygın dağıtımda parolasız root erişimi veriyordu. Ekip, araştırmadan iki saat sonra Debian 12'de root erişimi aldı. Yapay zeka ajanlarının istismar kodunu yazması yalnızca birkaç sente mal oldu. Yama **8 Aralık'ta dağıtımlarla** yayımlandı. Ancak Wakefield çoğu sistemin hâlâ açık olduğunu bildiriyor.",
+    "Sorun, 1999'da gettext'e eklenen **OUTPUT_CHARSET ortam değişkeninin** yetkili (setuid) programlarda denetlenmemesinden çıktı. Değişken, 2000'de açılışta silinen ortam değişkenleri listesine de girmedi. UTF-7 çeviricisi metin sonundaki sıfır baytını +AA ile başlayan üç karakter olarak kodlayınca metin sonlanmıyor. Bu yüzden okuma işlemi bellek dışına taşıyor. 2020'deki iki değişiklik de karakter kümesi adının bellekte mesajın hemen ardına denk gelmesine yol açtı. Mesaj fprintf'e **biçim dizgesi** olarak geçtiği için açık oluştu. Yama, değişkeni silinecek listeye ekliyor ve güvenli kipte yok sayıyor."
+   ],
+   "neden": "Yerel hesabı olan bir saldırgan, su gibi standart komutlarla parolasız root yetkisi kazanabilir. Wakefield çoğu sistemin henüz yamalanmadığını belirttiği için Linux yöneticilerinin glibc paketlerini hemen güncellemesi gerekiyor.",
+   "kaynaklar": [
+    {
+     "ad": "wakefield.co",
+     "url": "https://wakefield.co/research/glibc-local-privilege-escalation"
+    }
+   ]
+  },
+  {
+   "baslik": "Çin, kripto madencilik cihazlarının üretimini de yasaklamaya hazırlanıyor",
+   "paragraflar": [
+    "Çin Ulusal Kalkınma ve Reform Komisyonu (NDRC), 22 Aralık'ta bir taslak düzenleme yayımladı. Taslak, 2021'deki madencilik yasağını genişletiyor. Metin, cihazların üretimini, satışını, ithalatını, **depolanmasını ve onarımını** doğrudan madencilik sayıyor. İlgili yazılımları çalıştırmak ve madencilik havuzu işletmek de yasaklanabilecek. Yalnızca ihracat için üretilen makinelere bile **hiçbir istisna** tanınmıyor. Taslak, madenciliğe özel ASIC yongalarının üretimine ise açıkça yasak getirmiyor. Düzenlemenin nihai hali ve yürürlük tarihi henüz belirsiz.",
+    "Dünyanın en büyük üç Bitcoin donanım üreticisi Çin merkezli. Taslak yasalaşırsa Bitmain ve Canaan gibi devler daha fazla üretimi yurt dışına taşıyabilir. Bloomberg'e göre pazar lideri Bitmain, Endonezya, Malezya ve Tayland'da zaten üretim yapıyor. 2025 gelirinin yüzde 59'unu Çin dışından elde eden Canaan da ABD ve Güneydoğu Asya'ya açıldı. Yasağa rağmen Hashrate Index, Çin'in Ekim 2026'da küresel Bitcoin madencilik gücünün **yüzde 11,7'sini** tuttuğunu tahmin ediyor. Yeni kural kabul edilirse kapalı cihazların depolanması bile ihlal sayılacak."
+   ],
+   "neden": "İhracata istisna tanınmaması, küresel Bitcoin donanım tedarik zincirinin Çin dışına kaymasını hızlandırabilir. Depolamanın da yasaklanması, yerel yetkililere kapalı cihazları tutan çiftliklere bile müdahale etme gücü verebilir.",
+   "kaynaklar": [
+    {
+     "ad": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/cryptomining/china-plans-to-ban-bitcoin-mining-hardware-production-sales-and-storage-worlds-three-largest-bitcoin-miner-suppliers-may-have-to-shift-more-output-overseas"
+    },
+    {
+     "ad": "DonanımHaber",
+     "url": "https://www.donanimhaber.com/cin-kripto-para-ekipmanlarinin-uretimini-ve-satisini-yasakliyor--214820"
+    }
+   ]
+  },
+  {
+   "baslik": "Moore Threads, 96 GB bellekli S180 ekran kartını tanıttı",
+   "paragraflar": [
+    "Çinli çip firması Moore Threads, MUSA Geliştirici Konferansı'nda yeni ekran kartı S180'i tanıttı. Huagang mimarisini kullanan kart, tek pakette iki yonga birleştirilmiş gibi görünüyor ve **96 GB VRAM** taşıyor. Bu bellek, tüketici ekran kartlarında şimdiye dek görülen en yüksek kapasite. Şirket, 768 bit veriyolunda 16 bellek yongasının **saniyede 920 GB** bant genişliği sunduğunu iddia ediyor. Bu yapı, Intel'in veri merkezi kartı gibi yüksek hızdan çok geniş kapasiteye odaklanıyor.",
+    "Şirket, kâğıt üzerinde **57,6 TFLOPS FP32** ve 920 TFLOPS yoğun FP4 gücü belirtiyor. S180'in DeepSeek V4 Flash'i llama.cpp ile RTX 5080'den **2,9 kata kadar hızlı** çözümlediğini öne sürüyor. Ancak 16 GB'lık RTX 5080, modeli sistem belleğine taşırdığı için yavaşlıyor olabilir. Cyberpunk 2077 gibi oyunlar gösterildi ama kare hızı paylaşılmadı. Aynı etkinlikte 192 GB bellekli profesyonel X500 modeli de yer aldı. Fiyat ve çıkış tarihi belirsiz. Şirketin önceki kartları da kâğıt üstü hedeflerin altında kalmıştı."
+   ],
+   "neden": "96 GB bellek, büyük dil modellerini tek bir kartta yerel olarak çalıştırmanın önündeki en büyük engeli hafifletebilir. Yine de fiyat ve bağımsız test sonuçları gelmeden Nvidia'ya gerçek bir rakip sayılıp sayılmayacağı belirsiz.",
+   "kaynaklar": [
+    {
+     "ad": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/pc-components/gpus/moore-threads-s180-graphics-card-touts-rtx-5080-class-performance-with-96gb-of-vram-new-high-end-chinese-gpu-promises-to-do-it-all-for-gaming-and-local-ai"
+    }
+   ]
+  },
+  {
+   "baslik": "Linux man-pages bakımcısı fon yetersizliğinden projeyi durdurdu",
+   "paragraflar": [
+    "Linux kılavuz projesi **man-pages**'in bakımcısı Alejandro Colomar, 24 Aralık'ta çalışmayı geçici ve süresiz durdurduğunu açıkladı. Karar, kullanıcı ve grup yönetimi araçlarını barındıran shadow projesini de etkiliyor. Colomar, sponsor şirket sayısının **beşten üçe indiğini** bildirdi. Yenileme süreçleri aylar sürerken Google da shadow için yama ödüllerini kesti. Colomar, Sovereign Tech Agency'den ise hiç yanıt alamadığını söylüyor. Çalışma Eylül 2024'te de parasızlıktan durmuştu. Linux Vakfı'nın aracılığıyla aynı yılın kasım ayında yeniden başlamıştı.",
+    "1993'te kurulan man-pages, programların Linux çekirdeği ve glibc ile konuştuğu arayüzleri belgeliyor. ls ya da grep gibi komutların kılavuzları bu durumdan etkilenmiyor. Kurulu sayfalar silinmeyecek. Ancak yeni özellikler belgesiz kalabilir ve hatalar geç düzelebilir. Bu belge seti hem geliştiriciler hem de yapay zeka için **temel referans** sayılıyor. shadow'un başka bakımcıları var ancak proje aktif bir geliştirici kaybediyor. Colomar'a göre arabulucu **Linux Vakfı** dahi projeye sponsor değil."
+   ],
+   "neden": "Bulut servisleri, çip üreticileri ve Android geliştiricileri bu arayüz belgelerine güveniyor. Ortak fayda sağlayan altyapı projelerinin düzenli fon bulamaması, tüm ekosistemi yavaşlatma riski taşıyor.",
+   "kaynaklar": [
+    {
+     "ad": "It's FOSS",
+     "url": "https://feed.itsfoss.com/link/24361/17578270/linux-man-pages-maintainer-stops-work"
+    }
+   ]
+  }
+ ],
+ "kisa": [
+  {
+   "baslik": "Linux çekirdeğinde uzaktan bellek bozma açığı bulundu",
+   "metin": "ConfusedTCP adlı açık, IPv4 ve IPv6 destekli sunucuları etkiliyor. Sahte ICMPv4 hatasıyla yapılan saldırı, bir testte 48 dakikada çekirdeği çökertti. Yama 7.4, 7.3.11 ve 6.18.71'de yayımlandı. 6.12, 6.6 ve 6.1 dallarında ise henüz yok.",
+   "kaynak": {
+    "ad": "openwall.com",
+    "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9"
+   }
+  },
+  {
+   "baslik": "ByteDance'in yapay zeka ajanındaki açık istismar ediliyor",
+   "metin": "GitHub'da 40 bin yıldızlı UI-TARS'taki kritik açık (CVE-2026-81735), HTTP kipindeki MCP sunucularını kimlik doğrulamasız tüm ağa açıyor. ByteDance yamayı temmuzda GitHub'a ekledi. Ancak npm paketini güncellemeden projeyi kasımda arşivledi.",
+   "kaynak": {
+    "ad": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/"
+   }
+  },
+  {
+   "baslik": "Citrix bulut ihlali sonrası şifre değişimi istedi",
+   "metin": "Saldırganlar 24 Aralık'ta Apache Axis açığıyla (CVE-2026-90436) Citrix'in cihaz yönetim bulutu CEM'e sızıp verileri ve API anahtarlarını çaldı. Citrix ortamı yeniden kurup yamaladı. Müşterilerden anahtar, sertifika ve Active Directory parolalarını yenilemelerini istiyor.",
+   "kaynak": {
+    "ad": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/"
+   }
+  },
+  {
+   "baslik": "2,6 GB'lık Marlin-4B kendi testlerinde rakiplerini geçti",
+   "metin": "Simeron Technologies'in açık ağırlıklı modeli, kendi testlerine göre Apple M4 Max'te saniyede 114,9 token üretiyor. Ek parametre gerektirmeyen model, yine bu testlerde Devstral Small 2 24B ve Gemma 4 E2B'yi geçti.",
+   "kaynak": {
+    "ad": "github.com",
+    "url": "https://github.com/simeronAI/marlin"
+   }
+  },
+  {
+   "baslik": "PlayStation kullanıcı verilerini yapay zeka eğitimine açtı",
+   "metin": "Sony, 26 Aralık itibarıyla gönderdiği e-postayla 29 Eylül 2026'da yürürlüğe giren gizlilik politikası değişikliğini duyurdu. Kişisel verilerin yapay zeka eğitiminde kullanılmasına izin veren metinde net bir çıkış seçeneği yok.",
+   "kaynak": {
+    "ad": "The Verge",
+    "url": "https://www.theverge.com/games/1063188/sony-playstation-policy-update-ai-training"
+   }
+  },
+  {
+   "baslik": "Yapay zeka rutin kalp taramasında gizli riski yakalıyor",
+   "metin": "Oxford Üniversitesi'nin aracı, boya enjeksiyonu gerektirmeyen rutin kalsiyum tomografisinden damar iltihabını tespit ediyor. 19 binden fazla hastayı yaklaşık yedi yıl izleyen çalışma, sıfır kalsiyum skorlu kişilerdeki gizli riski de gösterdi.",
+   "kaynak": {
+    "ad": "The Guardian",
+    "url": "https://www.theguardian.com/society/2026/dec/29/new-ai-tool-spots-heart-inflammation-years-before-it-can-cause-heart-attack"
+   }
+  }
+ ]
+}
