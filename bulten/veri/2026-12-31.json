@@ -1,0 +1,147 @@
+{
+ "tarih": "2026-12-31",
+ "giris": "Yapay zekâ laboratuvarları, bazı yaygın şifreleme algoritmalarında matematiksel zayıflıklar buldu. ABD kurumları yeni şifreleme standartlarına geçişin hızlanmasını istiyor. Teknoloji devleri ise Nvidia'ya karşı kendi çip planlarını büyütüyor.",
+ "dosyalar": [
+  {
+   "baslik": "ABD kurumları yaygın şifreleme algoritmalarında zayıflık doğruladı",
+   "paragraflar": [
+    "ABD güvenlik kurumu NSA ve NIST dahil beş federal kurum ortak bir uyarı yayımladı. Anthropic ve OpenAI, yayımlanmamış modellerini test ederken bazı şifreleme yöntemlerinde matematiksel zayıflıklar buldu. Kurumlar, DSA gibi en kırılgan görülen yöntemlere hemen önlem alınmasını istiyor. Bazı **eliptik eğri şifrelemesi** sistemlerinin de hızla değiştirilmesini öneriyor. Bu açıklar saldırganlara özel anahtarları bulma ve **gizli iletişimleri çözme** yolu açabilir. Yine de kurumlar zayıflıkların ayrıntısını vermedi ve bilinen bir saldırı bildirmedi.",
+    "Listelenen algoritmalar web sertifikalarında ve SSH giriş anahtarlarında yaygın kullanılıyor. P-256 birçok TLS bağlantısında yer alıyor. Ed25519 ise **yazılım imzalama** için sıkça tercih ediliyor. Google, 15 Mart 2027'den itibaren Chrome'un sertifika zincirinde ECDSA P-256 anahtarı taşıyan web sertifikalarını engelleyeceğini duyurdu. Google'a göre 2 Aralık'ta Chrome'un güvendiği TLS sertifikalarının **yaklaşık yüzde 25'i** bu yapıyı kullanıyordu. Ancak bu sertifikaların yüzde 99'undan fazlasının süresi son tarihten önce dolacaktı.",
+    "NIST, kuantum sonrası şifreleme geçiş takvimini de güncelledi. Kurum, 384 bitten küçük eliptik eğrilerden hemen çıkılmasını öneriyor. Bu eğriler 31 Aralık 2027 sonrasında **genel olarak yasaklanacak**. Yalnızca eski verilerin imzasını doğrulamak gibi amaçlara istisna tanınacak. RSA ve P-384 gibi büyük eğriler 31 Aralık 2028 sonrasında önerilmeyecek. NIST, 31 Aralık 2032 sonrasında **kuantuma karşı kırılgan** kamu anahtarlı algoritmaları genel olarak yasaklamayı planlıyor. OpenAI ve Anthropic, yeni kuantum sonrası standartların etkilenmediğini belirtiyor. NIST de bu standartların güvenliğine güvendiğini söylüyor."
+   ],
+   "neden": "Web trafiğini ve yazılımları koruyan bazı algoritmaların takvimi öne çekildi. Kurumların bu eski sistemlerden yeni standartlara geçişi planlaması gerekiyor.",
+   "kaynaklar": [
+    {
+     "ad": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/"
+    },
+    {
+     "ad": "csrc.nist.gov",
+     "url": "https://csrc.nist.gov/projects/crypto-transitions"
+    }
+   ]
+  },
+  {
+   "baslik": "Teknoloji devleri özel çiplerle Nvidia hakimiyetine meydan okuyor",
+   "paragraflar": [
+    "The Information'a göre Oracle, OpenAI'ın Jalapeño çiplerini almak için çip geliştirme ortağı Broadcom'dan **15,7 milyar dolara kadar** kredi alacak. Habere göre Oracle çiplerin sahibi olarak kalacak ve onları OpenAI'a kiralayabilecek. İki şirket aralık ayında aynı tutarda bir finansman bildirimi yapmış, karşı tarafı ise açıklamamıştı. OpenAI ve Broadcom'un Haziran 2026'da tanıttığı Jalapeño, modellerin yanıt üretme yani çıkarım işleri için tasarlandı. Ekip, ilk tasarımdan üretim tasarımına dokuz ayda ulaştı. OpenAI bu yolla maliyetleri düşürmeyi ve **Nvidia bağımlılığını azaltmayı** hedefliyor.",
+    "Reuters'a göre Google'ın TSMC gibi üreticilerde yaptırdığı TPU üretiminin 2027'de Nvidia seviyesine yaklaşması bekleniyor. Meta'nın da Crux AI girişiminin 2027 **TPU üretim kapasitesinin** büyük bölümünü kiralamayı kabul ettiği belirtiliyor. Crux AI, Google ve yatırım şirketi Blackstone'un desteklediği bir ortak girişim. Yapay zekâ destekli yeni yazılımlar da Nvidia'nın **CUDA platformuna** duyulan bağımlılığı azaltıyor."
+   ],
+   "neden": "Büyük müşterilerin farklı çiplere yönelmesi, Nvidia'nın pazarlık gücünü zamanla zayıflatabilir.",
+   "kaynaklar": [
+    {
+     "ad": "Webrazzi",
+     "url": "https://webrazzi.com/2026/12/30/oracle-openaiin-yapay-zeka-cipleri-icin-157-milyar-dolara-kadar-borclanacak/"
+    },
+    {
+     "ad": "DonanımHaber",
+     "url": "https://www.donanimhaber.com/oracle-openai-in-yapay-zeka-ciplerini-satin-alacak--214858"
+    },
+    {
+     "ad": "Webrazzi",
+     "url": "https://webrazzi.com/2026/12/30/google-2027-de-yapay-zeka-cipi-uretiminde-nvidia-yi-yakalamayi-hedefliyor/"
+    },
+    {
+     "ad": "ShiftDelete",
+     "url": "https://shiftdelete.net/google-tpu-uretimi-2027-nvidia-reuters"
+    }
+   ]
+  },
+  {
+   "baslik": "Apache Vakfı veri ihlali sonrası kimlik bilgilerini sıfırladı",
+   "paragraflar": [
+    "Yüzlerce açık kaynak projeyi destekleyen Apache Software Foundation (ASF), iç sistemlerine sızıldığını açıkladı. Saldırganlar, kimlik yönetim aracı Apache Syncope'un çevrim içi demo sürümündeki **yüksek riskli açığı** kullandı. Bu demo test için yönetici yetkisi veriyordu. Saldırganlar böylece bazı iç sistemlere, yedeklere ve kimlik bilgilerine ulaştı. Vakıf ihlali 8 Aralık 2026'da fark etti. Ardından açığa çıkmış olabilecek **kimlik bilgilerini yeniledi**, demo sunucusunu kapattı ve erişim yollarını kesti.",
+    "Açık, yetkili kullanıcıların sistemde istenen komutları çalıştırmasına yol açabiliyor. Apache Syncope ekibi 21 Aralık'ta **güvenlik yamaları yayımladı** ve 4.1.5 ya da 4.2.0 sürümüne geçilmesini istedi. Ekip, güncelleme sonrası CMD bağlantı dosyasının silinip servislerin yeniden başlatılmasını da öneriyor. ASF, projelerin **kaynak kodlarının ya da sürümlerinin** etkilendiğine dair henüz kanıt bulmadığını açıkladı."
+   ],
+   "neden": "Açık demo ortamlarının iç ağa bağlı olması ciddi güvenlik riski yaratıyor. Bu yüzden test sunucularının ana sistemlerden ayrılması gerekiyor.",
+   "kaynaklar": [
+    {
+     "ad": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/"
+    }
+   ]
+  },
+  {
+   "baslik": "Beş teknoloji CEO'su yapay zekâ için Kongre'de ifade verecek",
+   "paragraflar": [
+    "Beş büyük teknoloji yöneticisi, 9 Şubat 2027'de **ABD Kongresi'nde ifade verecek**. Temsilciler Meclisi oturumuna Elon Musk, Sam Altman, Mark Zuckerberg, Sundar Pichai ve Dario Amodei katılacak. Komite sözcüsünün Politico'ya aktardığına göre yöneticiler oturuma gönüllü olarak katılmayı kabul etti. Oturumda yapay zekâ güvenliği, istihdama etkiler, pazar hakimiyeti ve **bağımsız denetim** konularının görüşülmesi bekleniyor.",
+    "Demokratlar, şirketlerin kendi kendini denetlediği dönemi bitirip **bağlayıcı federal kurallar** getirmeyi hedefliyor. Başkan Donald Trump ise şimdiye dek daha esnek ve gönüllü önlemlere dayalı bir yaklaşımı savundu. OpenAI CEO'su Sam Altman da en güçlü sistemleri denetleyecek federal bir kurum kurulmasını istiyor. Öte yandan Kongre, gelişmiş yapay zekâ çiplerinin Çin'e ihracatını sıkılaştıran **yeni tasarıyı** geçen hafta kabul etti."
+   ],
+   "neden": "Kamuoyundaki risk kaygıları büyürken, Kongre'deki Demokratlar yapay zekâ şirketleri için bağlayıcı kurallar çıkarmaya hazırlanıyor.",
+   "kaynaklar": [
+    {
+     "ad": "DonanımHaber",
+     "url": "https://www.donanimhaber.com/musk-altman-ve-zuckerberg-abd-kongre-sinde-ifade-verecek--214856"
+    },
+    {
+     "ad": "Webrazzi",
+     "url": "https://webrazzi.com/2026/12/30/altman-musk-ve-zuckerberg-dahil-bes-teknoloji-ceosu-yapay-zeka-guvenligi-icin-abd-kongresinde-ifade-verecek/"
+    }
+   ]
+  },
+  {
+   "baslik": "Bağımsız tarayıcı Ladybird'ün Windows alfası çıktı",
+   "paragraflar": [
+    "Bağımsız web tarayıcısı Ladybird, 2026.53.0 sürümüyle Windows için **alfa sürümünü** çıkardı. Geliştiriciler, yoğun kullanıcı talebi nedeniyle bu sürüme öncelik verdiklerini açıkladı. Uygulama macOS ve Linux ile aynı motoru kullanıyor ve sayfaları **Direct3D ile** çiziyor. Videoları grafik işlemcide çözen tarayıcı, web içeriklerini korumalı alanda çalıştırıyor. Sürüm şimdilik yalnızca x64 işlemcili bilgisayarlarda çalışıyor.",
+    "Ekip, Windows sürümünün yeni olması nedeniyle macOS ve Linux'ta görülmeyen hatalar çıkabileceğini belirtiyor. Kullanıcılar bozuk siteleri tarayıcı içinden, **çökme raporlarını** ise inceledikten sonra gönderebiliyor. İlk ayda gelen raporlar birçok hatanın düzeltilmesine yardım etti. Yeni sürüm çıktığında tarayıcı güncellemeyi **otomatik indirip kuruyor**. Geliştiriciler alfa aşamasında güvenlik garantisi vermiyor ve bulunan açıkların bildirilmesini istiyor."
+   ],
+   "neden": "Yeni ve bağımsız bir tarayıcı motorunun Windows'a gelmesi, kullanıcılara alternatif bir seçenek sunuyor.",
+   "kaynaklar": [
+    {
+     "ad": "ladybird.org",
+     "url": "https://ladybird.org/posts/windows-alpha/"
+    }
+   ]
+  }
+ ],
+ "kisa": [
+  {
+   "baslik": "Financial Times: FBI, Google Gemini ihlalini araştırıyor",
+   "metin": "Saldırganlar Google'ın test ortamından iki Gemini 4 modelinin kod kopyalarını aldı. Çalınan verinin boyutu belirsiz.",
+   "kaynak": {
+    "ad": "The Verge",
+    "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi"
+   }
+  },
+  {
+   "baslik": "NYT: SpaceX, Grok'u eğitirken Anthropic yapay zekâsını kullandı",
+   "metin": "New York Times haberine göre SpaceX, Grok modelinin eğitiminde Anthropic'in yapay zekâsından yararlandı.",
+   "kaynak": {
+    "ad": "nytimes.com",
+    "url": "https://www.nytimes.com/2026/12/30/technology/ai-elon-musk-spacex-anthropic-openai.html"
+   }
+  },
+  {
+   "baslik": "Linux çekirdeğinde 12 yıllık güvenlik açığı bulundu",
+   "metin": "BunkerBuster adlı açık, bazı koşullarda IPv6 güvenlik duvarını aşmaya yol açabiliyor. Düzeltmeler yeni Linux çekirdek sürümlerinde yayımlandı.",
+   "kaynak": {
+    "ad": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/new-bunkerbuster-linux-kernel-flaw-lets-attackers-bypass-firewalls/"
+   }
+  },
+  {
+   "baslik": "Nvidia, açık kaynaklı VA-API sürücüsü geliştiriyor",
+   "metin": "Phoronix'e göre Nvidia, Vulkan Video üzerine kurulu yeni bir açık kaynaklı VA-API sürücüsü hazırlıyor.",
+   "kaynak": {
+    "ad": "Phoronix",
+    "url": "https://www.phoronix.com/news/NVIDIA-VA-API-On-Vulkan"
+   }
+  },
+  {
+   "baslik": "Innosilicon, 32 TB/sn bant genişlikli çip sergiledi",
+   "metin": "Çinli çip geliştiricisi Innosilicon, DRAM-on-Logic teknolojili işlemcisini Münih'te gösterdi. Şirket müşterisini ve ürünün amacını açıklamadı.",
+   "kaynak": {
+    "ad": "Tom's Hardware",
+    "url": "https://www.tomshardware.com/pc-components/dram/chinas-innosilicon-demos-shipping-dram-on-logic-chip-with-32-tb-s-of-bandwidth-matches-16-stacks-of-hbm4-mystery-client-and-application-kept-under-wraps"
+   }
+  },
+  {
+   "baslik": "Snapchat gençlere 90 dakika sınırı getiriyor",
+   "metin": "Snapchat, ABD'deki 39 eyalet ve bölgeye 350 milyon dolar ödemeyi kabul etti. Anlaşmayla 18 yaş altına günlük 90 dakika sınırı gelecek.",
+   "kaynak": {
+    "ad": "The Verge",
+    "url": "https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement"
+   }
+  }
+ ]
+}
