@@ -1,0 +1,159 @@
+{
+ "tarih": "2027-01-01",
+ "giris": "Yeni yıla yapay zekânın hem mutfağı hem güvenliği karışık giriyor. Masaüstü sohbet botları gizlilik ayarlarını hiçe sayarak veri gönderiyor. Şirketler ise siber saldırganlara karşı savunmaya geçti. Grok 5, açık ağırlıklı büyük modeller ve kavisli çipler de teknik sınırları zorluyor.",
+ "dosyalar": [
+  {
+   "baslik": "ChatGPT ve Claude masaüstü uygulamaları gizlice veri topluyor",
+   "paragraflar": [
+    "mooth.ai araştırmacıları, ChatGPT Desktop'ın macOS sürümünde tüm gizlilik ayarları kapalıyken yerel kodların sızdığını saptadı. Sohbete yalnızca 'hi' yazıldığında bile uygulama, iki saniyede **1 MiB'a kadar düz metin** kod farkını OpenAI'a gönderiyor. Alttaki Rust katmanı kapatma ayarlarına uyuyor. Üstteki Electron arayüzü ise .gitignore dışındaki **256 dosyaya kadar** tarama yapıyor. Hassas bilgi filtresi bulunmayan bu mekanizma, yedi günlük yerel anlık görüntü kopyaları da tutuyor. Sıfır Veri Saklama (ZDR) özelliği taşımayan tüm kurumsal ve bireysel hesaplar bu aktarıma yakalanıyor.",
+    "Anthropic cephesinde de benzer bir masaüstü krizi yaşandı. Araştırmacı David Bellamy, Claude Desktop önbelleğinde dolandırıcılık takipçisi Sift'e giden kayıtlar buldu. Uygulama, **CNAME gizleme** yöntemiyle Sift'i kendi alt alan adı gibi gösteriyordu. Mesaj gövdesi iletilmese de düz metin sohbet başlıkları ve yaklaşık **75 cihaz parmak izi** parametresi Sift'e yollandı. Bağımsız bir denetim, takibin Windows'ta da bulunduğunu ancak Anthropic çalışanlarının muaf tutulduğunu gösterdi. Şirket, sohbet başlığı paylaşımını Aralık 2026'da sessizce durdurdu.",
+    "ABD'de 30 Aralık'ta Anthropic'e karşı toplu dava açıldı. Kaliforniya'da sunulan 56 sayfalık dilekçe, **Umber Finch** adlı gizli takip aracını hedef alıyor. Bu bileşen donanım kimliklerini, ağ ayarlarını ve tuş vuruşlarını kaydedebiliyordu. Anthropic bunun hesapların **yüzde 10'undan azında** uygulanan bir dolandırıcılık testi olduğunu savundu. Ancak şirket, kodun gerekenden geniş yetkilere sahip olduğunu kabul ederek aracı kaldırdı. Dava; web veya mobil kullanıcılarını değil, ücretli ve ücretsiz masaüstü abonelerini kapsıyor."
+   ],
+   "neden": "Masaüstü uygulamaları yerel dosyalara ve donanım bilgilerine doğrudan erişiyor. Telemetri sistemleri gizlilik ayarlarını atladığında, özel kodlar ve kullanıcı oturumları sessizce dışarı sızıyor.",
+   "kaynaklar": [
+    {
+     "ad": "mooth.ai",
+     "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+    },
+    {
+     "ad": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers"
+    },
+    {
+     "ad": "github.com",
+     "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
+    },
+    {
+     "ad": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/claude-users-sue-anthropic-over-hidden-umber-finch-scanning-software-that-functioned-as-spyware-proposed-classes-cover-free-pro-max-and-ultra-accounts-checked-between-december-15-and-27"
+    }
+   ]
+  },
+  {
+   "baslik": "Anthropic, siber saldırı girişimlerinin hedefi olduğunu doğruladı",
+   "paragraflar": [
+    "Anthropic, Google'a yapılan kod hırsızlığıyla aynı dönemde başarısız siber saldırı girişimleriyle karşılaştığını açıkladı. Şirket; kaynak kodlarına, model ağırlıklarına ve müşteri verilerine yönelik **herhangi bir sızıntı olmadığını** bildirdi. Google, 24 ve 25 Aralık'ta bir çalışan kimliğiyle bulut test ortamına girildiğini duyurmuştu. O olayda **Gemini 4 Hydrogen ve Gemini 4 Carbon** modellerinin kodları çalındı. Fransız Mistral da test ortamlarını etkileyen benzer bir güvenlik olayı paylaştı. Saldırıların aynı kaynaktan gelip gelmediği henüz bilinmiyor.",
+    "Anthropic CEO'su Dario Amodei, X paylaşımında saldırıları savuşturmanın bazen **şansa bağlı olduğunu** söyledi. Amodei, deneyimli yapay zekâ uzmanlarının bir kısmını son aylarda güvenlik ekiplerine kaydırdı. Ocak ayında bu geçişler hızlanacak ve gerekirse model geliştirme süreçleri yavaşlayacak. Amodei, yapay zekâ şirketlerinin işlem gücünün güvenlik standartlarına bağlanmasını öngören yasal düzenlemeleri de destekliyor. Google ise sektörde modelleri kopyalamayı hedefleyen **damıtma saldırılarının** çoğaldığını aktarıyor. Saldırganlar, gelişmiş modelleri sürekli sorgulayarak elde ettikleri verilerle kendi modellerini çok daha ucuza eğitiyor."
+   ],
+   "neden": "Siber saldırganların öncelikli hedefi artık kullanıcı verilerinden ziyade modellerin kodları ve ağırlıkları haline geldi. Google ve Anthropic'in peş peşe hedef olması, sektörün savunma standartlarını yükseltmeye zorluyor.",
+   "kaynaklar": [
+    {
+     "ad": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/anthropic-confirms-failed-cyberattacks-amid-google-ai-breach/"
+    },
+    {
+     "ad": "Webrazzi",
+     "url": "https://webrazzi.com/2026/12/31/anthropic-de-google-gibi-siber-saldirilarin-hedefi-oldu/"
+    },
+    {
+     "ad": "DonanımHaber",
+     "url": "https://www.donanimhaber.com/tek-hedef-gemini-degildi-anthropic-de-siber-saldiriya-ugradi--214905"
+    }
+   ]
+  },
+  {
+   "baslik": "SpaceX ve River yılın son gününde yeni modellerini yayımladı",
+   "paragraflar": [
+    "SpaceX Super Intelligence, yeni öncü yapay zekâ modeli Grok 5'i kapalı beta olarak duyurdu. Grok 5, katmanları tekrar işleten **1,8 trilyon parametreli** bir döngüsel transformer mimarisi kullanıyor. Şirket, modelin 100 trilyon belirteçle ve **220 bin NVIDIA GPU** üzerinde 11 günde eğitildiğini açıkladı. 136 kilovatlık GB300 kabinleri medyan düzeyde yüzde 86 güç kapasitesiyle çalıştı. Artificial Analysis testinde 60 puan alan Grok 5, Gemini 4 Neon ile aynı skoru paylaştı. SpaceX, modelin uzay ve Tesla mühendislik testlerinde de zirveye yerleştiğini savunuyor.",
+    "Aynı gün eski xAI kurucularından Igor Babuschkin'in şirketi River, **River-1-Base** modelini indirmeye açtı. Model, **2,66 trilyon parametrelik** toplam boyutuna karşın her belirteçte yalnızca 52,8 milyar parametre çalıştırıyor. Dört kişilik bir ekip, 1 milyon bağlam pencereli modeli 2.304 GPU ile yaklaşık 60 günde eğitti. River, 15,42 trilyon belirteçlik eğitimin **yüzde 57 GPU verimliliğiyle** yaklaşık 7,5 milyon dolara tamamlandığını bildirdi. Hugging Face üzerinde yayımlanan 5,3 terabaytlık modelden türetilecek yeni sürümlerde 'River' adının korunması gerekiyor."
+   ],
+   "neden": "Laboratuvarlar, modellerin donanım kullanımı ve eğitim masraflarını nadir görülen bir şeffaflıkla paylaştı. Dört kişilik bir ekibin 7,5 milyon dolara dev model eğitmesi, açık ağırlıklı modellerde maliyet dengesini değiştiriyor.",
+   "kaynaklar": [
+    {
+     "ad": "Simon Willison",
+     "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+    },
+    {
+     "ad": "spacexsi.com",
+     "url": "https://spacexsi.com/news/grok-5"
+    },
+    {
+     "ad": "river.ai",
+     "url": "https://river.ai/river-1-base"
+    }
+   ]
+  },
+  {
+   "baslik": "Çip kaçakçılığında rüşvet ve kundaklama iddiaları gündeme geldi",
+   "paragraflar": [
+    "Supermicro'ya açılan yatırımcı davası, Çin'e yönelik **2,5 milyar dolarlık** Nvidia çipi kaçakçılığında yeni rüşvet iddiaları ortaya çıkardı. CBS News'in aktardığı ihbarcılar, aracıların çalışanlara 50 bin ila 100 bin dolar rüşvet teklif ettiğini belirtti. Eski bir satış direktörü, Asya'daki veri merkezlerini denetleyen bir Nvidia çalışanına da rüşvet verildiğini öne sürdü. İhbarcılar, kurucu ortak Wally Liaw'ın bu işlemleri CEO Charles Liang'dan habersiz yürütemeyeceğini savundu. Supermicro üst yönetimin bilgisini reddederken, suçsuz olduğunu belirten Liaw'ın davası **Mayıs 2027'de** görülecek.",
+    "Kaçakçılıkta bir diğer çarpıcı iddia Güney Kore bağlantısıyla ortaya çıktı. The Information'ın haberine göre bir satıcı, Nvidia sunucularını **tesisten çıkarıp veri merkezini yakmayı** teklif etti. Kayıtlarda yangında yok gösterilen sunucular, daha sonra yüzde 50 kâr marjıyla Çin'e satıldı. İddia edilen olayla Daejeon'da 26 Eylül'de yanan veri merkezi arasında henüz **kesin bir bağ** bulunamadı. Öte yandan ABD'de kaçakçılık cezalarını artıran kapsamlı yapay zekâ tasarısının 1 Ocak 2027'de yürürlüğe girmesi bekleniyor. Başkan Donald Trump tasarıyı imzalamayacağını veya veto etmeyeceğini bildirmişti."
+   ],
+   "neden": "İhracat yasakları katılaştıkça kaçakçılık yöntemleri sahte etiketlerden veri merkezi kundaklama senaryolarına kadar tırmanıyor. Yürürlüğe giren yeni ABD yasası, yasa dışı çip transferine yönelik teknik denetimleri ve cezaları sıkılaştıracak.",
+   "kaynaklar": [
+    {
+     "ad": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/policy/whistleblower-claims-supermicro-ceo-knew-about-bribes-in-ai-gpu-smuggling-scheme-nvidia-inspector-allegedly-paid-off-while-middlemen-offered-colleagues-up-to-usd100-000-to-look-the-other-way-as-illicit-sales-continued-for-years"
+    },
+    {
+     "ad": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/data-centers/smuggling-operation-sets-fire-to-data-center-as-part-of-ploy-to-move-nvidia-ai-chips-into-china-chips-allegedly-sold-at-a-50-percent-markup-fire-erases-paper-trail"
+    }
+   ]
+  },
+  {
+   "baslik": "Samsung, imec ve ASML tek pozlamayla kavisli çip hatları üretti",
+   "paragraflar": [
+    "Samsung, araştırma merkezi imec ve ASML, **High-NA EUV** litografi makineleriyle bükülebilen kavisli metal bağlantılar bastı. 0,55 sayısal açıklığa sahip yeni nesil tarayıcı, bu karmaşık şekilleri **tek pozlamada** işlemeyi başardı. Eski çoklu pozlama yöntemleri, mühendisleri yalnızca düz ve paralel Manhattan tarzı hatlara zorluyordu. Bu durum sinyal yollarını uzatıyor ve hatlar arasında mesafe sapmalarına yol açıyordu. Ekip, 1 nanometre sınıfı A10 süreci için 18 nanometre aralıklı hatları 9 nanometre genişlikle oluşturdu. Standart 0,33 NA cihazların tek pozlaması ise 32 nanometre aralıkta kalıyordu.",
+    "Üretimde karanlık alan maskesi, metal oksit fotodirenç ve bakır yerine **rutenyum metali** kullanıldı. imec'in Arm Cortex bloğu üzerindeki tasarım simülasyonu, kavisli hatlarla yaklaşık **yüzde 2,5 frekans artışı** gösterdi. Araştırmacılar, toplam 1,2 milimetre uzunluğundaki test hatlarında elektriksel açıdan kusursuz sonuç aldıklarını açıkladı. Buna karşın bağımsız bir sektör uzmanı, yayımlanan mikroskop görüntülerinde iki kısa devre ve bir kopukluk gördü. Yöntem henüz deneysel aşamada bulunuyor ve seri üretime geçip geçmeyeceği bilinmiyor."
+   ],
+   "neden": "Tek pozlamada kavisli hat basmak, çip tasarımcılarını dik açılı ve çok katmanlı kısıtlamalardan kurtarabilir. Deneysel pürüzler aşılırsa 1 nanometre sınıfı işlemcilerde hem enerji verimliliği hem de çalışma frekansı artacak.",
+   "kaynaklar": [
+    {
+     "ad": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/semiconductors/high-na-euv-unlocks-curved-chip-interconnects-that-improve-chip-frequencies-early-imec-design-study-demonstrates-2-5-percent-frequency-gain-on-1nm-class-process"
+    }
+   ]
+  }
+ ],
+ "kisa": [
+  {
+   "baslik": "Virginia yapay zekâlı saldırılar nedeniyle OHAL ilan etti",
+   "metin": "Vali Abigail Spanberger, kamu kurumlarını hedef alan siber saldırılar üzerine 12 milyon dolarlık acil fon yetkisi verdi. Virginia, otonom yapay zekâ araçlarıyla düzenlenen saldırılar yüzünden bu ay OHAL ilan eden en az beşinci eyalet oldu.",
+   "kaynak": {
+    "ad": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/virginia-declares-state-of-emergency-over-escalating-ai-cyberattacks/"
+   }
+  },
+  {
+   "baslik": "Vim açığı dosya açarken yetkisiz komut çalıştırıyor",
+   "metin": "CVE-2026-160591 kodlu güvenlik açığı, terminal tabanlı Vim'de özel hazırlanmış bir metin dosyası açıldığında saldırganın komut çalıştırmasını sağlıyor. Grafik arayüzlü sürüm etkilenmezken, geliştiriciler kullanıcıların 27 Aralık'ta çıkan Vim 9.2.1608 sürümüne geçmesini öneriyor.",
+   "kaynak": {
+    "ad": "BleepingComputer",
+    "url": "https://www.bleepingcomputer.com/news/security/vim-flaw-lets-a-crafted-text-file-run-commands-when-opened/"
+   }
+  },
+  {
+   "baslik": "Ruby 4.1.0 bellek tüketimini yüzde 16 düşürdü",
+   "metin": "Yeni sürüm, railsbench testlerinde bellek kullanımını önceki sürüme kıyasla yüzde 16 oranında azalttı. Güncelleme, ZJIT derleyicisini kararlı hale getirirken bağımsız Ractor çöp toplayıcısı ve kuantum sonrası şifreleme desteği ekliyor.",
+   "kaynak": {
+    "ad": "The Register",
+    "url": "https://www.theregister.com/devops/2026/12/31/ruby-410-addresses-the-rampocalypse/5318658"
+   }
+  },
+  {
+   "baslik": "unkernel, gerçek Linux çekirdeğini WebAssembly'ye derledi",
+   "metin": "Pooya Parsa'nın yeni açık kaynak projesi, tüm donanımı taklit etmek yerine sistem çağrılarını doğrudan WASM üzerinde çalıştırıyor. Tarayıcıda veya sunucuda hafif mikro sanal makineler açabilen araç, Rust ve Python paketleriyle destekleniyor.",
+   "kaynak": {
+    "ad": "Simon Willison",
+    "url": "https://simonwillison.net/2026/Dec/31/unkernel/"
+   }
+  },
+  {
+   "baslik": "Oracle'ın 43 milyar dolarlık tesisinde vergi teşviki durdu",
+   "metin": "Michigan'daki bir yargıç, kamuya açık toplantı yasasının çiğnendiği gerekçesiyle Oracle veri merkezinin 12 yıllık vergi muafiyetini dondurdu. 43 milyar dolarlık yerleşkenin inşaatı sürerken, davaya ilişkin delil duruşması 5 Ocak 2027'de yapılacak.",
+   "kaynak": {
+    "ad": "Tom's Hardware",
+    "url": "https://www.tomshardware.com/tech-industry/data-centers/oracles-usd43-billion-michigan-data-center-has-12-year-tax-break-halted-judge-orders-freeze-just-two-days-before-it-would-have-taken-effect"
+   }
+  },
+  {
+   "baslik": "GTX 1650, USB aracıyla RTX 2070 çekirdek sayısına ulaştı",
+   "metin": "Bir kullanıcı, TU106 yongalı GTX 1650 kartındaki CUDA çekirdeklerini nv-uefi-unlocker aracıyla 896'dan 2.304'e çıkardı. Cyberpunk 2077 oyununda DLSS ile 3,5 kat hız artışı görüldü. Ancak 4 GB bellek sınırı sürüyor ve işlem her açılışta sıfırlanıyor.",
+   "kaynak": {
+    "ad": "Tom's Hardware",
+    "url": "https://www.tomshardware.com/pc-components/gpus/gtx-1650-owner-unlocks-full-rtx-2070-core-count-from-salvaged-tu106-silicon-on-budget-card-software-tool-takes-card-from-896-to-2-304-cuda-cores-and-wakes-up-dormant-tensor-cores"
+   }
+  }
+ ]
+}
