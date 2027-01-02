@@ -1,0 +1,143 @@
+{
+ "tarih": "2027-01-02",
+ "giris": "Yapay zekâ araçlarının arka planda veri toplaması büyük tartışma yaratıyor. Anthropic ve Codex cephesinde veri sızıntıları konuşulurken Çin, riskli modelleri kapatma yetkisi isteyen bir tasarı yayımladı. Diğer yanda Türkçe siteler üzerinden iPhone'ları hedefleyen yeni bir istismar kiti tespit edildi.",
+ "dosyalar": [
+  {
+   "baslik": "Anthropic iki yıl boyunca Claude başlıklarını dış şirkete gönderdi",
+   "paragraflar": [
+    "Anthropic, Claude web ve masaüstü uygulamalarındaki sohbet başlıklarını iki yılı aşkın süre dış şirkete ilettiğini kabul etti. Haziran 2024 ile Aralık 2026 arasında proje ve artifact başlıkları da dolandırıcılık önleme platformu **Sift**'e aktarıldı. Şirket sohbetlerin tam içeriğinin gitmediğini söyledi. Ancak başlıklar **istemleri kelime kelime alıntılayabiliyor**. Mobil uygulama da Eylül 2025 ile Temmuz 2026 arasında izin verilen cihazlardan konum verisi paylaşmış olabilir.",
+    "Bu itiraf, Anthropic'in masaüstü uygulamasından cihaz bilgisi toplayan Umber Finch modülünü kaldırmasından hemen sonra geldi. Teknoloji Direktörü Rahul Patil bazı hatalar yaptıklarını kabul etti. Patil, veri toplama süreçlerini ve tedarikçileri denetleyeceklerini duyurdu. Anthropic, verilerin silinmesi için Sift ile çalışıyor. Sift ise verileri yapay zekâ eğitiminde kullanmadığını bildirdi. Şirket 21 Aralık'ta kurumsal **Sıfır Veri Saklama** kuralını değiştirdi. **Claude Opus 5.6** gibi modellerde kurumsal veriler güvenlik incelemesi için 30 gün saklanacak.",
+    "Olaylar Reddit'teki Claude topluluğunda abonelik iptali çağrılarına yol açtı. Tom's Hardware yazarı Sayem Ahmed, bu krizin **yerel yapay zekâ** kullanımını gündeme getirdiğini söylüyor. Ancak yerel modeller için gereken donanımın maliyeti oldukça yüksek. Örneğin 128 GB bellekli **DGX Spark** sistemi 6.950 dolara satılıyor. Ayrıca açık kodlu modeller en güçlü bulut modellerinin dokuz ay gerisinden geliyor."
+   ],
+   "neden": "Sohbet geçmişi eğitimden çıkarılsa bile başlıklar ve konum verileri dışarı aktarılabiliyor. Yerel donanım kullanmak gizlilik sağlasa da yüksek maliyet getiriyor.",
+   "kaynaklar": [
+    {
+     "ad": "The Verge",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift"
+    },
+    {
+     "ad": "ShiftDelete",
+     "url": "https://shiftdelete.net/claude-sohbet-basliklari-sift"
+    },
+    {
+     "ad": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropics-ongoing-privacy-firestorm-tests-the-case-for-locally-run-ai-2027-sets-the-stage-for-a-fierce-battle-between-open-weights-and-cloud-models"
+    }
+   ]
+  },
+  {
+   "baslik": "Çin kontrolden çıkan yapay zekâları kapatma yetkisi istiyor",
+   "paragraflar": [
+    "Çin, yılbaşı gecesi **81 maddelik** yapay zekâ yasa tasarısını açıkladı. Tasarı, Pekin'e kontrol dışına çıkan veya can kaybına yol açan yapay zekâları **yok etme yetkisi** veriyor. Düzenleme; biyolojik ve nükleer silahların yayılması ile otonom siber saldırı risklerini engellemeyi amaçlıyor. Kamu yetkilileri şirketlerde saha denetimi yapabilecek ve para cezası uygulayabilecek. Ancak yasa, modeller yayımlanmadan önce bağımsız dış uzmanların denetim yapmasını zorunlu kılmıyor.",
+    "Tasarı içerik denetimini ve uluslararası misilleme adımlarını da kapsıyor. **45. madde**, sosyalist sistemi veya ulusal güvenliği tehdit eden içeriklerin üretilmesini yasaklıyor. **71. madde** ise yabancı ülkelerin ayrımcı kısıtlamalarına karşı devlet kurumlarına misilleme yetkisi tanıyor. Yasa, Çin'e hizmet veren yurt dışındaki şirket ve kişileri de kapsıyor. OpenAI yöneticisi Dean Ball, bu adımın ABD ile küresel güvenlik işbirliğine fırsat sunabileceğini belirtiyor."
+   ],
+   "neden": "Taslak, yapay zekâ güvenliğini sıkı sansür ve misilleme yetkileriyle birleştiriyor. Tasarı onaylanırsa küresel yapay zekâ şirketlerinin Çin'deki sorumlulukları ve uyum yükü artacak.",
+   "kaynaklar": [
+    {
+     "ad": "The Guardian",
+     "url": "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact"
+    },
+    {
+     "ad": "Tom's Hardware",
+     "url": "https://www.tomshardware.com/tech-industry/policy/china-releases-full-ai-law-draft-enables-retaliation-against-foreign-restrictions-proposed-rules-allow-beijing-and-state-departments-to-tighten-llm-guardrails-regulate-offshore-providers"
+    }
+   ]
+  },
+  {
+   "baslik": "Yeni iOS 27 istismar kiti d0wnp0ur Safari çerezlerini hedefliyor",
+   "paragraflar": [
+    "Siber güvenlik araştırmacıları, iOS 27.0 ile 27.2.1 arasındaki iPhone'ları hedef alan **d0wnp0ur** kitini tespit etti. Yazılım, Apple'ın 14 Aralık'ta iOS 27.3 ile kapattığı **CVE-2026-132519** WebKit açığından yararlanıyor. Saldırganlar, 27 Aralık'ta yayımlanan açık kodunu 14 saat içinde kitlerine ekledi. Kullanıcıların hacklenmiş bir web sitesini ziyaret etmesi saldırının tetiklenmesi için yetiyor.",
+    "Güvenlik firmaları Report URI ve iVerify, saldırganların 55 saatte kitte **449 değişiklik** yaptığını saptadı. Araştırmacılar bu hızlı geliştirme sürecinde yapay zekâ araçlarından yararlanıldığını değerlendiriyor. Yazılım, **Safari oturum çerezlerini** çalarak hesapları şifre veya doğrulama kodu gerekmeden ele geçiriyor. Zararlı kodların Türkçe yayın sitelerinde görülmesi, Türkiye'deki kullanıcıların hedef alındığını gösteriyor."
+   ],
+   "neden": "Açık kaynaklı saldırı kodları yapay zekâ yardımıyla hızlıca silaha dönüşüyor. Kullanıcıların cihazlarını iOS 27.3.1 veya iPadOS 26.7.4 sürümüne güncellemesi gerekiyor.",
+   "kaynaklar": [
+    {
+     "ad": "BleepingComputer",
+     "url": "https://www.bleepingcomputer.com/news/security/new-ios-exploit-kit-d0wnp0ur-targets-iphones-to-steal-session-cookies/"
+    }
+   ]
+  },
+  {
+   "baslik": "Travis CI çevrimiçi platformunu Haziran 2027'de kapatıyor",
+   "paragraflar": [
+    "Yazılım test ve derleme platformu **Travis CI**, çevrimiçi hizmetlerini sonlandırıyor. Şirket, artan rekabet nedeniyle hizmetin **30 Haziran 2027** tarihinde tamamen kapanacağını açıkladı. Kullanıcılar o tarihe kadar servisleri kesintisiz kullanabilecek. Travis CI, 2015 döneminde kendi sunucusunu kurmak istemeyen yazılımcıların ilk tercihlerindendi.",
+    "Geliştiriciler platformun gerilemesini iki ana nedene bağlıyor. Travis CI satıldıktan sonra **açık kaynak** projelere sağladığı cömert ücretsiz kullanımı kaldırdı. Ayrıca **GitHub ve Bitbucket** gibi platformlar kendi dahili otomasyon araçlarını kullanıma sundu. Yapay zekâ araçları da geliştiricilerin kendi sunucularını yönetmesini kolaylaştırdı."
+   ],
+   "neden": "Kod platformlarının kendi test araçlarını sunması bağımsız servisleri zorluyor. Travis CI kullanan ekiplerin 2027 ortasına kadar başka çözümlere geçmesi gerekiyor.",
+   "kaynaklar": [
+    {
+     "ad": "news.ycombinator.com",
+     "url": "https://news.ycombinator.com/item?id=51150413"
+    }
+   ]
+  },
+  {
+   "baslik": "Microsoft Linux ekibini büyütüyor, Linux 7.5 ağı sertleştiriyor",
+   "paragraflar": [
+    "Microsoft, sanallaştırma yazılımı **Hyper-V** ve **Azure Linux** için çekirdek bakım ekibini üç katına çıkarıyor. Bakımcı ekipler, Linux çekirdeğine gönderilen kod değişikliklerini inceler ve onaylar. Phoronix sitesinde yayımlanan haber yalnızca başlık bilgisinden oluşuyor. Bu nedenle ekibe kaç yeni mühendisin katıldığı bilinmiyor.",
+    "Diğer Phoronix başlığı, **Linux 7.5** sürümünün kablosuz ağ güvenliğini artırdığını gösteriyor. Çekirdek kodu, **kötü amaçlı erişim noktalarına** (AP) karşı korunaklı hale getiriliyor. Saldırganlar zararlı ağ paketleriyle cihaz sürücülerindeki açıkları istismar edebiliyor. Bu haberde de detaylı metin yer almadığı için yapılan güncellemelerin teknik ayrıntıları açıklanmadı."
+   ],
+   "neden": "Microsoft'un çekirdek ekibini genişletmesi bulut altyapısına verdiği önemi gösteriyor. Linux 7.5 güncellemeleri ise kullanıcıları güvensiz kablosuz ağ risklerinden koruyor.",
+   "kaynaklar": [
+    {
+     "ad": "Phoronix",
+     "url": "https://www.phoronix.com/news/Microsoft-More-Hyper-V-Linux"
+    },
+    {
+     "ad": "Phoronix",
+     "url": "https://www.phoronix.com/news/Linux-7.5-More-Networking"
+    }
+   ]
+  }
+ ],
+ "kisa": [
+  {
+   "baslik": "Codex Desktop analitik kapalıyken Git farklarını gönderiyor",
+   "metin": "Codex masaüstü uygulaması, analitik ayarları kapalı olsa bile ham Git değişikliklerini sunucuya gönderiyor. Testlerde iletilen veriler arasında sahte API anahtarlarının da bulunduğu saptandı.",
+   "kaynak": {
+    "ad": "github.com",
+    "url": "https://github.com/openai/codex/issues/71902"
+   }
+  },
+  {
+   "baslik": "Yapay zekâ kayıt cihazı Plaud veri ihlali yaşadı",
+   "metin": "Ses kayıt cihazı üreticisi Plaud, bulut depolama alanına yetkisiz erişim sağlandığını duyurdu. Saldırganlar bazı ses kayıtlarına ve özetlere ulaştı. Şirket, etkilenen kullanıcılara 90 gün ücretsiz hizmet verecek.",
+   "kaynak": {
+    "ad": "The Verge",
+    "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder"
+   }
+  },
+  {
+   "baslik": "Ethereum araştırmacısı gizlilik havuzları için uyardı",
+   "metin": "Ethereum Vakfı araştırmacısı Justin Drake, Tornado Cash ve RAILGUN gibi gizlilik havuzlarındaki kullanıcıları uyardı. Drake, BN254 algoritmasındaki zayıflık nedeniyle yaklaşık 500 milyon doların çekilmesini tavsiye ediyor.",
+   "kaynak": {
+    "ad": "Tom's Hardware",
+    "url": "https://www.tomshardware.com/tech-industry/cyber-security/ethereum-foundation-researcher-warns-crypto-privacy-pools-with-half-a-billion-dollars-are-ticking-time-bombs-claims-pools-could-be-drained-in-days-bn254-hashing-cooked-even-burnt-to-a-crisp"
+   }
+  },
+  {
+   "baslik": "Açık kaynak sürücü Apple M4'e harici GPU desteği getirdi",
+   "metin": "Jeff Geerling'in geliştirdiği Windfall sürücüsü, MacBook Air M4 cihazlara harici ekran kartı bağlama imkânı verdi. Testlerde yapay zekâ ve Blender performansı katlanırken kurulum için sistem güvenlik korumasının kapatılması gerekiyor.",
+   "kaynak": {
+    "ad": "Tom's Hardware",
+    "url": "https://www.tomshardware.com/pc-components/gpu-drivers/open-source-driver-supports-using-nvidia-and-amd-gpus-with-apple-m4-windfall-metal-driver-demoed-pairing-macbook-air-m4-with-rtx-pro-6000-egpu-rivaling-m5-ultra-mac-studio-performance-in-some-workloads"
+   }
+  },
+  {
+   "baslik": "Felix86 öykünücüsü RISC-V'te yüzde 83 hıza ulaştı",
+   "metin": "Felix86 öykünücüsü, RISC-V işlemcilerde x86_64 uygulamalarını çalıştırmak için geliştiriliyor. Yazılım, doğrudan donanım performansının yüzde 83'üne ulaştı. Haber kaynağında teknik ayrıntı yer almıyor.",
+   "kaynak": {
+    "ad": "Phoronix",
+    "url": "https://www.phoronix.com/news/Felix86-83p-Native-Performance"
+   }
+  },
+  {
+   "baslik": "Avukat platformu Yargı PRO'da veri sızıntısı tartışılıyor",
+   "metin": "Avukatlık platformu Yargı PRO'ya ait 3.775 avukatın bilgilerinin sızdırıldığı iddia edildi. Şirket veritabanının sızmadığını, bir çalışanın kişisel cihazına erişildiğini belirtti. Şirket tüm erişim anahtarlarını yeniledi.",
+   "kaynak": {
+    "ad": "DonanımHaber",
+    "url": "https://www.donanimhaber.com/yargi-pro-hacklendigi-iddia-edildi-bazi-veriler-ele-gecirildi--214916"
+   }
+  }
+ ]
+}
